@@ -5,11 +5,11 @@
   "files": [
     {
       "path": "skills/support/references/conversation-knowledge.md",
-      "sha256": "2929abefd8f90954e42be0e5ee91ec127b26bd121a2256a58abac4bff53a8435"
+      "sha256": "4b2e4fadba9fc98be3d4dcfd9699f91228568f643c7703b6c6f213581471bddd"
     },
     {
       "path": "skills/support/references/access-and-installation.md",
-      "sha256": "b2309f57c56b0a693085fe1b4df37c20fad1416ae16191d01f166419b49f08f6"
+      "sha256": "64deaa81f8eb655da92381cdf486e73eee63b0e79d5e4ee7f1608ac131b6a363"
     },
     {
       "path": "skills/support/references/capability-observations.md",
@@ -17,7 +17,7 @@
     },
     {
       "path": "skills/support/references/case-handoff.md",
-      "sha256": "d7bd2403d8f015ab84f1db6a4db33550278f4261a602f594a7370539de9ab00e"
+      "sha256": "e589d3de1dc3e7fcbd0a5f10e73412995b2347d69884366df3339ef19a53d324"
     }
   ]
 }
