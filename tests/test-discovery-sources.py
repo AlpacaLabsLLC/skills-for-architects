@@ -115,24 +115,24 @@ class DiscoverySourcesTest(unittest.TestCase):
         path.write_text(text.replace(old, new), encoding='utf-8')
 
     def test_coverage_and_sections(self):
-        self.summary_edit('| article | 1 | 1 | 0 | 0 | 0 | 2 | 2 | yes |', '| article | 1 | 1 | 0 | 0 | 0 | 3 | 2 | yes |')
+        self.summary_edit('| article | 1 | 1 | 0 | 0 | 0 | 2 | 2 | 2 | yes |', '| article | 1 | 1 | 0 | 0 | 0 | 3 | 2 | 2 | yes |')
         self.assert_fails("coverage row 'article' must read")
         self.setUp()
-        self.summary_edit('| paper | 1 | 0 | 0 | 0 | 1 | 1 | 2 | no |', '| paper | 1 | 0 | 0 | 0 | 1 | 1 | 2 | yes |')
+        self.summary_edit('| paper | 1 | 0 | 0 | 0 | 1 | 1 | 1 | 2 | no |', '| paper | 1 | 0 | 0 | 0 | 1 | 1 | 1 | 2 | yes |')
         self.assert_fails("is 'no', summary says 'yes'")
         self.setUp()
-        self.summary_edit('| paper | 1 | 0 | 0 | 0 | 1 | 1 | 2 | no |', '| paper | 1 | 0 | 0 | 0 | 1 | 1 | 1 | yes |')
+        self.summary_edit('| paper | 1 | 0 | 0 | 0 | 1 | 1 | 1 | 2 | no |', '| paper | 1 | 0 | 0 | 0 | 1 | 1 | 1 | 1 | yes |')
         self.assertEqual(run(self.scope)[0], 0)  # a lowered target recomputes consistently
         self.setUp()
-        self.summary_edit('Only articles reached the target; paper, oss and app fell short on this budget.',
+        self.summary_edit('Only articles reached the target; paper, oss and app fell short on this budget. The oss row rests on an API record and a README head, so it is shallow.',
                           'The oss target was met.')
         self.assert_fails('says the oss target is met')
         self.setUp()
-        self.summary_edit('Only articles reached the target; paper, oss and app fell short on this budget.',
+        self.summary_edit('Only articles reached the target; paper, oss and app fell short on this budget. The oss row rests on an API record and a README head, so it is shallow.',
                           'Coverage targets were met.')
         self.assert_fails('says the coverage target is met')
         self.setUp()
-        self.summary_edit('| article | 1 | 1 | 0 | 0 | 0 | 2 | 2 | yes |\n', '')
+        self.summary_edit('| article | 1 | 1 | 0 | 0 | 0 | 2 | 2 | 2 | yes |\n', '')
         self.assert_fails("no row for source type 'article'")
         self.setUp()
         self.summary_edit('## Supplied context', '## Background')
@@ -142,6 +142,53 @@ class DiscoverySourcesTest(unittest.TestCase):
         path.write_text(re.sub(r'(## Supplied context\n).*?(## Open questions)', r'\1\n\2', path.read_text(encoding='utf-8'), flags=re.S),
                         encoding='utf-8')
         self.assert_fails("section '## Supplied Context' is empty")
+
+    def test_independence(self):
+        self.summary_edit('| paper | 1 | 0 | 0 | 0 | 1 | 1 | 1 | 2 | no |', '| paper | 1 | 0 | 0 | 0 | 1 | 1 | 2 | 2 | no |')
+        self.assert_fails('independent 2 exceeds counted 1')
+        self.setUp()
+        self.summary_edit('| app | 1 | 0 | 0 | 1 | 0 | 1 | 0 | 2 | no |', '| app | 1 | 0 | 0 | 1 | 0 | 1 | 1 | 2 | no |')
+        self.assert_fails('independent 1 exceeds counted 1 minus 1 rows tagged')
+        self.setUp()
+        self.summary_edit('| article | 1 | 1 | 0 | 0 | 0 | 2 | 2 | 2 | yes |', '| article | 1 | 1 | 0 | 0 | 0 | 2 | 0 | 2 | yes |')
+        self.assert_fails("say 'met, vendor-only'")
+        self.summary_edit('The oss row rests', 'Articles: met, vendor-only. The oss row rests')
+        code, out = run(self.scope)
+        self.assertEqual(code, 0, out)
+        self.setUp()
+        self.summary_edit('| article | 1 | 1 | 0 | 0 | 0 | 2 | 2 | 2 | yes |', '| article | 1 | 1 | 0 | 0 | 0 | 2 | 2 | yes |')
+        self.assert_fails("coverage row 'article' must read")
+
+    def test_api_only_rows_are_not_full(self):
+        self.edit('S002', access_level='full', confidence='high',
+                  locator_or_excerpt='[1] API stargazers_count: "1204"; [2] API pushed_at: "2026-11-02T09:14:00Z"; '
+                                     '[3] API license.spdx_id: "MIT"; [4] API description: "shoebox rooms, per-octave RT60"; '
+                                     '[5] API archived: "false"')
+        self.assert_fails('an API record alone is abstract')
+
+    def test_log_receipt_and_redaction(self):
+        log = self.scope / 'notes' / 'queries.md'
+        text = log.read_text(encoding='utf-8')
+        log.write_text(text.replace('; Skill revision: 0000000 (synthetic).', '.'), encoding='utf-8')
+        code, out = run(self.scope)
+        self.assertEqual(code, 0, out)
+        self.assertIn('names no', out)
+        log.write_text(text.replace('`reverberation time estimation small room fast method`', '[redacted]'), encoding='utf-8')
+        code, out = run(self.scope)
+        self.assertEqual(code, 0, out)
+        self.assertIn("'[redacted]' appears but no 'Redaction:", out)
+        lines = log.read_text(encoding='utf-8').splitlines()
+        lines.insert(1, 'Redaction: 2026-12-14, n1')
+        log.write_text('\n'.join(lines) + '\n', encoding='utf-8')
+        code, out = run(self.scope)
+        self.assertNotIn('appears but', out)
+        self.assertIn('1 redacted markers', out)
+
+    def test_blocked_attempt_cap(self):
+        self.edit('S006', notes='blocked: paywall; tried: a + b + c + d + e. Nothing usable.')
+        code, out = run(self.scope)
+        self.assertEqual(code, 0, out)
+        self.assertIn('5 routes tried; the cap is 4', out)
 
     def test_pairing_warnings_and_listing(self):
         rows = self.rows()
@@ -163,8 +210,10 @@ class DiscoverySourcesTest(unittest.TestCase):
                                         'Sec. 6: evaluated on [rectangular](https://example.org) rooms only', encoding='utf-8')
         code, out = run(self.scope, '--text-dir', texts)
         self.assertEqual(code, 0, out)
-        self.assertIn('not checked against text', out)
+        self.assertIn('text-checked for 1 rows; 5 rows had no', out)
         (texts / 'S001.txt').write_text('A different page entirely', encoding='utf-8')
+        (texts / 'S002.json').write_text('{"stargazers_count": 1204, "pushed_at": "2026-11-02T09:14:00Z", "license": '
+                                         '{"spdx_id": "MIT"}, "archived": false}', encoding='utf-8')
         self.assert_fails_with_text(texts)
 
     def assert_fails_with_text(self, texts):

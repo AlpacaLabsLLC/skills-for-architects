@@ -1,6 +1,6 @@
 # Query log: room-acoustics-estimation
 
-Pre-read: host contract, component declaration and host adapters, read 2026-12-14 before attempt 1.
+Pre-read: host contract (partial: lines 1-150, the research and file-output rules), component declaration, host adapters, 2026-12-14, before attempt 1; Skill revision: 0000000 (synthetic).
 
 Synthetic example. Budget 14; every outbound request is one attempt (search, page, PDF or API fetch), including retries, errors and blocks. Local reading and parsing are free. `type` is the source type the attempt aimed at. Dead ends stay in the log.
 

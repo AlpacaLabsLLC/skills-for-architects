@@ -14,16 +14,16 @@
 
 ## Coverage
 
-Counted = `full` + `partial` + `abstract` rows in scope; `snippet` and `blocked` rows are leads. The checker recomputes this table from the ledger.
+Counted = `full` + `partial` + `abstract` rows in scope; `snippet` and `blocked` rows are leads. `independent` = counted rows not authored or sold by the subject (the app's only counted row, S003, is the vendor's own page). The checker recomputes this table from the ledger.
 
-| Type | full | partial | abstract | snippet | blocked | counted | target | met |
-|---|---|---|---|---|---|---|---|---|
-| paper | 1 | 0 | 0 | 0 | 1 | 1 | 2 | no |
-| oss | 1 | 0 | 0 | 0 | 0 | 1 | 2 | no |
-| app | 1 | 0 | 0 | 1 | 0 | 1 | 2 | no |
-| article | 1 | 1 | 0 | 0 | 0 | 2 | 2 | yes |
+| Type | full | partial | abstract | snippet | blocked | counted | independent | target | met |
+|---|---|---|---|---|---|---|---|---|---|
+| paper | 1 | 0 | 0 | 0 | 1 | 1 | 1 | 2 | no |
+| oss | 0 | 1 | 0 | 0 | 0 | 1 | 1 | 2 | no |
+| app | 1 | 0 | 0 | 1 | 0 | 1 | 0 | 2 | no |
+| article | 1 | 1 | 0 | 0 | 0 | 2 | 2 | 2 | yes |
 
-Only articles reached the target; paper, oss and app fell short on this budget.
+Only articles reached the target; paper, oss and app fell short on this budget. The oss row rests on an API record and a README head, so it is shallow.
 
 ## Facts
 

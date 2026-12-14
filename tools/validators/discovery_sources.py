@@ -8,7 +8,8 @@ access-versus-confidence caps, numbered claims and excerpts, 25-word excerpts) a
 `S001[2]` / `scope/S001[2]` citation in each scope's summary.md, notes/readme-fragment.md and any
 --cite file. It recomputes the coverage table (type x access level, target met or unmet) from the ledger and
 fails when summary.md disagrees or calls an unmet target met, and requires the summary sections the skill names.
-With --text-dir, excerpts are also looked up in DIR/<id>.txt (retrieved text, kept outside the destination).
+With --text-dir, excerpts are also looked up in DIR/<id>.txt and DIR/<id>.json (retrieved text, kept outside the
+destination) and the checked and unchecked row counts are reported.
 With --pairs, every claim and its excerpt are printed side by side for a human pairing check; claim/excerpt
 pairs with no shared content word, or whose excerpt fits another claim better, are warned about.
 Never writes, fetches or changes anything. Exit 0 = no errors, 1 = errors, 2 = usage.
@@ -35,9 +36,12 @@ X_HOSTS = {'x.com', 'www.x.com', 'twitter.com', 'www.twitter.com', 'mobile.twitt
            'api.fxtwitter.com'}
 ID = re.compile(r'S\d{3,}')
 MAX_WORDS = 25
+CONTRACT = 3  # printed so a run can say which revision of the rules it satisfied
+MAX_ROUTES = 4
 BLOCK_REASONS = {'bot-challenge', 'timeout', 'login', 'paywall', 'http-403', 'http-404', 'empty-page'}
 REQUIRED_SECTIONS = ('coverage', 'supplied context', 'facts', 'inferences', 'open questions')
 COUNTED = ('full', 'partial', 'abstract')
+NAMES = {'paper': r'papers?', 'oss': r'oss|open-source', 'app': r'apps?', 'article': r'articles?'}
 LEVELS = ('full', 'partial', 'abstract', 'snippet', 'blocked')
 
 
@@ -225,9 +229,13 @@ def check_row(r, where, report):
         if not shape or shape.group(1) not in BLOCK_REASONS:
             report.error(where, "blocked rows need notes 'blocked: <reason>; tried: <route> + <route>' "
                                 f'with reason one of {sorted(BLOCK_REASONS)}')
-        elif len([x for x in re.split(r'\s\+\s', shape.group(2).split('. ')[0]) if x.strip()]) < 2:
-            report.error(where, 'blocked rows must name at least two routes tried (the first plus one alternate), '
-                                "separated by ' + '")
+        else:
+            routes = [x for x in re.split(r'\s\+\s', shape.group(2).split('. ')[0]) if x.strip()]
+            if len(routes) < 2:
+                report.error(where, 'blocked rows must name at least two routes tried (the first plus one alternate), '
+                                    "separated by ' + '")
+            elif len(routes) > MAX_ROUTES:
+                report.warn(where, f'{len(routes)} routes tried; the cap is {MAX_ROUTES} attempts per blocked source')
         return
     if confidence == 'unverified':
         report.error(where, 'confidence unverified is only for blocked rows')
@@ -238,6 +246,11 @@ def check_row(r, where, report):
         report.error(where, 'tool-summarized rows are capped at medium confidence')
     if access == 'partial' and not re.search(r'\bread:', notes):
         report.warn(where, "partial rows should say what was read in notes ('read: ...')")
+    if access == 'full' and r['source_type'] == 'oss' and r['locator_or_excerpt'] and all(
+            re.match(r'\[\d+\]\s*(API|GraphQL)\b', e, re.I)
+            for e in re.split(r';\s+(?=\[\d+\])', r['locator_or_excerpt'])):
+        report.error(where, 'every locator is an API field: an API record alone is abstract, or partial with part of '
+                            'the README read, never full')
     claims = numbered(r['claim_extracted'], r'(?:^|(?<=\s))\[(\d+)\](?=\s)')
     if claims is None:
         report.error(where, 'claim_extracted must be numbered [1] ... [2] ...')
@@ -260,24 +273,25 @@ def check_row(r, where, report):
 
 
 def check_text(ledger, text_dir, label, report):
-    unchecked = 0
+    checked = unchecked = 0
     for rid, r in ledger.items():
-        path = text_dir / f'{rid}.txt'
         if r['access_level'] == 'blocked' or not r['locator_or_excerpt']:
             continue
-        if not path.is_file():
+        paths = [p for p in (text_dir / f'{rid}.txt', text_dir / f'{rid}.json') if p.is_file()]
+        if not paths:
             unchecked += 1
             continue
-        haystack = normalize_text(path.read_text(encoding='utf-8', errors='replace'))
+        checked += 1
+        haystack = normalize_text(' '.join(p.read_text(encoding='utf-8', errors='replace') for p in paths))
         for n, body in numbered(r['locator_or_excerpt'], r'(?:^|(?<=; ))\[(\d+)\](?=\s)') or []:
             match = re.match(r'(.+?):\s+"(.*)"$', body, re.S)
             if not match:
                 continue
-            for part in re.split(r'\s*(?:\.\.\.|…)\s*', match.group(2)):
+            for part in re.split(r'\s*(?:\.\.\.|\u2026)\s*', match.group(2)):
                 if normalize_text(part) and normalize_text(part) not in haystack:
-                    report.error(f'{label}:{rid}', f'[{n}] excerpt not found in {path.name} after normalization')
-    if unchecked:
-        report.info.append(f'{label}: {unchecked} rows had no {text_dir.name}/<id>.txt and were not checked against text')
+                    report.error(f'{label}:{rid}', f'[{n}] excerpt not found in {paths[0].stem}.txt/.json after normalization')
+    report.info.append(f'{label}: excerpts text-checked for {checked} rows; {unchecked} rows had no {text_dir.name}/<id>.txt '
+                       'or .json and need a hand check')
 
 
 STOP = set('the and for with that this from are was were has have had not but its their they them than then into onto over '
@@ -367,22 +381,34 @@ def check_summary(summary, label, slug, ledger, report):
             report.error(label, f'coverage table has no row for source type {t!r}')
             continue
         want = [str(row[a]) for a in header] + [str(counted)]
-        if cells[:len(want)] != want or len(cells) != len(want) + 2 or not cells[-2].isdigit() \
-                or cells[-1] not in ('yes', 'no'):
-            report.error(label, f'coverage row {t!r} must read | {t} | ' + ' | '.join(want) + ' | <target> | yes/no |'
-                                f' (columns {header} + counted + target + met); got {cells}')
+        if cells[:len(want)] != want or len(cells) != len(want) + 3 or not cells[-3].isdigit() \
+                or not cells[-2].isdigit() or cells[-1] not in ('yes', 'no'):
+            report.error(label, f'coverage row {t!r} must read | {t} | ' + ' | '.join(want) +
+                                f' | <independent> | <target> | yes/no | (columns {header} + counted + independent + '
+                                f'target + met); got {cells}')
             continue
-        met = 'yes' if counted >= int(cells[-2]) else 'no'
+        independent, target = int(cells[-3]), int(cells[-2])
+        tagged = sum(1 for r in ledger.values() if r['source_type'] == t and r['access_level'] in COUNTED
+                     and not r['relevance_to_scope'].lower().startswith('out of scope')
+                     and re.search(r'\b(vendor-authored|sponsored)\b', r['notes']))
+        if independent > counted - tagged:
+            report.error(label, f'coverage row {t!r}: independent {independent} exceeds counted {counted} minus '
+                                f'{tagged} rows tagged vendor-authored or sponsored in notes')
+        met = 'yes' if counted >= target else 'no'
         if met != cells[-1]:
-            report.error(label, f'coverage row {t!r}: {counted} counted against target {cells[-2]} is {met!r}, '
+            report.error(label, f'coverage row {t!r}: {counted} counted against target {target} is {met!r}, '
                                 f'summary says {cells[-1]!r}')
         if met == 'no':
             unmet.append(t)
+        elif independent == 0 and not re.search(r'met, vendor-only', '\n'.join(
+                ln for ln in text.splitlines() if not ln.lstrip().startswith('|') and re.search(
+                    r'\b(' + NAMES[t] + r')\b', ln.lower()))):
+            report.error(label, f"coverage row {t!r} is met with independent 0: say 'met, vendor-only' beside the type")
         report.info.append(f'{label}: coverage {t}: counted {counted} (' +
-                           ', '.join(f'{a} {row[a]}' for a in header) + f') target {cells[-2]} -> '
+                           ', '.join(f'{a} {row[a]}' for a in header) + f'), independent {independent}, target {target} -> '
                            + ('met' if met == 'yes' else 'UNMET'))
     prose = '\n'.join(ln for ln in text.splitlines() if not ln.lstrip().startswith('|'))
-    names = {'paper': r'papers?', 'oss': r'oss|open-source', 'app': r'apps?', 'article': r'articles?'}
+    names = NAMES
     for ln in prose.splitlines():
         low = ln.lower()
         if not re.search(r'\b(met|reached|achieved|satisfied)\b', low) or re.search(
@@ -427,8 +453,17 @@ def check_citations(md_path, label, slug, scopes, report, lookup):
 
 def scan_queries(path, label, report):
     lines = [ln for ln in path.read_text(encoding='utf-8').splitlines() if ln.strip()]
-    if not any('pre-read:' in ln.lower() for ln in lines[:6]):
-        report.warn(label, "no 'Pre-read:' receipt near the top (host contract, declaration, host adapters)")
+    head = ' '.join(lines[:6])
+    if 'pre-read:' not in head.lower():
+        report.warn(label, "no 'Pre-read:' receipt near the top (documents with the extent read, e.g. '(partial: lines "
+                           "1-150)')")
+    elif not re.search(r'Skill revision:\s*[0-9a-f]{7,}|Skill revision:\s*v?\d+(\.\d+)+', head):
+        report.warn(label, "the Pre-read receipt names no 'Skill revision: <short sha or plugin version>'")
+    text = path.read_text(encoding='utf-8')
+    if '[redacted]' in text:
+        if not re.search(r'^Redaction:', '\n'.join(lines[:8]), re.M | re.I):
+            report.warn(label, "'[redacted]' appears but no 'Redaction: <date>, n<k>' line sits under the first line")
+        report.info.append(f'{label}: {text.count("[redacted]")} redacted markers')
     header = next((ln for ln in lines if ln.lstrip().startswith('|') and re.search(r'\|\s*n\s*\|', ln)), '')
     cells = [c.strip().lower() for c in header.strip().strip('|').split('|')]
     type_col = cells.index('type') if 'type' in cells else None
@@ -456,6 +491,7 @@ def main(argv=None):
     parser.add_argument('--text-dir', metavar='DIR', help='folder of retrieved text, one <id>.txt per row')
     args = parser.parse_args(argv)
     report, scopes, dirs = Report(), {}, {}
+    report.info.append(f'checker contract {CONTRACT} (schema/discovery-sources.md)')
     for item in args.scopes:
         path = Path(item)
         csv_path = path if path.suffix == '.csv' else path / 'sources.csv'

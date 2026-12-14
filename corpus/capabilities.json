@@ -300,7 +300,8 @@
         "skills/discovery-research/host-contract.json",
         "schema/discovery-sources.md",
         "schema/csv-conventions.md",
-        "tools/validators/discovery_sources.py"
+        "tools/validators/discovery_sources.py",
+        "skills/discovery-research/references/playbooks.md"
       ],
       "conditionalReferences": [
         {
