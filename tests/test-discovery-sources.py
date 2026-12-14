@@ -215,9 +215,9 @@ class DiscoverySourcesTest(unittest.TestCase):
                 self.assertEqual(code, 1, out)
                 self.assertIn(expected, out)
         with self.subTest('supplied term'):
-            code, out = check(text.replace('Rests on room', 'Brent says so. Rests on room', 1), '--supplied-terms', 'Brent')
+            code, out = check(text.replace('Rests on room', 'Alex Example says so. Rests on room', 1), '--supplied-terms', 'Alex Example')
             self.assertEqual(code, 1, out)
-            self.assertIn("supplied term 'Brent'", out)
+            self.assertIn("supplied term 'Alex Example'", out)
 
     def test_ua_retry_api_bundles_and_budget(self):
         self.edit('S004', notes=self.rows()[3]['notes'] + ' route: ua-retry')
