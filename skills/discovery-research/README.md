@@ -26,7 +26,7 @@ A question or topic, and a destination folder you choose. Optional: source types
 - **Duplicates collapse** by canonical URL.
 - **Private by default.** It writes only to the folder you name, uses public sources and your supplied documents, and sends or publishes nothing.
 
-Ledger fields and rules: [schema/discovery-sources.md](../../schema/discovery-sources.md). Worked example with synthetic data: [examples/synthetic-room-acoustics](examples/synthetic-room-acoustics/README.md).
+Ledger fields, coverage rule and summary sections: [`schema/discovery-sources.md`](../../schema/discovery-sources.md) (repo root `schema/`, not in this folder); checker: [`tools/validators/discovery_sources.py`](../../tools/validators/discovery_sources.py). Worked example with synthetic data: [examples/synthetic-room-acoustics](examples/synthetic-room-acoustics/README.md).
 
 ## Usage
 

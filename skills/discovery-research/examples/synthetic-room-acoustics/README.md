@@ -9,6 +9,7 @@
 | Run date | 2026-12-14 |
 | Source types | paper, oss, app, article |
 | Time window | none |
+| Coverage target | 2 read sources per type (user-lowered from the default 5); article met, paper, oss and app unmet |
 | Query budget | 14 per scope (user-lowered from the default 60) |
 | Stop condition | budget spent, 8 consecutive attempts without a new relevant URL, or every sub-question answered by two independent rows |
 

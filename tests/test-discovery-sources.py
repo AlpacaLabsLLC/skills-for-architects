@@ -1,6 +1,7 @@
 """Focused checks for tools/validators/discovery_sources.py on the synthetic discovery example."""
 import csv
 import io
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -75,13 +76,23 @@ class DiscoverySourcesTest(unittest.TestCase):
             ('excerpt too long', 'S001', dict(locator_or_excerpt='[1] Abstract: "' + ' '.join(['word'] * 26) + '"; [2] Sec. 5: "b"; [3] Sec. 6: "c"'), 'limit 25'),
             ('excerpt unquoted', 'S001', dict(locator_or_excerpt='[1] Abstract; [2] Sec. 5: "b"; [3] Sec. 6: "c"'), 'non-empty quoted excerpt'),
             ('bad date', 'S001', dict(retrieved='2026-13-40'), 'real YYYY-MM-DD'),
+            ('trailing slash', 'S003', dict(canonical_url='https://acoustics-app.example.com/pricing/'), 'must be normalized'),
+            ('bare host slash', 'S007', dict(canonical_url='https://other-app.example.com/'), 'must be normalized'),
+            ('blocked one route', 'S006', dict(notes='blocked: paywall; tried: fetch of the landing page'), 'at least two routes'),
+            ('blocked bad reason', 'S006', dict(notes='blocked: sad; tried: a + b'), "blocked: <reason>; tried:"),
+            ('oss published without release', 'S002', dict(published='2026-11-02'), None),
             ('path as supplied label', 'S001', dict(url='supplied:/Users/x/file.pdf', canonical_url='supplied:/Users/x/file.pdf'), 'never a path'),
         ]
         for name, row_id, change, expected in mutations:
             with self.subTest(name):
                 self.save(original)
                 self.edit(row_id, **change)
-                self.assert_fails(expected)
+                if expected is None:
+                    code, out = run(self.scope)
+                    self.assertEqual(code, 0, out)
+                    self.assertIn("'release: <tag>'", out)
+                else:
+                    self.assert_fails(expected)
 
     def test_summary_citations(self):
         summary = self.scope / 'summary.md'
@@ -97,10 +108,58 @@ class DiscoverySourcesTest(unittest.TestCase):
         summary.write_text(text.replace('Knowledge gaps:', 'Gaps:'), encoding='utf-8')
         self.assert_fails('Knowledge gaps:')
 
+    def summary_edit(self, old, new):
+        path = self.scope / 'summary.md'
+        text = path.read_text(encoding='utf-8')
+        self.assertIn(old, text)
+        path.write_text(text.replace(old, new), encoding='utf-8')
+
+    def test_coverage_and_sections(self):
+        self.summary_edit('| article | 1 | 1 | 0 | 0 | 0 | 2 | 2 | yes |', '| article | 1 | 1 | 0 | 0 | 0 | 3 | 2 | yes |')
+        self.assert_fails("coverage row 'article' must read")
+        self.setUp()
+        self.summary_edit('| paper | 1 | 0 | 0 | 0 | 1 | 1 | 2 | no |', '| paper | 1 | 0 | 0 | 0 | 1 | 1 | 2 | yes |')
+        self.assert_fails("is 'no', summary says 'yes'")
+        self.setUp()
+        self.summary_edit('| paper | 1 | 0 | 0 | 0 | 1 | 1 | 2 | no |', '| paper | 1 | 0 | 0 | 0 | 1 | 1 | 1 | yes |')
+        self.assertEqual(run(self.scope)[0], 0)  # a lowered target recomputes consistently
+        self.setUp()
+        self.summary_edit('Only articles reached the target; paper, oss and app fell short on this budget.',
+                          'The oss target was met.')
+        self.assert_fails('says the oss target is met')
+        self.setUp()
+        self.summary_edit('Only articles reached the target; paper, oss and app fell short on this budget.',
+                          'Coverage targets were met.')
+        self.assert_fails('says the coverage target is met')
+        self.setUp()
+        self.summary_edit('| article | 1 | 1 | 0 | 0 | 0 | 2 | 2 | yes |\n', '')
+        self.assert_fails("no row for source type 'article'")
+        self.setUp()
+        self.summary_edit('## Supplied context', '## Background')
+        self.assert_fails("missing required section '## Supplied Context'")
+        self.setUp()
+        path = self.scope / 'summary.md'
+        path.write_text(re.sub(r'(## Supplied context\n).*?(## Open questions)', r'\1\n\2', path.read_text(encoding='utf-8'), flags=re.S),
+                        encoding='utf-8')
+        self.assert_fails("section '## Supplied Context' is empty")
+
+    def test_pairing_warnings_and_listing(self):
+        rows = self.rows()
+        s1 = next(r for r in rows if r['id'] == 'S001')
+        s1['locator_or_excerpt'] = ('[1] Sec. 6: "evaluated on rectangular rooms only"; [2] Abstract: "estimates reverberation '
+                                    'time for shoebox rooms"; [3] Sec. 5, Table 2: "4.0x faster than the baseline"')
+        self.save(rows)
+        code, out = run(self.scope)
+        self.assertEqual(code, 0, out)
+        self.assertIn('check for a swapped pair', out)
+        code, out = run(self.scope, '--pairs')
+        self.assertIn('claim:   Accuracy was checked only on rectangular rooms.', out)
+        self.assertIn('excerpt: "evaluated on rectangular rooms only"', out)
+
     def test_text_dir(self):
         texts = self.tmp / 'text'
         texts.mkdir()
-        (texts / 'S001.txt').write_text('The method “estimates\n reverberation  time for **shoebox** rooms”. Sec. 5 Table 2: 4.0x. '
+        (texts / 'S001.txt').write_text('The method “estimates\n reverberation  time for **shoebox** rooms”. Sec. 5 Table 2: 4.0x faster than the baseline. '
                                         'Sec. 6: evaluated on [rectangular](https://example.org) rooms only', encoding='utf-8')
         code, out = run(self.scope, '--text-dir', texts)
         self.assertEqual(code, 0, out)

@@ -21,7 +21,7 @@ A header that differs in name, order or count is invalid; fix the file rather th
 | `canonical_url` | yes | Normalized identity used for deduplication; rules below. Unique within the file. |
 | `title` | yes | Title as shown by the source. If unavailable, leave a short descriptive label in square brackets, for example `[untitled pricing page]`. |
 | `author_org` | no | Authors, maintaining organization or publisher exactly as shown. Several authors are separated by `; `. Blank when not shown; never inferred. |
-| `published` | no | Publication date shown by the source (for `oss`, the latest release date), ISO 8601 (`YYYY`, `YYYY-MM` or `YYYY-MM-DD`, as precisely as the source states). Blank when unknown, which is usual for vendor pages and repositories without releases; never guessed. The last-commit date of a repository is a claim, not `published`. |
+| `published` | no | The source's own publication date, as it states it (byline date, paper date, release date), ISO 8601 (`YYYY`, `YYYY-MM` or `YYYY-MM-DD`, as precisely as stated). For `oss`: the date of the repository's latest release, with `release: <tag>` in `notes`; blank when there is no release or the repository is a monorepo whose latest tags are sub-packages. Never a `pushed_at`, commit, crawl or last-modified date, and never a date taken from a URL path or slug; put a stated last-modified date in `notes` as `modified: <date>`. Blank when unknown, which is usual for vendor pages and repositories; never guessed. |
 | `retrieved` | yes | `YYYY-MM-DD` of the actual retrieval that produced the claims in this row (host clock date). A re-retrieval updates this date and is noted in `notes`. |
 | `source_type` | yes | One of `paper`, `oss`, `app`, `article`, `other`. Posts and threads on social platforms and vendor or trade reports are `article`; standards, user-supplied documents and anything else are `other`. |
 | `access_level` | yes | What was actually read: `full` (the whole document, page or post was retrieved as text and read; for a repository or package, its forge or registry API record), `partial` (the text was cut off or only part of a long page or PDF was read: say what in `notes`, for example `read: first 5,000 of 56,800 characters`), `abstract` (abstract, README summary or landing-page description only), `snippet` (only a verbatim search-result snippet) or `blocked` (no usable content: login wall, paywall, bot challenge, timeout, error page, placeholder or sign-up-only page). |
@@ -30,18 +30,18 @@ A header that differs in name, order or count is invalid; fix the file rather th
 | `confidence` | yes | `high`, `medium`, `low` or `unverified`; rules below. |
 | `locator_or_excerpt` | see rules | One entry per claim, numbered to match: `[1] <locator>: "<verbatim excerpt>"`, entries separated by `; `. A locator is a page, section, table, line range, heading, API field or timestamp; an excerpt is a short verbatim quotation of at most 25 words, with nothing after the closing quote. For a table, quote one cell value and give the row, column and page (printed or file numbering, said in `notes`) as the locator. For an API field, the locator is the field name and the quoted value is the value returned. Empty when `access_level` is `blocked`. |
 | `license_or_usage` | no | Reuse terms the source itself states: the SPDX identifier for code (as reported by the repository or registry), the license of a paper, or a short note such as `all rights reserved` or `terms restrict scraping`. Blank when unstated; never inferred from the domain. |
-| `notes` | no | Everything else: alternate URLs (`alt:`), version read, what was read of a `partial` row (`read: ...`), route used (`via mirror`, `via archive snapshot`, `via aggregator: <name>`, `tool-summarized`), superseded-by, conflicts with other rows (`conflicts-with: S004[2]`), re-retrieval history. For a `blocked` row it starts `blocked: <reason>` (`bot-challenge`, `timeout`, `login`, `paywall`, `http-403`, `http-404`, `empty-page`) followed by what was attempted. |
+| `notes` | no | Everything else: alternate URLs (`alt:`), version read, what was read of a `partial` row (`read: ...`), route used (`via mirror`, `via archive snapshot`, `via aggregator: <name>`, `tool-summarized`), superseded-by, conflicts with other rows (`conflicts-with: S004[2]`), re-retrieval history. A `blocked` row's notes read `blocked: <reason>; tried: <route> + <route>`, with the reason one of `bot-challenge`, `timeout`, `login`, `paywall`, `http-403`, `http-404`, `empty-page`, and at least two routes: the route first tried and one alternate (a plain GET with a timeout, the docs or raw source, a dated archive snapshot, an open copy of a paper). Add what the attempts returned after a full stop. |
 
 ## Canonical URL rules
 
-Apply in order and stop at the first that fits:
+Pick the identity with rules 1-5, stopping at the first that fits; then always apply rule 6 to the result, so a source-declared canonical or a final URL never keeps a trailing slash, fragment, default port or tracking parameter (`https://example.com/`, `https://example.com` and `https://EXAMPLE.com` are all `https://example.com`).
 
 1. Use the source's own declared canonical (a `rel=canonical` link, the final URL after redirects, or the identifier the registry returns) when it was observed.
 2. arXiv: `https://arxiv.org/abs/<id>` without the version suffix; `/pdf/` and `/html/` forms collapse into it. Record the version read in `notes`.
 3. DOI: `https://doi.org/<doi>` in lower case.
 4. GitHub repository: `https://github.com/<owner>/<repo>` with the owner and repo spelling the API reports; file, issue and release URLs keep their path under that base.
 5. Posts on X: `https://x.com/<user>/status/<id>`; `twitter.com` and mirror hosts (`fxtwitter.com`, `api.fxtwitter.com`) collapse into it. Record the mirror in `notes`.
-6. Otherwise: lower-case scheme and host, drop the fragment (keep it as locator), the default port, a trailing slash, and tracking parameters (`utm_*`, `fbclid`, `gclid`, `mc_cid`, `mc_eid`, `ref`, `ref_src`). Keep parameters that select content.
+6. Normalization, for every canonical: lower-case scheme and host, drop the fragment (keep it as locator), the default port, the trailing slash (also on a bare host), and tracking parameters (`utm_*`, `fbclid`, `gclid`, `mc_cid`, `mc_eid`, `ref`, `ref_src`). Keep parameters that select content.
 
 Two rows in one file must not share a `canonical_url`. A preprint and its published version are one work: keep one row for the version actually read and list the other as `alt:` in `notes`; use a second row only when the two differ in the claims relied on.
 
@@ -49,13 +49,34 @@ Two rows in one file must not share a `canonical_url`. A preprint and its publis
 
 - **A row needs a pointer.** Create a row only for a source that a search result, citation, page or the user pointed to, or that was opened. A URL you guessed that returns 404, an error or an index page is a dead end for `notes/queries.md`, not a `blocked` row. Candidates seen but not opened go to `notes/leads.md`, with no claims.
 - **One claim, one row.** Every claim, number, date, price or count in a `summary.md` cites a ledger id and claim number, such as `S003[2]`. A statement without a row is not written.
-- **Blocked means unverified.** For `access_level` = `blocked`: `claim_extracted` and `locator_or_excerpt` stay empty, `confidence` is `unverified`, and `notes` says what was attempted and what blocked it. Anything learned from the title or search metadata alone belongs in `notes`, labelled as such, never in `claim_extracted`.
+- **Blocked means unverified.** A source is `blocked` only when no usable content came back by any route tried; a page that returns some real content with placeholders around it is `partial` or `abstract`. For `access_level` = `blocked`: `claim_extracted` and `locator_or_excerpt` stay empty, `confidence` is `unverified`, and `notes` says what was attempted and what blocked it. Anything learned from the title or search metadata alone belongs in `notes`, labelled as such, never in `claim_extracted`.
 - **Snippet rows are weak.** `snippet` is a verbatim result snippet only and caps `confidence` at `low`; a snippet row is optional, and a weak candidate can stay in `notes/leads.md`. `abstract` caps it at `medium` for claims stated in the abstract and allows no claims about content the abstract does not state. `partial` caps it at `medium`. Forge and registry API records are not snippets: they are primary for their own fields and say nothing about what a project does.
 - **Model-written search or fetch text is a lead, not evidence.** When a search tool returns synthesized prose instead of result snippets, only its titles and URLs are usable, as leads. Its claims never enter `claim_extracted`, not even as `snippet`; log in `notes/queries.md` that the prose was ignored. A fetch tool that returns a summary of a page it opened gets `tool-summarized` and `medium` at most.
-- **Confidence.** `high`: primary source read in full and the claim is stated or visible in it; a forge or registry API record is the primary source for its own fields (counts, dates, license, archived). `medium`: primary source read only in part (`partial`, `abstract`), secondary reporting of a primary, aggregator metadata where the publisher page was not read, or a claim that needs light interpretation. `low`: snippet, vendor marketing with no supporting detail, a single weak source, or a source whose date or authorship is unclear. `unverified`: blocked, and only blocked. A vendor help page documenting behavior is a primary source for that behavior; a marketing feature list is `medium`; outcome statistics with no stated method are `low`. Confidence is per row and follows its weakest claim; a repository row that combines API fields with a README head is `medium` and does not need splitting.
+- **Confidence.** `high`: primary source read in full and the claim is stated or visible in it; a forge or registry API record is the primary source for its own fields (counts, dates, license, archived). `medium`: primary source read only in part (`partial`, `abstract`), secondary reporting of a primary, aggregator metadata where the publisher page was not read, or a claim that needs light interpretation. `low`: snippet, vendor marketing with no supporting detail, a single weak source, or a source whose date or authorship is unclear. `unverified`: blocked, and only blocked. An industry body, advocacy group or trade article restating another party's study is secondary: `medium` at most, with the study named in `notes`, and `high` only on a row for the study itself. A vendor help page documenting behavior is a primary source for that behavior; a marketing feature list is `medium`; outcome statistics with no stated method are `low`. Confidence is per row and follows its weakest claim; a repository row that combines API fields with a README head is `medium` and does not need splitting.
 - **Time-sensitive values** (stars, last commit, price, version, citation count, availability) carry their as-of date in the claim, and the database that produced them. Different databases give different citation counts; do not mix them.
 - **Excerpts are verbatim.** A verbatim check compares excerpt and retrieved text after three normalizations only: collapse whitespace and line breaks, treat curly and straight quotes and the dash variants as equal, and drop Markdown link and emphasis syntax (a link keeps only its link text). Quote a link-free substring where that is easier; use `...` for words omitted inside one excerpt. If the retrieval tool paraphrased or summarized the page instead of returning its text, do not present its output as an excerpt; mark `tool-summarized` in `notes` and cap `confidence` at `medium`.
 - **Append-only history.** Rows are not deleted. A wrong or superseded row stays, with `notes` naming the correction; changed claims on re-retrieval update the row and record the previous value in `notes`.
+
+## Coverage
+
+Coverage answers "how many sources per type were actually read", and only this table defines it. Rows whose `relevance_to_scope` starts `out of scope` and rows of type `other` are not counted. Per `source_type`, count the remaining rows by `access_level`:
+
+| access_level | counts toward the per-type target |
+|---|---|
+| `full`, `partial`, `abstract` | yes |
+| `snippet`, `blocked` | no (leads only) |
+
+`summary.md` carries the table, one row per requested type, columns in this order, with the target from the run (default 5 per type); `met` is `yes` when `counted` is at least `target`:
+
+```
+| Type | full | partial | abstract | snippet | blocked | counted | target | met |
+```
+
+The checker recomputes every cell from the ledger and fails on a mismatch or on prose that calls an unmet type's target met. A shortfall is reported in the summary, never rounded up.
+
+## Summary sections
+
+`summary.md` has these `##` sections: `Coverage`, `Supplied context` (what the brief gave, marked `per the brief`, not sourced; `None supplied.` if empty), `Facts`, `Inferences` and `Open questions`; `Conflicts`, `Ideas and questions to ask` and unverified leads are optional. The checker fails on a missing or empty required section.
 
 ## Related files in a discovery folder
 
@@ -63,4 +84,4 @@ The ledger is one part of the folder layout owned by [`/as:discovery-research`](
 
 ## Checker
 
-[`tools/validators/discovery_sources.py`](../tools/validators/discovery_sources.py) is a read-only, standard-library checker for everything above that is mechanical: the exact header, UTF-8 without BOM, CRLF endings, unique `id` and `canonical_url`, the enumerations, the confidence caps per `access_level`, claim and excerpt numbering, the 25-word limit, `blocked` rules, and citation resolution in `summary.md`. It reports; it never edits.
+[`tools/validators/discovery_sources.py`](../tools/validators/discovery_sources.py) is a read-only, standard-library checker for everything above that is mechanical: the exact header, UTF-8 without BOM, CRLF endings, unique `id` and normalized unique `canonical_url`, the enumerations, the confidence caps per `access_level`, claim and excerpt numbering, the 25-word limit, `blocked` notes shape, the coverage table, the required summary sections and citation resolution in `summary.md`. `--pairs` prints each claim beside its excerpt for a human pairing check. It reports; it never edits.

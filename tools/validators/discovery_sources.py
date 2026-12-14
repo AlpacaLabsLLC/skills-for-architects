@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
 """Read-only checker for discovery-research folders (schema/discovery-sources.md).
 
-Usage: python3 -I tools/validators/discovery_sources.py SCOPE_DIR_OR_CSV [...] [--cite FILE.md ...] [--text-dir DIR]
+Usage: python3 -I tools/validators/discovery_sources.py SCOPE_DIR_OR_CSV [...] [--cite FILE.md ...] [--text-dir DIR] [--pairs]
 
 Checks the ledger strictly (encoding, CRLF, header, ids, canonical_url dedupe, enumerations,
 access-versus-confidence caps, numbered claims and excerpts, 25-word excerpts) and resolves every
 `S001[2]` / `scope/S001[2]` citation in each scope's summary.md, notes/readme-fragment.md and any
---cite file. With --text-dir, excerpts are also looked up in DIR/<id>.txt (retrieved text, kept
-outside the destination). Never writes, fetches or changes anything. Exit 0 = no errors, 1 = errors, 2 = usage.
+--cite file. It recomputes the coverage table (type x access level, target met or unmet) from the ledger and
+fails when summary.md disagrees or calls an unmet target met, and requires the summary sections the skill names.
+With --text-dir, excerpts are also looked up in DIR/<id>.txt (retrieved text, kept outside the destination).
+With --pairs, every claim and its excerpt are printed side by side for a human pairing check; claim/excerpt
+pairs with no shared content word, or whose excerpt fits another claim better, are warned about.
+Never writes, fetches or changes anything. Exit 0 = no errors, 1 = errors, 2 = usage.
 """
 import argparse
 import csv
@@ -31,15 +35,31 @@ X_HOSTS = {'x.com', 'www.x.com', 'twitter.com', 'www.twitter.com', 'mobile.twitt
            'api.fxtwitter.com'}
 ID = re.compile(r'S\d{3,}')
 MAX_WORDS = 25
+BLOCK_REASONS = {'bot-challenge', 'timeout', 'login', 'paywall', 'http-403', 'http-404', 'empty-page'}
+REQUIRED_SECTIONS = ('coverage', 'supplied context', 'facts', 'inferences', 'open questions')
+COUNTED = ('full', 'partial', 'abstract')
+LEVELS = ('full', 'partial', 'abstract', 'snippet', 'blocked')
 
 
-def canonical_form(url):
-    """Rules of schema/discovery-sources.md 'Canonical URL rules' that can be applied without fetching."""
+def normalize_url(url):
+    """Rule 6 of the schema, applied to every canonical_url: lower-case scheme and host, no fragment, default
+    port, trailing slash or tracking parameter."""
     if url.startswith('supplied:'):
         return url
     parts = urlsplit(url)
     scheme, host = parts.scheme.lower(), (parts.hostname or '').lower()
-    path = parts.path
+    port = parts.port
+    netloc = host if port in (None, {'http': 80, 'https': 443}.get(scheme)) else f'{host}:{port}'
+    query = urlencode([(k, v) for k, v in parse_qsl(parts.query, keep_blank_values=True) if not TRACKING.fullmatch(k)])
+    return f'{scheme}://{netloc}{parts.path.rstrip("/")}' + (f'?{query}' if query else '')
+
+
+def canonical_form(url):
+    """Identity rules 2-5 of the schema (arXiv, DOI, X posts), then rule 6 for everything."""
+    if url.startswith('supplied:'):
+        return url
+    parts = urlsplit(url)
+    host, path = (parts.hostname or '').lower(), parts.path
     if host in X_HOSTS:
         match = re.match(r'/([^/]+)/status/(\d+)', path)
         if match:
@@ -50,10 +70,7 @@ def canonical_form(url):
             return f'https://arxiv.org/abs/{match.group(1)}'
     if host in ('doi.org', 'dx.doi.org'):
         return 'https://doi.org' + path.lower().rstrip('/')
-    port = parts.port
-    netloc = host if port in (None, {'http': 80, 'https': 443}.get(scheme)) else f'{host}:{port}'
-    query = urlencode([(k, v) for k, v in parse_qsl(parts.query, keep_blank_values=True) if not TRACKING.fullmatch(k)])
-    return f'{scheme}://{netloc}{path.rstrip("/")}' + (f'?{query}' if query else '')
+    return normalize_url(url)
 
 
 def normalize_text(text):
@@ -179,9 +196,12 @@ def check_row(r, where, report):
             report.error(where, f'{name} is not an http(s) URL or supplied:<label>')
         elif re.search(r'\s', value):
             report.error(where, f'{name} contains whitespace')
-    if r['canonical_url'] and r['canonical_url'] != canonical_form(r['canonical_url']):
-        report.warn(where, f'canonical_url not in normalized form (expected {canonical_form(r["canonical_url"])}); '
-                           'fine only when it is the source\'s own declared canonical')
+    if r['canonical_url'] and r['canonical_url'] != normalize_url(r['canonical_url']):
+        report.error(where, f'canonical_url must be normalized (rule 6: no trailing slash, fragment, default port, '
+                            f'tracking parameter or upper-case host); expected {normalize_url(r["canonical_url"])}')
+    elif r['canonical_url'] and r['canonical_url'] != canonical_form(r['canonical_url']):
+        report.warn(where, f'canonical_url differs from the arXiv, DOI or X identity rule (expected '
+                           f'{canonical_form(r["canonical_url"])}); fine only for a source-declared canonical')
     if r['source_type'] and r['source_type'] not in SOURCE_TYPES:
         report.error(where, f'source_type {r["source_type"]!r} not in {sorted(SOURCE_TYPES)}')
     if r['access_level'] and r['access_level'] not in ACCESS:
@@ -193,13 +213,21 @@ def check_row(r, where, report):
     if r['published'] and not date_ok(r['published'], True):
         report.error(where, 'published must be blank or a real YYYY, YYYY-MM or YYYY-MM-DD date')
     access, confidence, notes = r['access_level'], r['confidence'], r['notes']
+    if r['source_type'] == 'oss' and r['published'] and 'release:' not in notes:
+        report.warn(where, "oss published must be the latest release date: say which in notes ('release: <tag>'); "
+                           'never a push, commit or URL date')
     if access == 'blocked':
         if confidence != 'unverified':
             report.error(where, 'blocked rows must have confidence unverified')
         if r['claim_extracted'].strip() or r['locator_or_excerpt'].strip():
             report.error(where, 'blocked rows must have empty claim_extracted and locator_or_excerpt')
-        if not notes.lstrip().lower().startswith('blocked:'):
-            report.error(where, "blocked rows need notes starting 'blocked: <reason>'")
+        shape = re.match(r'\s*blocked: ([a-z0-9-]+); tried: (.+)', notes)
+        if not shape or shape.group(1) not in BLOCK_REASONS:
+            report.error(where, "blocked rows need notes 'blocked: <reason>; tried: <route> + <route>' "
+                                f'with reason one of {sorted(BLOCK_REASONS)}')
+        elif len([x for x in re.split(r'\s\+\s', shape.group(2).split('. ')[0]) if x.strip()]) < 2:
+            report.error(where, 'blocked rows must name at least two routes tried (the first plus one alternate), '
+                                "separated by ' + '")
         return
     if confidence == 'unverified':
         report.error(where, 'confidence unverified is only for blocked rows')
@@ -250,6 +278,123 @@ def check_text(ledger, text_dir, label, report):
                     report.error(f'{label}:{rid}', f'[{n}] excerpt not found in {path.name} after normalization')
     if unchecked:
         report.info.append(f'{label}: {unchecked} rows had no {text_dir.name}/<id>.txt and were not checked against text')
+
+
+STOP = set('the and for with that this from are was were has have had not but its their they them than then into onto over '
+           'per via any all can may one two each only also which when where what who how does did out use used using '
+           'about after before between under more most less other such these those will would could should there here'.split())
+
+
+def words(text):
+    return {w for w in re.findall(r'[a-z0-9][a-z0-9.%$,-]*[a-z0-9%]|[a-z0-9]', text.lower().replace('\u2019', "'"))
+            if w not in STOP and (len(w) >= 3 or w.isdigit())}
+
+
+def pairs_of(r):
+    """[(n, claim, locator, excerpt)] for a row with well-formed numbering, else []."""
+    claims = numbered(r['claim_extracted'], r'(?:^|(?<=\s))\[(\d+)\](?=\s)') or []
+    entries = dict(numbered(r['locator_or_excerpt'], r'(?:^|(?<=; ))\[(\d+)\](?=\s)') or [])
+    out = []
+    for n, claim in claims:
+        match = re.match(r'(.+?):\s+"(.*)"$', entries.get(n, ''), re.S)
+        out.append((n, claim, match.group(1) if match else '', match.group(2) if match else ''))
+    return out
+
+
+def check_pairing(ledger, label, report, show):
+    """Each excerpt must share content words with its own claim and fit it at least as well as any sibling claim."""
+    for rid, r in ledger.items():
+        items = pairs_of(r)
+        for n, claim, locator, excerpt in items:
+            if show:
+                print(f'pair   {label[:-12]}/{rid}[{n}]\n         claim:   {claim}\n         locator: {locator}\n'
+                      f'         excerpt: "{excerpt}"')
+            if not excerpt:
+                continue
+            own, cw = len(words(claim) & words(locator + ' ' + excerpt)), words(claim)
+            better = [m for m, _, loc2, ex2 in items if m != n and len(cw & words(loc2 + ' ' + ex2)) > own]
+            if own == 0:
+                report.warn(f'{label}:{rid}[{n}]', 'claim and its excerpt share no content word: check the pairing')
+            elif better:
+                report.warn(f'{label}:{rid}[{n}]', f'claim fits the excerpt of [{better[0]}] better than its own: '
+                                                   'check for a swapped pair')
+
+
+def heading_sections(text):
+    """{lower-case heading text: body} for ## headings."""
+    parts = re.split(r'^##+\s+(.+?)\s*$', text, flags=re.M)
+    return {parts[i].strip().lower(): parts[i + 1] for i in range(1, len(parts) - 1, 2)}
+
+
+def source_types(text):
+    match = re.search(r'Source types:\**\s*([a-z, ]+)', text, re.I)
+    found = [t.strip() for t in (match.group(1).split(',') if match else []) if t.strip() in SOURCE_TYPES - {'other'}]
+    return found or ['paper', 'oss', 'app', 'article']
+
+
+def coverage(ledger):
+    table = {}
+    for r in ledger.values():
+        if r['relevance_to_scope'].lower().startswith('out of scope'):
+            continue
+        row = table.setdefault(r['source_type'], dict.fromkeys(LEVELS, 0))
+        if r['access_level'] in row:
+            row[r['access_level']] += 1
+    return table
+
+
+def check_summary(summary, label, slug, ledger, report):
+    text = summary.read_text(encoding='utf-8')
+    sections = heading_sections(text)
+    for name in REQUIRED_SECTIONS:
+        body = next((v for k, v in sections.items() if k.startswith(name)), None)
+        if body is None:
+            report.error(label, f"missing required section '## {name.title()}'")
+        elif not body.strip():
+            report.error(label, f"section '## {name.title()}' is empty (write 'None supplied.' or 'None.' if so)")
+    body = next((v for k, v in sections.items() if k.startswith('coverage')), '')
+    declared = {}
+    for ln in body.splitlines():
+        cells = [c.strip().lower() for c in ln.strip().strip('|').split('|')]
+        if ln.lstrip().startswith('|') and cells and cells[0] in SOURCE_TYPES:
+            declared[cells[0]] = cells[1:]
+    ledger_cov, unmet, header = coverage(ledger), [], list(LEVELS)
+    for t in source_types(text):
+        row = ledger_cov.get(t, dict.fromkeys(header, 0))
+        counted = sum(row[a] for a in COUNTED)
+        cells = declared.get(t)
+        if cells is None:
+            report.error(label, f'coverage table has no row for source type {t!r}')
+            continue
+        want = [str(row[a]) for a in header] + [str(counted)]
+        if cells[:len(want)] != want or len(cells) != len(want) + 2 or not cells[-2].isdigit() \
+                or cells[-1] not in ('yes', 'no'):
+            report.error(label, f'coverage row {t!r} must read | {t} | ' + ' | '.join(want) + ' | <target> | yes/no |'
+                                f' (columns {header} + counted + target + met); got {cells}')
+            continue
+        met = 'yes' if counted >= int(cells[-2]) else 'no'
+        if met != cells[-1]:
+            report.error(label, f'coverage row {t!r}: {counted} counted against target {cells[-2]} is {met!r}, '
+                                f'summary says {cells[-1]!r}')
+        if met == 'no':
+            unmet.append(t)
+        report.info.append(f'{label}: coverage {t}: counted {counted} (' +
+                           ', '.join(f'{a} {row[a]}' for a in header) + f') target {cells[-2]} -> '
+                           + ('met' if met == 'yes' else 'UNMET'))
+    prose = '\n'.join(ln for ln in text.splitlines() if not ln.lstrip().startswith('|'))
+    names = {'paper': r'papers?', 'oss': r'oss|open-source', 'app': r'apps?', 'article': r'articles?'}
+    for ln in prose.splitlines():
+        low = ln.lower()
+        if not re.search(r'\b(met|reached|achieved|satisfied)\b', low) or re.search(
+                r"\b(not|unmet|un-met|short|missed|fell|below|fail\w*|n't)\b", low):
+            continue
+        for t in unmet:
+            if re.search(r'\b(' + names[t] + r')\b', low):
+                report.error(label, f'text says the {t} target is met but the ledger counts it unmet: {ln.strip()[:100]}')
+        if unmet and re.search(r'\b(target|targets|coverage)\b', low) and not any(
+                re.search(r'\b(' + n + r')\b', low) for n in names.values()):
+            report.error(label, f'text says the coverage target is met but unmet types remain ({", ".join(unmet)}): '
+                                f'{ln.strip()[:100]}')
 
 
 def strip_code(text):
@@ -307,6 +452,7 @@ def main(argv=None):
     parser.add_argument('scopes', nargs='+', help='scope folder (with sources.csv) or a sources.csv path')
     parser.add_argument('--cite', action='append', default=[], metavar='FILE.md',
                         help='extra Markdown file whose citations resolve against the FIRST scope (for example the root README)')
+    parser.add_argument('--pairs', action='store_true', help='print every claim and its excerpt side by side')
     parser.add_argument('--text-dir', metavar='DIR', help='folder of retrieved text, one <id>.txt per row')
     args = parser.parse_args(argv)
     report, scopes, dirs = Report(), {}, {}
@@ -325,6 +471,7 @@ def main(argv=None):
             key = f'{ledger[rid]["source_type"]}/{ledger[rid]["access_level"]}'
             counts[key] = counts.get(key, 0) + 1
         report.info.append(f'{label}: {len(order)} rows {dict(sorted(counts.items()))}')
+        check_pairing(ledger, label, report, args.pairs)
         if args.text_dir:
             check_text(ledger, Path(args.text_dir), label, report)
 
@@ -343,6 +490,7 @@ def main(argv=None):
         if summary.is_file():
             cited = check_citations(summary, f'{slug}/summary.md', slug, scopes, report, lookup)
             report.info.append(f'{slug}/summary.md: {cited} citations resolved')
+            check_summary(summary, f'{slug}/summary.md', slug, scopes[slug], report)
             last = [ln for ln in summary.read_text(encoding='utf-8').splitlines() if ln.strip()]
             if not last or not last[-1].startswith('Knowledge gaps:'):
                 report.error(f'{slug}/summary.md', "last non-empty line must start with 'Knowledge gaps:'")

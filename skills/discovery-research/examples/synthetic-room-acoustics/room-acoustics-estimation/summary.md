@@ -7,9 +7,23 @@
 - **Question:** What open or commercial tools estimate reverberation time for a small room at concept stage, and what do they cover?
 - **Sub-questions:** Q1 methods published for small rooms; Q2 open-source tools and their maintenance; Q3 commercial offers and prices; Q4 coverage of non-rectangular rooms.
 - **Source types:** paper, oss, app, article. **Window:** no limit. **Language:** English.
+- **Coverage target:** 2 read sources per type (lowered by the user from the default 5), counted as in the table below.
 - **Budget:** 14 attempts (lowered by the user from the default 60). **Spent:** 14 (paper 5, oss 3, app 3, article 3). **Stop reason:** budget spent. Q4 stays open.
 - **Answered by:** Q1 S001; Q2 S002; Q3 S003; Q4 open (S006 blocked).
 - **Run date:** 2026-12-14. Ledger: [sources.csv](sources.csv). Queries and dead ends: [notes/queries.md](notes/queries.md).
+
+## Coverage
+
+Counted = `full` + `partial` + `abstract` rows in scope; `snippet` and `blocked` rows are leads. The checker recomputes this table from the ledger.
+
+| Type | full | partial | abstract | snippet | blocked | counted | target | met |
+|---|---|---|---|---|---|---|---|---|
+| paper | 1 | 0 | 0 | 0 | 1 | 1 | 2 | no |
+| oss | 1 | 0 | 0 | 0 | 0 | 1 | 2 | no |
+| app | 1 | 0 | 0 | 1 | 0 | 1 | 2 | no |
+| article | 1 | 1 | 0 | 0 | 0 | 2 | 2 | yes |
+
+Only articles reached the target; paper, oss and app fell short on this budget.
 
 ## Facts
 
