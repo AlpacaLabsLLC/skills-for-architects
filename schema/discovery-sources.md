@@ -1,0 +1,60 @@
+# Discovery sources ledger
+
+`sources.csv` is the provenance ledger of a discovery-research folder, written by [`/as:discovery-research`](../skills/discovery-research/SKILL.md). One file per research scope, one row per source, exact header below. It records what was retrieved and what each source supports; it is evidence, not a decision record, and adopts nothing into a project, library or schedule.
+
+General CSV encoding, quoting and empty-value rules follow [csv-conventions.md](./csv-conventions.md) (UTF-8 without BOM, RFC 4180 quoting, empty field for unavailable values, no `null`/`N/A` placeholders). This ledger is a derived research artifact: it is not a project-root library and has no native mutation owner.
+
+## Header (15 columns, exact order and case)
+
+```csv
+id,url,canonical_url,title,author_org,published,retrieved,source_type,access_level,claim_extracted,relevance_to_scope,confidence,locator_or_excerpt,license_or_usage,notes
+```
+
+A header that differs in name, order or count is invalid; fix the file rather than adding columns. Put anything extra in `notes`.
+
+## Field definitions
+
+| Column | Required | Definition |
+|---|---|---|
+| `id` | yes | `S` plus at least three digits (`S001`). Unique within the file, assigned in order of first retrieval, never reused or renumbered, even when a row is superseded. Cite as `S001` inside a scope and `<scope-slug>/S001` across scopes. |
+| `url` | yes | The URL actually requested or opened, exactly as used (tracking parameters and all). For a user-supplied file with no URL, `supplied:<label>` where the label is a short user-chosen name, never an absolute path. |
+| `canonical_url` | yes | Normalized identity used for deduplication; rules below. Unique within the file. |
+| `title` | yes | Title as shown by the source. If unavailable, leave a short descriptive label in square brackets, for example `[untitled pricing page]`. |
+| `author_org` | no | Authors, maintaining organization or publisher exactly as shown. Several authors are separated by `; `. Blank when not shown; never inferred. |
+| `published` | no | Publication or last-release date shown by the source, ISO 8601 (`YYYY`, `YYYY-MM` or `YYYY-MM-DD`, as precisely as the source states). Blank when unknown; never guessed. |
+| `retrieved` | yes | `YYYY-MM-DD` of the actual retrieval that produced the claims in this row (host clock date). A re-retrieval updates this date and is noted in `notes`. |
+| `source_type` | yes | One of `paper`, `oss`, `app`, `article`, `other`. Posts and threads on social platforms are `article`; user-supplied documents and anything else are `other`. |
+| `access_level` | yes | What was actually read: `full` (the whole document/page/post was retrieved as text), `abstract` (abstract, README summary or landing-page description only), `snippet` (only a search-result snippet or API metadata) or `blocked` (login wall, paywall, bot block, error or no usable content). |
+| `claim_extracted` | see rules | The claims taken from this source, numbered `[1] … [2] …`, each a short, self-contained statement of what the source says, with its unit and as-of date for anything that changes (stars, price, version, citation count). Empty when `access_level` is `blocked`. |
+| `relevance_to_scope` | yes | One sentence on why the row matters to the scope, or `out of scope: <reason>` for a source kept so it is not re-examined. |
+| `confidence` | yes | `high`, `medium`, `low` or `unverified`; rules below. |
+| `locator_or_excerpt` | see rules | One entry per claim, numbered to match: `[1] <locator>: "<verbatim excerpt>"`. A locator is a page, section, table, line range, heading, API field or timestamp; an excerpt is a short verbatim quotation, at most about 25 words. Empty when `access_level` is `blocked`. |
+| `license_or_usage` | no | Reuse terms the source itself states: the SPDX identifier for code (as reported by the repository or registry), the license of a paper, or a short note such as `all rights reserved` or `terms restrict scraping`. Blank when unstated; never inferred from the domain. |
+| `notes` | no | Everything else: alternate URLs (`alt:`), version read, route used (`via mirror`, `via archive snapshot`, `tool-summarized`), superseded-by, conflicts with other rows (`conflicts-with: S004[2]`), re-retrieval history, why blocked. |
+
+## Canonical URL rules
+
+Apply in order and stop at the first that fits:
+
+1. Use the source's own declared canonical (a `rel=canonical` link, the final URL after redirects, or the identifier the registry returns) when it was observed.
+2. arXiv: `https://arxiv.org/abs/<id>` without the version suffix; `/pdf/` and `/html/` forms collapse into it. Record the version read in `notes`.
+3. DOI: `https://doi.org/<doi>` in lower case.
+4. GitHub repository: `https://github.com/<owner>/<repo>` with the owner and repo spelling the API reports; file, issue and release URLs keep their path under that base.
+5. Posts on X: `https://x.com/<user>/status/<id>`; `twitter.com` and mirror hosts (`fxtwitter.com`, `api.fxtwitter.com`) collapse into it. Record the mirror in `notes`.
+6. Otherwise: lower-case scheme and host, drop the fragment (keep it as locator), the default port, a trailing slash, and tracking parameters (`utm_*`, `fbclid`, `gclid`, `mc_cid`, `mc_eid`, `ref`, `ref_src`). Keep parameters that select content.
+
+Two rows in one file must not share a `canonical_url`. A preprint and its published version are one work: keep one row for the version actually read and list the other as `alt:` in `notes`; use a second row only when the two differ in the claims relied on.
+
+## Row rules
+
+- **One claim, one row.** Every claim, number, date, price or count in a `summary.md` cites a ledger id and claim number, such as `S003[2]`. A statement without a row is not written.
+- **Blocked means unverified.** For `access_level` = `blocked`: `claim_extracted` and `locator_or_excerpt` stay empty, `confidence` is `unverified`, and `notes` says what was attempted and what blocked it. Anything learned from the title or search metadata alone belongs in `notes`, labelled as such, never in `claim_extracted`.
+- **Snippet rows are weak.** `snippet` caps `confidence` at `low`. `abstract` caps it at `medium` for claims stated in the abstract and allows no claims about content the abstract does not state.
+- **Confidence.** `high`: primary source read in full and the claim is stated or visible in it. `medium`: primary source read only in part, secondary reporting of a primary, or a claim that needs light interpretation. `low`: snippet, vendor marketing with no supporting detail, a single weak source, or a source whose date or authorship is unclear. `unverified`: blocked or not read.
+- **Time-sensitive values** (stars, last commit, price, version, citation count, availability) carry their as-of date in the claim, and the database that produced them. Different databases give different citation counts; do not mix them.
+- **Excerpts are verbatim.** If the retrieval tool paraphrased or summarized the page instead of returning its text, do not present its output as an excerpt; mark `tool-summarized` in `notes` and cap `confidence` at `medium`.
+- **Append-only history.** Rows are not deleted. A wrong or superseded row stays, with `notes` naming the correction; changed claims on re-retrieval update the row and record the previous value in `notes`.
+
+## Related files in a discovery folder
+
+The ledger is one part of the folder layout owned by [`/as:discovery-research`](../skills/discovery-research/SKILL.md): `README.md` (index), and per scope `summary.md`, `sources.csv` and `notes/` (with `notes/queries.md`, the log of queries tried and dead ends). The query log is free-form Markdown with the columns that skill defines; it has no schema contract of its own.

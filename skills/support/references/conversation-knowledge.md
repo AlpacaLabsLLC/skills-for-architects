@@ -53,6 +53,7 @@ For questions asking what Arch Studio offers, use this catalog to name skills an
 | site-history | Neighborhood context, landmarks, activity, and planned development |
 | zoning-analysis-nyc | NYC FAR, height, setback, and use analysis |
 | zoning-envelope | Self-contained interactive 3D zoning envelope |
+| discovery-research | Provenance-tracked discovery folder from a scope: papers, open-source projects, apps and articles, with a cited source ledger |
 | workplace-programmer | Workplace programs from headcount and work style |
 | occupancy-calculator | IBC occupancy loads, egress, exits, and plumbing fixtures |
 | spec-writer | Project Manual specification sections with review markers |

@@ -233,6 +233,7 @@
     "skill:color-palette-generator": "skills/color-palette-generator/host-contract.json",
     "skill:csv-to-sif": "skills/csv-to-sif/host-contract.json",
     "skill:demographics-analysis": "skills/demographics-analysis/host-contract.json",
+    "skill:discovery-research": "skills/discovery-research/host-contract.json",
     "skill:environmental-analysis": "skills/environmental-analysis/host-contract.json",
     "skill:epd-compare": "skills/epd-compare/host-contract.json",
     "skill:epd-parser": "skills/epd-parser/host-contract.json",

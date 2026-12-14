@@ -66,6 +66,12 @@ Project records form a linked graph of plain files. `/as:project` is the setup a
 | [`/as:zoning-analysis-nyc`](./zoning-analysis-nyc) | NYC FAR, height, setback, and use analysis |
 | [`/as:zoning-envelope`](./zoning-envelope) | Self-contained interactive 3D zoning envelope |
 
+### Research
+
+| Skill | Description |
+|-------|-------------|
+| [`/as:discovery-research`](./discovery-research) | Provenance-tracked discovery folder from a scope: papers, open-source projects, apps and articles, with a cited source ledger |
+
 ### Programming and specifications
 
 | Skill | Description |

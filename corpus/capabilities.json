@@ -268,6 +268,62 @@
       "hostContract": "skills/demographics-analysis/host-contract.json"
     },
     {
+      "id": "skill:discovery-research",
+      "path": "skills/discovery-research/SKILL.md",
+      "execution": "instructions",
+      "dependencies": [
+        "knowledge:host-contracts"
+      ],
+      "description": "Turn a research scope or question into a provenance-tracked discovery folder covering papers, open-source projects, apps and articles, with per-scope summaries and a sources.csv ledger. Use for landscape scans, tool or literature surveys and \"what exists for X\" questions; not for FF&E products, EPDs or site research, which have their own skills.",
+      "triggers": [
+        "survey papers, open-source projects, apps and articles on a topic",
+        "build a provenance-tracked discovery folder for a research scope"
+      ],
+      "exclusions": [
+        "state a claim or number without a source-ledger row",
+        "summarize a blocked, paywalled or unread source from memory",
+        "source FF&E products, EPDs or site conditions, which their own skills own",
+        "adopt findings into project records, libraries or schedules"
+      ],
+      "inputs": [
+        "Supplied scope or question, selected source types, time window and query budget; exact destination folder for the discovery output"
+      ],
+      "outputs": [
+        "Discovery folder with an index, per-scope summary separating facts, inferences and open questions, a fixed-schema sources.csv ledger and a query log; blocked sources and knowledge gaps stated"
+      ],
+      "references": [
+        "docs/host-harness-contract.md",
+        "docs/host-adapters.md",
+        "corpus/host-contracts.json",
+        "docs/completion-reporting.md",
+        "skills/discovery-research/host-contract.json",
+        "schema/discovery-sources.md",
+        "schema/csv-conventions.md"
+      ],
+      "conditionalReferences": [
+        {
+          "path": "skills/project/references/context-resolution.md",
+          "when": "Only for project-bound work or a requested record/document handoff; standalone research needs no project."
+        }
+      ],
+      "executionOwner": "host",
+      "handoffs": [
+        {
+          "target": "skill:product-research",
+          "when": "Only when the request becomes a sourced FF&E product search; inherit scope, source evidence and existing authorization."
+        },
+        {
+          "target": "skill:epd-research",
+          "when": "Only when the request becomes a source-verified EPD search; inherit scope, source evidence and existing authorization."
+        },
+        {
+          "target": "skill:receive",
+          "when": "Only for requested durable project report placement and registration with exact source and destination evidence."
+        }
+      ],
+      "hostContract": "skills/discovery-research/host-contract.json"
+    },
+    {
       "id": "skill:drawing-quantity-extract",
       "path": "skills/drawing-quantity-extract/SKILL.md",
       "execution": "instructions",

@@ -13,7 +13,7 @@ A listed procedure is not proof of executable tooling, legal coverage or a valid
 | [3D / BIM modeling](../clusters/modeling.json) | `rhino-setup`, `rhino-model`, `rhino-batch-image-export`, `rhino-thinline`, `rhino-axon`, `rhino-bom`, `rhino-agent-team` | No cluster-wide coverage; inspect individual skill |
 | [Presentations](../clusters/presentations.json) | `slide-deck-generator`, `color-palette-generator`, `resize-images`, `zoning-envelope` | No cluster-wide coverage; inspect individual skill |
 | [Programming](../clusters/programming.json) | `workplace-programmer`, `occupancy-calculator` | jurisdiction:us-ny-nyc |
-| [Project Management](../clusters/project-management.json) | `project`, `workplan`, `tasklist`, `timetracker`, `meeting-minutes`, `site-visit-report`, `agreement`, `architecture-knowledge`, `receive` | No cluster-wide coverage; inspect individual skill |
+| [Project Management](../clusters/project-management.json) | `project`, `workplan`, `tasklist`, `timetracker`, `meeting-minutes`, `site-visit-report`, `agreement`, `architecture-knowledge`, `discovery-research`, `receive` | No cluster-wide coverage; inspect individual skill |
 | [Site & Zoning](../clusters/site-zoning.json) | `zoning-analysis-nyc`, `zoning-envelope`, `environmental-analysis`, `mobility-analysis`, `demographics-analysis`, `site-history` | jurisdiction:us-ny-nyc |
 | [Specifications](../clusters/specifications.json) | `spec-writer`, `epd-to-spec`, `architecture-knowledge` | No cluster-wide coverage; inspect individual skill |
 | [Sustainability](../clusters/sustainability.json) | `epd-research`, `epd-parser`, `epd-compare`, `epd-to-spec`, `environmental-analysis` | No cluster-wide coverage; inspect individual skill |

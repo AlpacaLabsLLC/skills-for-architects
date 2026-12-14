@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- **`discovery-research`** turns a research scope into a discovery folder: papers, open-source projects, apps and articles, with a summary per scope that keeps facts, inferences and open questions apart. Every claim cites a row in a `sources.csv` ledger with a fixed schema ([`schema/discovery-sources.md`](./schema/discovery-sources.md)); blocked or paywalled sources are marked unverified and never summarized from memory, queries and dead ends are logged, sources are deduplicated by canonical URL, and each scope has a query budget and stop condition. It writes only to the folder you name and uses public sources and supplied documents.
+
 ## [1.5.4] - 2026-11-25
 
 A release on 1.5.3 that adds the Rhino cluster: seven skills for architectural modeling in Rhino 9 on macOS and Windows, with two ways in and the same skills in both: from Rhino's AI panel, or from your terminal, with Claude Code or another agent connected through Rhino 9's built-in MCP server (see the README). It also adds `start` and points the FF&E skills to the optional Norma index. It is **not fully compatible** with 1.5.3: it removes the Norma assistant and the agent definitions and renames `norma-support` to `support`, with no aliases; see Breaking for what to do instead. Install or update the plugin, then open a new AI panel session in Rhino 9, or connect your agent with `MCPConnect` and `MCPStart`.
