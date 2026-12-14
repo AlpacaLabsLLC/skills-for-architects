@@ -71,6 +71,7 @@
     "tool:product-library": "portable",
     "tool:product-observations": "portable",
     "tool:geographic-applicability": "portable",
+    "tool:discovery-sources": "portable",
     "tool:product-url-clip": "portable",
     "skill:product-url-clip": "portable",
     "skill:drawing-quantity-extract": "portable",

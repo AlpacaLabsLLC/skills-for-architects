@@ -3,3 +3,5 @@
 # Claude Code makes when it installs the plugin from a marketplace.
 *.sh text eol=lf
 hooks/** text eol=lf
+# The discovery-research example ledger is CRLF by contract (schema/csv-conventions.md); keep its bytes on every checkout.
+skills/discovery-research/examples/**/*.csv -text

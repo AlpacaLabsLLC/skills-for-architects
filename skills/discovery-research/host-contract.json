@@ -28,7 +28,7 @@
     },
     {
       "mode": "file-output",
-      "when": "For the discovery folder (README.md, summary.md, sources.csv, notes/) at the exact destination the user names; inline answers need no write.",
+      "when": "For the discovery folder (README.md, summary.md, sources.csv, notes/) at the exact destination the user names; inline answers need no write. The read-only checker `tools/validators/discovery_sources.py` runs where a shell exists (`process.run`, optional).",
       "required": [
         "file.read",
         "file.write"
@@ -45,6 +45,8 @@
   "execution": {
     "model": "harness-native",
     "contract": "schema/discovery-sources.md",
-    "operations": []
+    "operations": [
+      "discovery_sources.validate"
+    ]
   }
 }

@@ -9,18 +9,18 @@
 | Run date | 2026-12-14 |
 | Source types | paper, oss, app, article |
 | Time window | none |
-| Query budget | 12 per scope (user-lowered from the default 40) |
-| Stop condition | budget spent, 8 attempts without a new relevant URL, or every sub-question answered by two independent rows |
+| Query budget | 14 per scope (user-lowered from the default 60) |
+| Stop condition | budget spent, 8 consecutive attempts without a new relevant URL, or every sub-question answered by two independent rows |
 
 ## Scopes
 
 | Scope | Summary | Ledger | Rows (paper / oss / app / article) | Blocked or snippet | Stop reason |
 |---|---|---|---|---|---|
-| [room-acoustics-estimation](room-acoustics-estimation/summary.md) | Tools and methods for early-stage reverberation estimates in small rooms | [sources.csv](room-acoustics-estimation/sources.csv) | 7 total: 2 / 1 / 2 / 2 | 1 blocked, 1 snippet | Budget spent (12 of 12) |
+| [room-acoustics-estimation](room-acoustics-estimation/summary.md) | Tools and methods for early-stage reverberation estimates in small rooms | [sources.csv](room-acoustics-estimation/sources.csv) | 7 total: 2 / 1 / 2 / 2 | 1 blocked, 1 snippet, 1 partial | Budget spent (14 of 14) |
 
 ## Shared sources
 
-None: this example has a single scope. With several scopes, list here every canonical URL that appears in more than one ledger, with the ids in each.
+None: this example has a single scope. With several scopes, list here every canonical URL that appears in more than one ledger, with the ids in each; `discovery_sources.py` given all the scope folders prints them. Each scope run that does not own this file writes `notes/readme-fragment.md` and the coordinating run builds this index from the fragments.
 
 ## Open across scopes
 
