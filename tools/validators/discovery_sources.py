@@ -2,6 +2,7 @@
 """Read-only checker for discovery-research folders (schema/discovery-sources.md).
 
 Usage: python3 -I tools/validators/discovery_sources.py SCOPE_DIR_OR_CSV [...] [--cite FILE.md ...] [--text-dir DIR] [--pairs]
+       [--index README.md [--supplied-terms a,b]]
 
 Checks the ledger strictly (encoding, CRLF, header, ids, canonical_url dedupe, enumerations,
 access-versus-confidence caps, numbered claims and excerpts, 25-word excerpts) and resolves every
@@ -12,6 +13,8 @@ With --text-dir, excerpts are also looked up in DIR/<id>.txt and DIR/<id>.json (
 destination) and the checked and unchecked row counts are reported.
 With --pairs, every claim and its excerpt are printed side by side for a human pairing check; claim/excerpt
 pairs with no shared content word, or whose excerpt fits another claim better, are warned about.
+With --index, the root README's numbered `## Findings` points must each cite <scope>/S###[n] claims that resolve,
+and a `## Supplied context` section must exist (--supplied-terms flags listed terms used outside it).
 Never writes, fetches or changes anything. Exit 0 = no errors, 1 = errors, 2 = usage.
 """
 import argparse
@@ -36,7 +39,7 @@ X_HOSTS = {'x.com', 'www.x.com', 'twitter.com', 'www.twitter.com', 'mobile.twitt
            'api.fxtwitter.com'}
 ID = re.compile(r'S\d{3,}')
 MAX_WORDS = 25
-CONTRACT = 3  # printed so a run can say which revision of the rules it satisfied
+CONTRACT = 4  # printed so a run can say which revision of the rules it satisfied
 MAX_ROUTES = 4
 BLOCK_REASONS = {'bot-challenge', 'timeout', 'login', 'paywall', 'http-403', 'http-404', 'empty-page'}
 REQUIRED_SECTIONS = ('coverage', 'supplied context', 'facts', 'inferences', 'open questions')
@@ -220,6 +223,15 @@ def check_row(r, where, report):
     if r['source_type'] == 'oss' and r['published'] and 'release:' not in notes:
         report.warn(where, "oss published must be the latest release date: say which in notes ('release: <tag>'); "
                            'never a push, commit or URL date')
+    if re.search(r'ua-retry|user-agent|\bUA\b', notes, re.I) and not re.search(r'UA:\s*\S+/\S+', notes):
+        report.warn(where, "a user-agent retry needs the exact string recorded: 'ua-retry [UA: Mozilla/5.0 ...]'")
+    for n_, body in (numbered(r['locator_or_excerpt'], r'(?:^|(?<=; ))\[(\d+)\](?=\s)') or []):
+        fields = re.match(r'(?:API|GraphQL)\b(.+?):\s+"(.*)"$', body, re.I | re.S)
+        if fields:
+            count = max(len(re.split(r'\s*(?:\||,|\+|\band\b)\s*', fields.group(1).strip())),
+                        len(re.split(r'\s*\|\s*', fields.group(2))))
+            if count > 2:
+                report.warn(where, f'[{n_}] bundles {count} API fields in one claim: quote one field per claim')
     if access == 'blocked':
         if confidence != 'unverified':
             report.error(where, 'blocked rows must have confidence unverified')
@@ -390,10 +402,10 @@ def check_summary(summary, label, slug, ledger, report):
         independent, target = int(cells[-3]), int(cells[-2])
         tagged = sum(1 for r in ledger.values() if r['source_type'] == t and r['access_level'] in COUNTED
                      and not r['relevance_to_scope'].lower().startswith('out of scope')
-                     and re.search(r'\b(vendor-authored|sponsored)\b', r['notes']))
+                     and re.search(r'\b(vendor-authored|sponsored|own-subject)\b', r['notes']))
         if independent > counted - tagged:
             report.error(label, f'coverage row {t!r}: independent {independent} exceeds counted {counted} minus '
-                                f'{tagged} rows tagged vendor-authored or sponsored in notes')
+                                f'{tagged} rows tagged vendor-authored, sponsored or own-subject in notes')
         met = 'yes' if counted >= target else 'no'
         if met != cells[-1]:
             report.error(label, f'coverage row {t!r}: {counted} counted against target {target} is {met!r}, '
@@ -427,8 +439,9 @@ def strip_code(text):
     return re.sub(r'`[^`\n]*`', '', re.sub(r'```.*?```', '', text, flags=re.S))
 
 
-def check_citations(md_path, label, slug, scopes, report, lookup):
-    text = strip_code(md_path.read_text(encoding='utf-8'))
+def check_citations(md_path, label, slug, scopes, report, lookup, text=None, strict=False):
+    """Resolve S001[2] / scope/S001[2] citations; strict (index findings) needs the scope prefix and a claim number."""
+    text = strip_code(md_path.read_text(encoding='utf-8') if text is None else text)
     pattern = re.compile(r'(?<![\w/-])(?:(?P<scope>[a-z0-9][a-z0-9-]*)/)?(?P<id>S\d{3,})(?![\w]|\.\w)')
     cited = 0
     for match in pattern.finditer(text):
@@ -436,6 +449,9 @@ def check_citations(md_path, label, slug, scopes, report, lookup):
         where = f'{label}: {match.group(0)}'
         tail = text[match.end():match.end() + 12]
         claim = re.match(r'\[(\d+)\]', tail)
+        if strict and (not match.group('scope') or not claim):
+            report.error(where, 'index citations must read <scope-slug>/S###[n]')
+            continue
         if tail.startswith('[') and not claim:
             report.error(where, 'malformed claim citation (use one number per bracket, e.g. S001[1], S001[2])')
             continue
@@ -451,6 +467,36 @@ def check_citations(md_path, label, slug, scopes, report, lookup):
     return cited
 
 
+def check_index(path, report, lookup, first, terms):
+    label = path.name
+    text = path.read_text(encoding='utf-8')
+    sections = heading_sections(text)
+    findings = next((v for k, v in sections.items() if k.startswith('findings')), None)
+    supplied = next((v for k, v in sections.items() if k.startswith('supplied context')), None)
+    if findings is None:
+        report.error(label, "index has no numbered '## Findings' section")
+    else:
+        points = re.split(r'(?m)^\s*(?=\d+\.\s)', findings)
+        points = [p for p in points if re.match(r'\d+\.\s', p)]
+        if not points:
+            report.error(label, "'## Findings' has no numbered points")
+        for point in points:
+            number = point.split('.', 1)[0]
+            scoped = re.findall(r'(?<![\w/-])[a-z0-9][a-z0-9-]*/S\d{3,}\[\d+\]', point)
+            if not scoped:
+                report.error(f'{label}: finding {number}', 'cites no <scope-slug>/S###[n] claim')
+            check_citations(path, f'{label}: finding {number}', first, {}, report, lookup, text=point, strict=True)
+        report.info.append(f'{label}: {len(points)} numbered findings checked for citations')
+    if supplied is None:
+        report.error(label, "index has no '## Supplied context' section ('None supplied.' if empty)")
+    elif not supplied.strip():
+        report.error(label, "'## Supplied context' is empty")
+    for term in terms:
+        outside = re.sub(r'(?ms)^##+\s+supplied context.*?(?=^##+\s|\Z)', '', text, flags=re.I)
+        if re.search(r'(?i)\b' + re.escape(term) + r'\b', outside):
+            report.error(label, f'supplied term {term!r} appears outside the Supplied context section')
+
+
 def scan_queries(path, label, report):
     lines = [ln for ln in path.read_text(encoding='utf-8').splitlines() if ln.strip()]
     head = ' '.join(lines[:6])
@@ -460,6 +506,7 @@ def scan_queries(path, label, report):
     elif not re.search(r'Skill revision:\s*[0-9a-f]{7,}|Skill revision:\s*v?\d+(\.\d+)+', head):
         report.warn(label, "the Pre-read receipt names no 'Skill revision: <short sha or plugin version>'")
     text = path.read_text(encoding='utf-8')
+    allowance = [int(m.group(1)) for ln in lines[:14] for m in [re.match(r'(?:pass \d+ )?budget:\s*\+?(\d+)', ln.strip(), re.I)] if m]
     if '[redacted]' in text:
         if not re.search(r'^Redaction:', '\n'.join(lines[:8]), re.M | re.I):
             report.warn(label, "'[redacted]' appears but no 'Redaction: <date>, n<k>' line sits under the first line")
@@ -479,6 +526,10 @@ def scan_queries(path, label, report):
         report.warn(label, 'attempt numbers in the log are not 1..n in order')
     if type_col is None:
         report.warn(label, "query log has no 'type' column; per-type attempts cannot be counted")
+    if not allowance:
+        report.warn(label, "no 'Budget: <n>' line under the receipt (a later pass adds 'Pass 2 budget: <n> (authorized by ...)')")
+    elif total > sum(allowance):
+        report.error(label, f'{total} logged attempts exceed the stated allowance {sum(allowance)} ({allowance})')
     report.info.append(f'{label}: {total} logged attempts' + (f' by type {dict(sorted(counts.items()))}' if counts else ''))
 
 
@@ -487,6 +538,8 @@ def main(argv=None):
     parser.add_argument('scopes', nargs='+', help='scope folder (with sources.csv) or a sources.csv path')
     parser.add_argument('--cite', action='append', default=[], metavar='FILE.md',
                         help='extra Markdown file whose citations resolve against the FIRST scope (for example the root README)')
+    parser.add_argument('--index', metavar='README.md', help='root README index: check findings citations and Supplied context')
+    parser.add_argument('--supplied-terms', default='', help='comma-separated brief terms that must stay inside Supplied context')
     parser.add_argument('--pairs', action='store_true', help='print every claim and its excerpt side by side')
     parser.add_argument('--text-dir', metavar='DIR', help='folder of retrieved text, one <id>.txt per row')
     args = parser.parse_args(argv)
@@ -543,6 +596,8 @@ def main(argv=None):
     first = next(iter(dirs))
     for extra in args.cite:
         check_citations(Path(extra), extra, first, scopes, report, lookup)
+    if args.index:
+        check_index(Path(args.index), report, lookup, first, [t.strip() for t in args.supplied_terms.split(',') if t.strip()])
     if len(scopes) > 1:
         seen = {}
         for slug, ledger in scopes.items():

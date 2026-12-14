@@ -190,6 +190,60 @@ class DiscoverySourcesTest(unittest.TestCase):
         self.assertEqual(code, 0, out)
         self.assertIn('5 routes tried; the cap is 4', out)
 
+    def test_index_findings_supplied_context_and_terms(self):
+        index = self.tmp / 'README.md'
+        shutil.copy(EXAMPLE.parent / 'README.md', index)
+        text = index.read_text(encoding='utf-8')
+
+        def check(body, *extra):
+            index.write_text(body, encoding='utf-8')
+            return run(self.scope, '--index', index, *extra)
+
+        code, out = check(text)
+        self.assertEqual(code, 0, out)
+        self.assertIn('2 numbered findings checked', out)
+        cases = [('uncited finding', text.replace('Rests on room-acoustics-estimation/S003[2] and room-acoustics-estimation/S003[3], ', 'Rests on the vendor page, '),
+                  'finding 2: cites no <scope-slug>/S###[n]'),
+                 ('unscoped id', text.replace('room-acoustics-estimation/S003[3]', 'S003[3]'), 'index citations must read'),
+                 ('missing claim', text.replace('S003[3]', 'S003[9]'), 'has no claim [9]'),
+                 ('missing row', text.replace('S003[3]', 'S099[1]'), 'no such ledger row'),
+                 ('no findings', text.replace('## Findings', '## Notes'), "no numbered '## Findings'"),
+                 ('no supplied', text.replace('## Supplied context', '## Background'), "no '## Supplied context'")]
+        for name, body, expected in cases:
+            with self.subTest(name):
+                code, out = check(body)
+                self.assertEqual(code, 1, out)
+                self.assertIn(expected, out)
+        with self.subTest('supplied term'):
+            code, out = check(text.replace('Rests on room', 'Brent says so. Rests on room', 1), '--supplied-terms', 'Brent')
+            self.assertEqual(code, 1, out)
+            self.assertIn("supplied term 'Brent'", out)
+
+    def test_ua_retry_api_bundles_and_budget(self):
+        self.edit('S004', notes=self.rows()[3]['notes'] + ' route: ua-retry')
+        code, out = run(self.scope)
+        self.assertEqual(code, 0, out)
+        self.assertIn('needs the exact string recorded', out)
+        self.edit('S004', notes=self.rows()[3]['notes'] + ' ua-retry [UA: Mozilla/5.0 (X11; Linux x86_64) Gecko/20100101 Firefox/130.0]')
+        code, out = run(self.scope)
+        self.assertNotIn('needs the exact string', out)
+        self.edit('S002', locator_or_excerpt='[1] API stargazers_count | forks_count | open_issues_count: "1204 | 88 | 3"; '
+                                             '[2] API pushed_at: "2026-11-02T09:14:00Z"; [3] API license.spdx_id: "MIT"; '
+                                             '[4] README, Features: "shoebox rooms, per-octave RT60"; [5] API archived: "false"')
+        code, out = run(self.scope)
+        self.assertIn('bundles 3 API fields in one claim', out)
+        log = self.scope / 'notes' / 'queries.md'
+        text = log.read_text(encoding='utf-8')
+        log.write_text(text.replace('Budget: 14 (', 'Budget: 12 ('), encoding='utf-8')
+        self.assert_fails('14 logged attempts exceed the stated allowance 12')
+        log.write_text(text.replace('Budget: 14 (', 'Budget: 12 (').replace('\nBudget', '\nPass 2 budget: 2 (authorized by the user)\nBudget'),
+                       encoding='utf-8')
+        code, out = run(self.scope)
+        self.assertNotIn('exceed the stated allowance', out)
+        log.write_text('\n'.join(l for l in text.splitlines() if 'Budget:' not in l) + '\n', encoding='utf-8')
+        code, out = run(self.scope)
+        self.assertIn("no 'Budget: <n>' line", out)
+
     def test_pairing_warnings_and_listing(self):
         rows = self.rows()
         s1 = next(r for r in rows if r['id'] == 'S001')
