@@ -44,7 +44,7 @@ Follow [the definition schema and host boundaries](docs/agents.md). Keep one bou
 
 Add the file under `rules/`, its row in [`rules/README.md`](./rules/README.md), and in the same branch update the root `README.md`: the rule count and the Rules table. Lint compares the count with the files, and stops before the contract tests when they differ.
 
-A pull request stacked on another issue branch gets no automatic CI. See [when CI runs](./maintainers/release/README.md#where-a-release-branch-starts-and-when-ci-runs).
+A pull request stacked on another issue branch gets no automatic CI. Run the required checks locally before requesting review.
 
 ## Documentation ownership
 

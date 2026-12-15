@@ -46,12 +46,15 @@ for skill in ('product-research', 'product-match'):
                    'say which choices you made', 'a failed search is not an empty result'):
         assert phrase in text, f'{skill}: {phrase}'
 
-# The per-app plan covers every included server and every supported app.
-plan = read('maintainers/release/included-mcp-acceptance.md')
-for name in json.loads(read('mcp/plugin-servers.json'))['mcpServers']:
-    assert name in plan.lower(), name
-for app in ('Claude Code', 'Claude Desktop', 'Codex'):
-    assert plan.count(f'\n| {app}') == 2, f'{app}: needs a row in the apps and results tables'
+# The private per-app plan covers every included server and supported app.
+if Path('maintainers').is_dir():
+    plan = read('maintainers/release/included-mcp-acceptance.md')
+    for name in json.loads(read('mcp/plugin-servers.json'))['mcpServers']:
+        assert name in plan.lower(), name
+    for app in ('Claude Code', 'Claude Desktop', 'Codex'):
+        assert plan.count(f'\n| {app}') == 2, f'{app}: needs a row in the apps and results tables'
+else:
+    print('Public package: private per-app acceptance plan check omitted (maintainers absent)')
 assert '[plugins."as@skills-for-architects".mcp_servers.norma]\nenabled = false' in guide
 PY
 echo "✓ Norma is declared once for both apps, with no path, and the text says it is included"

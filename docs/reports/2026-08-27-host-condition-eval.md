@@ -1,7 +1,7 @@
 # Host-condition evaluation, 1.4.4 against a host-requirements patch
 
-Run 2026-08-27. 27 runs, $29.28. Harness and method in
-[`evals/host-conditions/`](../../evals/host-conditions/README.md).
+Run 2026-08-27. 27 runs, $29.28. The evaluation harness and detailed method
+are maintained privately and are not included in the public package.
 
 ## What was tested
 
