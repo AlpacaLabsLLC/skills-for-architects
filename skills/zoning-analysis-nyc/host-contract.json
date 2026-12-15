@@ -1,6 +1,6 @@
 {
   "path": "skills/zoning-analysis-nyc/SKILL.md",
-  "responsibility": "Analyze NYC lot zoning, FAR, height, setbacks, uses, and buildable envelope from PLUTO and the Zoning Resolution. Use for \"what can I build\"; use nyc-bsa for relief and zoning-envelope for 3D visualization.",
+  "responsibility": "Analyze NYC lot zoning, FAR, height, setbacks, uses, and buildable envelope from PLUTO and the Zoning Resolution, with an optional 3D view of the envelope. Use for \"what can I build\" or to see buildable massing in 3D; use nyc-bsa for relief.",
   "inputs": "Supplied task and selected source scope; exact destination only for requested persistence or application work. Load project context only when the task needs project records.",
   "owned_records": [],
   "non_owned_records": [
@@ -30,6 +30,19 @@
       "required": [
         "file.read",
         "file.write"
+      ],
+      "optional": [
+        "process.run"
+      ]
+    },
+    {
+      "mode": "render",
+      "when": "Only when the user accepts or requests the 3D envelope view.",
+      "required": [
+        "file.read",
+        "file.write",
+        "document.render",
+        "document.inspect"
       ],
       "optional": [
         "process.run"

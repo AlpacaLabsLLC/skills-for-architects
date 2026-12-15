@@ -6,6 +6,54 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.5.5] - 2026-12-15
+
+### Added
+
+- **Gemini CLI extension:** `gemini-extension.json` adds skills-only compatibility, verified on Gemini CLI 0.73.0 with all 69 skills discovered. No bundled Norma MCP or Arch Studio lifecycle hooks; agent execution is unverified.
+
+- **`discovery-research`** turns a research scope into a discovery folder: papers, open-source projects, apps and articles, with a summary per scope that keeps facts, inferences and open questions apart. Every claim cites a row in a `sources.csv` ledger with a fixed schema ([`schema/discovery-sources.md`](./schema/discovery-sources.md)); blocked or paywalled sources are marked unverified and never summarized from memory, queries and dead ends are logged, sources are deduplicated by canonical URL, and each scope has a query budget and stop condition. It writes only to the folder you name and uses public sources and supplied documents. A read-only checker, `tools/validators/discovery_sources.py`, validates the ledger (header, CRLF, ids, canonical-URL dedupe, access level against confidence, numbered claims and excerpts) and resolves summary citations. After three test runs the skill counts one network request as one attempt (default budget 60), adds a `partial` access level, treats search-tool prose as lead-only, keeps guessed URLs out of the ledger, has parallel scope runs write `notes/readme-fragment.md` for the coordinating run to merge, and gives supplied context and ideas their own summary sections. A fixed coverage table (type by access level, target met or unmet) is recomputed by the checker, which also requires two routes before a source is `blocked`, a `Supplied context` section, normalized canonical URLs, and prints claim/excerpt pairs for a human pairing check. A second review pass added: one quote per claim, a `independent` coverage column ("met, vendor-only"), API records alone never `full`, a four-attempt cap with standard alternate routes for blocked sources (browser User-Agent allowed on public pages only, never to defeat a challenge), in-place privacy redaction of the query log, a partial pre-read receipt with a skill revision, and the source-type playbooks moved to `references/playbooks.md`. A fourth pass added: a User-Agent retry is a plain retry of a public page with the exact string recorded (a challenge is never solved), numbered root-README findings that cite `<scope>/S###[n]` (checked with `--index`), a Supplied context section for the index, independence guidance for publishers' own reports, a stated allowance for continuation passes, and `modified:` and `snapshot:` notes instead of `published` for Updated and archive dates.
+
+- **Seven on-demand Markdown agent definitions.** Site researcher, zoning analyst, space programmer, materials researcher, document specialist, Rhino modeler and project records specialist point to existing skills, tool prerequisites and references. The host owns creation, permissions and execution; no always-on coordinator or native Codex registration is added. See [installation and limitations](docs/agents.md). Shipped 1.5.4 history remains unchanged.
+- **Task upgrade, only when you accept it.** `waiting` (with who), `deferred` and plain notes come with an upgraded task list. The task skill offers it the first time you need one of them, shows every change first, keeps the original file, and can undo it. Old status text is kept word for word in notes. A waiting task whose old text never said who stays marked as unresolved until you name the person. **Arch Studio 1.5.4 and earlier cannot use an upgraded task list**, so everyone on the project needs 1.5.5 or later. If you decline, the list stays as it is.
+- **One current value per fact.** When a project fact changes, `PROJECT.md` keeps the new value, and the old one goes to the decision that replaced it or to a dated entry in `FACTS-HISTORY.md`.
+- **Norma product search is included.** The plugin comes with the Norma index in Claude Code and Codex. You [connect it once](docs/norma-index.md#connect-it), with no account or password. Product searches go to Norma, with a random ID for your connection; your project files do not. You can [turn it off](docs/norma-index.md#turn-it-off), and every skill still works. If you already added Norma yourself, see [what happens](docs/norma-index.md#if-you-already-added-norma-yourself). A studio's own `.mcp.json` stays empty.
+- **A first task that is yours.** `start` explains what is included, asks about your work, and offers local studio setup or your first custom skill. It discloses the optional bundled Norma MCP and writes nothing until you choose a task and approve its destination.
+- **Studio setup walkthrough.** Governance, practice areas, memory and tooling in one concrete preview; practice areas are advisory. Time, invoice and change logs still start only on first use.
+- **Clear architecture vocabulary** across skills and documentation; stored identifiers are unchanged.
+- **Headless Rhino capture guidance.** Report unavailable images honestly and offer the saved document without replacing the user’s active document.
+- **Project check.** When a Claude Code session starts inside a project, the assistant gets a short brief: the project, its correspondence language and our role if recorded, the latest decisions, the open tasks and how many files are not in `DOCUMENTS.csv`. Files a skill made for itself in `ffe/jobs/` are counted separately, and files in a job's `delivery` folder count until they are registered. It also reminds the assistant to look in `DOCUMENTS.csv` before saying a file is missing. It only reads, and it is silent anywhere else. Ask the `project` skill for the same check at any time; it lists the files and offers to file them. Codex has no session-start check; ask for it there.
+- **One official copy of each project.** `PROJECT.md` says where the official copy lives. The project check warns when you are in another copy, names the registers that differ, and says when a git copy is behind as of its last fetch. Files that are not downloaded get a plain warning instead of looking missing. Setup warns before putting a git project in a synced folder. Assistant memory keeps preferences and pointers; project facts go in the project.
+- **Correspondence language and our role.** `PROJECT.md` can record both. Messages for a project are drafted in its language without being asked. The assistant reads the whole thread, shows the exact draft, sends only after a yes to that message, and then logs what was sent in `DOCUMENTS.csv`. Earlier projects keep working without the two rows.
+- **Web addresses as task sources.** A task can cite the issue or page it came from.
+
+### Changed
+
+- **No standalone Workflows inventory.** Removed obsolete category/count wording from current guidance and clarified manifest descriptions. Procedures and compositions remain in their owning skills; no standalone workflow files existed to delete.
+- **Skills work in the layout a project already has.** Earlier projects can be read and extended, including 8-column task lists and `TASKS.md`. Adding a task appends one row and changes no other. No project is converted because a skill ran.
+- **Saving a task or time entry is simpler.** The assistant reads the file again just before saving, saves in one step and checks the result. If the file changed in between, it stops and says so. It no longer refuses because it cannot prove that nothing else can edit the file, which Codex sometimes did. If two programs save the same list at almost the same instant, one change can be lost. The first time entry of a project works the same way: it creates `TIME.csv` and then adds its link to `PROJECT.md`. Documents, invoices and other records keep the stricter rule.
+- **Lighter project setup.** A new project starts with `PROJECT.md`, `DOCUMENTS.csv` and `TASKS.csv`. `TIME.csv`, `INVOICES.csv` and `CHANGES.csv` appear on first use. **Known limit:** Plugin 1.5.4 and instructions from 1.5.3 cannot log time or invoices in a new project until 1.5.5 has created those files.
+- **Checks say passed, failed or not checked.** Takeoffs, schedules, spec books and reports are compared with the brief. A check with no data is not a pass, and work that agrees with itself but misses the brief fails.
+- **`start` is also the help page.** It answers "what can Arch Studio do" and "help me connect or fix this". `tool-catalog` and `support` still work and say so.
+- **A zoning analysis offers a 3D view at the end:** an artifact in Claude, an HTML file elsewhere. It draws only what the analysis states and labels unverified inputs as unverified. `zoning-envelope` still works and uses the same steps.
+- **The session line no longer names `workplan`.** It asks the assistant to show the steps and outputs first on larger work.
+- **Presentations is no longer a practice area.** Its skills still work.
+- **Record rules split by register.** `docs/workspace-model.md` is now a short core, with one file per register in `docs/records/`.
+
+### Retiring
+
+All 69 commands still work in this release. These seven will be removed in a later one:
+
+| Skill | Use instead |
+|---|---|
+| `tool-catalog` | `start`: ask what Arch Studio can do |
+| `support` | `start`: ask it to help you connect or fix something |
+| `zoning-envelope` | `zoning-analysis-nyc`, which offers the 3D view at the end |
+| `workplan` | Ask your assistant to show the steps and outputs first, or use its plan mode |
+| `slide-deck-generator` | Ask your assistant for a deck in the format your office uses |
+| `color-palette-generator` | Ask your assistant for a palette with contrast checked |
+| `resize-images` | Ask your assistant to resize the images and keep the originals. For product images, `product-image-processor` |
+
 ## [1.5.4] - 2026-11-25
 
 A release on 1.5.3 that adds the Rhino cluster: seven skills for architectural modeling in Rhino 9 on macOS and Windows, with two ways in and the same skills in both: from Rhino's AI panel, or from your terminal, with Claude Code or another agent connected through Rhino 9's built-in MCP server (see the README). It also adds `start` and points the FF&E skills to the optional Norma index. It is **not fully compatible** with 1.5.3: it removes the Norma assistant and the agent definitions and renames `norma-support` to `support`, with no aliases; see Breaking for what to do instead. Install or update the plugin, then open a new AI panel session in Rhino 9, or connect your agent with `MCPConnect` and `MCPStart`.
@@ -410,7 +458,8 @@ First public release.
 - **3 hooks** — post-write disclaimer check, post-output metadata, pre-commit spec lint.
 - Marketplace install: `claude plugin marketplace add AlpacaLabsLLC/skills-for-architects`.
 
-[Unreleased]: https://github.com/AlpacaLabsLLC/skills-for-architects/compare/v1.5.4...HEAD
+[Unreleased]: https://github.com/AlpacaLabsLLC/skills-for-architects/compare/v1.5.5...HEAD
+[1.5.5]: https://github.com/AlpacaLabsLLC/skills-for-architects/compare/v1.5.4...v1.5.5
 [1.5.4]: https://github.com/AlpacaLabsLLC/skills-for-architects/compare/v1.5.3...v1.5.4
 [1.5.3]: https://github.com/AlpacaLabsLLC/skills-for-architects/compare/v1.5.2...v1.5.3
 [1.5.2]: https://github.com/AlpacaLabsLLC/skills-for-architects/compare/v1.5.1.2...v1.5.2

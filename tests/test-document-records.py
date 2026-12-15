@@ -83,7 +83,8 @@ class Records(unittest.TestCase):
         self.assertTrue(c.dispatch('agreement.verify',self.data)['valid'])
 
     def test_invoice_read_operations_and_register_mode_preservation(self):
-        path=self.root/'INVOICES.csv'; path.chmod(0o600)
+        path=self.root/'INVOICES.csv'; self.assertFalse(r.dispatch('invoice.init',self.data)['started']); self.assertFalse(path.exists())
+        path.write_bytes(d.csv_bytes([],d.INVOICE_FIELDS)); path.chmod(0o600)
         before=path.read_bytes(); self.assertFalse(r.dispatch('invoice.init',self.data)['changed']); self.assertEqual(r.dispatch('invoice.allocate',self.data)['id'],'I0001'); self.assertEqual(before,path.read_bytes())
         r.dispatch('invoice.append',{**self.data,'invoice':{'invoice_number':'1','period_start':'2026-09-01','period_end':'2026-09-30','currency':'USD','base':'1','expenses':'0','total':'1'}})
         self.assertEqual(path.stat().st_mode & 0o777,0o600)

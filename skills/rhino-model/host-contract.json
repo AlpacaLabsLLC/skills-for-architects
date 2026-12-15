@@ -35,6 +35,10 @@
         "file.write"
       ],
       "optional": []
+    },
+    {
+      "mode": "research",
+      "when": "When site or parking design guidance requires original-source retrieval; catalog-only discovery needs no web retrieval, and authorized supplied originals remain usable."
     }
   ],
   "execution": {

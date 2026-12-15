@@ -25,7 +25,7 @@ def index_path(line):
 
 STDIN = '{"hook_event_name":"SessionStart","source":"startup","session_id":"t","cwd":"/tmp"}'
 
-registered = json.loads((root / 'hooks/hooks.json').read_text())['hooks']['SessionStart']
+registered = json.loads((root / 'hooks/claude-hooks.json').read_text())['hooks']['SessionStart']
 entry = next(e for e in registered if any('as-rhino-context.sh' in h['command'] for h in e['hooks']))
 assert set(entry['matcher'].split('|')) == {'startup', 'resume', 'clear', 'compact'}
 command = entry['hooks'][0]['command']

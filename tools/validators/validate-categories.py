@@ -70,7 +70,7 @@ def validate(root):
     check(data, schema, 'components')
     components = {}
     paths = set()
-    prefixes = {'skills': ('skill:', 'skills/'), 'knowledge': ('knowledge:', 'corpus/'), 'tools': ('tool:', 'tools/'), 'studio': ('studio:', 'studio/')}
+    prefixes = {'agents': ('agent:', 'agents/'), 'skills': ('skill:', 'skills/'), 'knowledge': ('knowledge:', 'corpus/'), 'tools': ('tool:', 'tools/'), 'studio': ('studio:', 'studio/')}
     for row in data['components']:
         key, path = row['id'], row['path']
         if key in components or path in paths:
@@ -87,6 +87,15 @@ def validate(root):
     expected = {'skill:' + p.parent.name for p in (root / 'skills').glob('*/SKILL.md')}
     if expected != {k for k in components if k.startswith('skill:')}:
         raise ValueError('public skill inventory does not match registry')
+    agent_files = {'agent:' + p.stem for p in (root / 'agents').glob('*.md')}
+    if agent_files != {k for k in components if k.startswith('agent:')}:
+        raise ValueError('agent inventory does not match registry')
+    for key in agent_files:
+        row = components[key]
+        if row['path'] != 'agents/' + key.removeprefix('agent:') + '.md' or row['execution'] != 'instructions':
+            raise ValueError(f'invalid agent definition contract: {key}')
+        if not row['dependencies'] or any(not d.startswith('skill:') for d in row['dependencies']):
+            raise ValueError(f'agent must point to owning skills: {key}')
     schema = json.loads((root / 'schema/clusters.schema.json').read_text())
     jurisdiction_catalog = json.loads((root / 'corpus/jurisdictions/catalog.json').read_text())
     jurisdictions = {row['id'] for row in jurisdiction_catalog['jurisdictions']}

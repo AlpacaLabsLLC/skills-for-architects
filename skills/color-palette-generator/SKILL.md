@@ -1,6 +1,6 @@
 ---
 name: color-palette-generator
-description: "Create an HTML color palette from a mood, description, or image, with swatches, color codes, pairings, and contrast checks. Use for color schemes or brand colors."
+description: "Create an HTML color palette from a mood, description, or image, with swatches, color codes, pairings, and contrast checks. Use for color schemes or brand colors. Retiring: still works, to be removed in a later release."
 allowed-tools:
   - Read
   - Write
@@ -8,6 +8,8 @@ allowed-tools:
 ---
 
 # /as:color-palette-generator — Color Palette Generator
+
+**Retiring.** This skill still works and will be removed in a later release. Do the requested work first, then say once, in one line, what to use instead: ask your assistant for a palette, with the contrast of each text and background pair.
 
 Before acting, read the [host contract](../../docs/host-harness-contract.md) and this component's [declaration](host-contract.json) (`skill:color-palette-generator`). Load only its referenced mode profiles from the [shared catalog](../../corpus/host-contracts.json). Compose modes required by the actual task; declarations are requirements, not proof of access or permission. Use the actual host’s [delivery route](../../docs/host-adapters.md).
 

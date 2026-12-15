@@ -29,8 +29,9 @@ printf '%s\n' "$(win "$tmp")" > "$out/tmp-root.txt"
 CMD_WELCOME='/bin/sh "${CLAUDE_PLUGIN_ROOT}/hooks/session-start-welcome.sh"'
 CMD_VERSION='bash "${CLAUDE_PLUGIN_ROOT}/hooks/version-check.sh"'
 CMD_POINTER='/bin/sh "${CLAUDE_PLUGIN_ROOT}/hooks/as-rhino-context.sh"'
+CMD_PROJECT='/bin/sh "${CLAUDE_PLUGIN_ROOT}/hooks/project-check.sh"'
 CMD_DISCLAIMER='bash "${CLAUDE_PLUGIN_ROOT}/hooks/post-write-disclaimer-check.sh"'
-printf '%s\n' "$CMD_WELCOME" "$CMD_VERSION" "$CMD_POINTER" "$CMD_DISCLAIMER" > "$out/commands.txt"
+printf '%s\n' "$CMD_WELCOME" "$CMD_VERSION" "$CMD_POINTER" "$CMD_PROJECT" "$CMD_DISCLAIMER" > "$out/commands.txt"
 
 run() {  # name, stdin, command, extra env...
   name=$1; input=$2; cmd=$3; shift 3
@@ -54,6 +55,18 @@ printf 'Plain notes\n' > "$tmp/docs dir/plain.md"
 json_path() { win "$1" | sed -e 's/\\/\\\\/g'; }
 run disclaimer-marked "{\"tool_name\":\"Write\",\"tool_input\":{\"file_path\":\"$(json_path "$tmp/docs dir/marked.md")\",\"content\":\"x\"}}" "$CMD_DISCLAIMER"
 run disclaimer-plain "{\"tool_name\":\"Edit\",\"tool_input\":{\"file_path\":\"$(json_path "$tmp/docs dir/plain.md")\",\"old_string\":\"a\",\"new_string\":\"b\"}}" "$CMD_DISCLAIMER"
+
+# Project check: a project folder with a space and accents, with CRLF registers and one file nobody registered.
+project="$tmp/Users/José García/Casa Río"
+mkdir -p "$project/docs" "$project/recibido" "$tmp/no project"
+printf '# P\r\n\r\n| Field | Value |\r\n|---|---|\r\n| Format version | 3 |\r\n| Project ID | P-01 |\r\n| Project | Casa Río |\r\n| Status | active |\r\n| Official record | %s |\r\n' "$(win "$project")" > "$project/PROJECT.md"
+printf 'id,path,kind,title,date\r\nD1,docs/Sección.pdf,drawing,"Section, A",2026-01-01\r\nD2,docs/choice.md,decision,Zinc roof,2026-02-01\r\n' > "$project/DOCUMENTS.csv"
+printf 'ID,Task,Owner,Due,Status,Created,Updated,Source\r\nT1,"Ask, then draw",A,,waiting: reply. earlier: open,,,x\r\nT2,Old,A,,done,,,x\r\n' > "$project/TASKS.csv"
+printf x > "$project/docs/Sección.pdf"; printf x > "$project/docs/choice.md"; printf x > "$project/recibido/Señal.pdf"
+(cd "$project/docs" && run project "$start" "$CMD_PROJECT")
+(cd "$tmp/no project" && run project-outside "$start" "$CMD_PROJECT")
+/bin/sh "$plugin/hooks/project-check.sh" --text "$(win "$project")" > "$out/project-text.out" 2> "$out/project-text.err"
+echo $? > "$out/project-text.rc"
 
 # A Windows user folder with a space and non-ASCII letters, as on many PCs (C:\Users\José García\...).
 uplugin="$tmp/Users/José García/.claude/plugins/cache/skills-for-architects/as/1.5.4"

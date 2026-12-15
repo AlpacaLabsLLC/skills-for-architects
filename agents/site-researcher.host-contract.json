@@ -1,0 +1,20 @@
+{
+  "path": "agents/site-researcher.md",
+  "responsibility": "Research a specified site and return a source-backed due-diligence brief. Use on demand for site context or NYC property records, not legal clearance. Domain operations retain their selected skill contracts.",
+  "inputs": "A site address or parcel, jurisdiction, research question, source/date boundary and requested deliverable.",
+  "owned_records": [],
+  "non_owned_records": [
+    "All canonical records remain owned by the selected skills."
+  ],
+  "delegation": "inherit-scope-target-permissions-and-evidence",
+  "modes": [
+    {
+      "mode": "answer"
+    }
+  ],
+  "execution": {
+    "model": "harness-native",
+    "contract": "docs/agents.md",
+    "operations": []
+  }
+}

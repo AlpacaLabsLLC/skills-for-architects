@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fresh document-model workspace operations; no legacy conversion."""
+"""Workspace operations. Setup and studio changes need document model 1; nothing here converts a project."""
 import datetime as dt
 import json
 import os
@@ -105,14 +105,19 @@ def project_init(data):
     if not isinstance(template,str): d.fail('invalid_template','path_template must be text')
     if any(f not in d.FIELDS for f in re.findall(r'{([^{}]+)}',template)): d.fail('invalid_template','unknown template field')
     config=identity('project')
-    info={'Format version':'3','Document model':'1','Project ID':data['project_id'],'Project':data['name'],'Type':data['type'],'Kind':data['kind'],'Status':data['status'],'Created':created,'Client code':data['client_code'],'Client':data['client'],'Document path template':template}
+    # A copy of the folder keeps this value, so a copy can tell that it is one. The home folder is written as ~.
+    home=Path.home(); official=data.get('official_record') or ('~/'+target.relative_to(home).as_posix() if home in target.parents else str(target))
+    info={'Format version':'3','Document model':'1','Project ID':data['project_id'],'Project':data['name'],'Type':data['type'],'Kind':data['kind'],'Status':data['status'],'Created':created,'Client code':data['client_code'],'Client':data['client'],'Official record':d.safe_text(official),'Document path template':template}
+    # Optional, so setups written for earlier versions still work. An unanswered row is left out, not guessed.
+    for field,key in (('Correspondence language','correspondence_language'),('Our role','our_role')):
+        if data.get(key): info[field]=d.safe_text(data[key])
     text='# Project — '+data['name']+'\n\n## Identity\n\n| Field | Value | Source | Date |\n|---|---|---|---|\n'+''.join('| '+k+' | '+v+' | project setup | '+created+' |\n' for k,v in info.items())
-    text+='\n## Project records\n\nDocuments and authored decisions, events, plans and commercial records are indexed by ID/kind in [DOCUMENTS.csv](DOCUMENTS.csv).\n\nTasks: [TASKS.csv](TASKS.csv). Time: [TIME.csv](TIME.csv). Invoice history: [INVOICES.csv](INVOICES.csv).\n'
+    text+='\n## Project records\n\nDocuments and authored decisions, events, plans and commercial records are indexed by ID/kind in [DOCUMENTS.csv](DOCUMENTS.csv).\n\nTasks: [TASKS.csv](TASKS.csv).\n'
     for key in ('phases','scopes','originators'): text+='\n## '+key.title()+'\n\n'+bounded(key,['Value'],table_values(values[key]))+'\n'
     text+='\n## Stages (standalone defaults)\n\n'+bounded('stages',['Kind','Value'],stage_rows(stages))+'\n'
-    instructions='# Project instructions\n\nRead PROJECT.md before durable work. Preserve immutable Project ID and Folder ID. Facts belong in PROJECT.md; authored decisions/events/plans/commercial records are documents indexed by DOCUMENTS.csv. Use the installed receive-owned document operations to resolve and register files; never compose document folders. TASKS.csv, TIME.csv and INVOICES.csv have separate skill owners. Existing exact authorization persists. Do not infer acceptance, billability, payment or completion.\n'
+    instructions='# Project instructions\n\nRead PROJECT.md before durable work. Preserve immutable Project ID and Folder ID. Work on the official copy named in PROJECT.md (Official record). If this folder is another copy, say so and ask before changing its records. Assistant memory holds preferences and pointers to files, never project facts, decisions or tasks. Those go in the project records. Facts belong in PROJECT.md; authored decisions/events/plans/commercial records are documents indexed by DOCUMENTS.csv. Use the installed receive-owned document operations to resolve and register files; never compose document folders. TASKS.csv, TIME.csv and INVOICES.csv have separate skill owners; TIME.csv and INVOICES.csv start on first use. PROJECT.md holds one current value per fact; replaced values go to a decision or FACTS-HISTORY.md. Email and messages: read the whole thread, then draft in PROJECT.md\'s Correspondence language without being asked, as Our role. Show the exact text, recipients and attachments. Send only after a yes to sending that message; an earlier yes or a general "ok" is not one, and a changed draft needs a new yes. Then register what was sent in DOCUMENTS.csv, kind correspondence. Existing exact authorization persists, except that sending always needs its own yes. Do not infer acceptance, billability, payment or completion.\n'
     files={'PROJECT.md':text,'.as-folder.json':d.json_text(config)+'\n','AGENTS.md':instructions,'CLAUDE.md':'@AGENTS.md\n','.gitignore':'# User artifacts remain private unless explicitly selected for version control.\n*.pdf\n*.zip\n*.ifc\n*.rvt\n.as-document-transaction/\n'}
-    for name,header in d.REGISTERS.items(): files[name]=d.csv_bytes([],header)
+    for name in d.SETUP_REGISTERS: files[name]=d.csv_bytes([],d.REGISTERS[name])
     if data.get('task_mode','project')=='portfolio':
         if not data.get('studio_root'): d.fail('invalid_task_mode','portfolio setup requires explicit owning studio')
         studio=Path(data['studio_root']).absolute(); st=d.fields((studio/'STUDIO.md').read_text())
@@ -143,7 +148,7 @@ def studio_init(data):
     text+='\n## Projects\n\n'+bounded('projects',REGISTRY,[])+'\n\n## Firm stage vocabulary\n\nThe shipped names are Arch Studio-owned defaults; they do not reproduce or certify an external professional standard. Confirm firm changes at setup.\n\n'+bounded('stages',['Kind','Value'],stage_rows(data.get('stages',STAGES)))+'\n'
     text+='\n## Proposed scopes by Kind\n\n'+bounded('default-scopes',['Kind','Value'],stage_rows(data.get('default_scopes',DEFAULT_SCOPES)))+'\n'
     text+='\n## Storage\n\nRecords remain in this user-owned workspace. Setup creates no ALPA account or cloud storage. Content supplied to a configured model follows that provider account and terms.\n'
-    instructions='# Studio instructions\n\nRead STUDIO.md and resolve one registered project before durable project work. Only studio writes STUDIO.md. Project Type/Kind/Status are advisory. Use current document/register owners; preserve user authorization and source provenance. Do not create projects implicitly. Firm skills belong in the active host skill root.\n'
+    instructions='# Studio instructions\n\nRead STUDIO.md and resolve one registered project before durable project work. Assistant memory holds preferences and pointers to files, never project facts, decisions or tasks. Those go in that project\'s records. Only studio writes STUDIO.md. Project Type/Kind/Status are advisory. Use current document/register owners; preserve user authorization and source provenance. Do not create projects implicitly. Firm skills belong in the active host skill root.\n'
     files={'STUDIO.md':text,'.as-folder.json':d.json_text(config)+'\n','AGENTS.md':instructions,'CLAUDE.md':'@AGENTS.md\n','.mcp.json':'{"mcpServers":{}}\n'}
     for key,value in roots.items():
         root_identity=identity(key); files[value+'/.as-folder.json']=d.json_text(root_identity)+'\n'
@@ -153,11 +158,11 @@ def studio_init(data):
     if not d.dry_run(data): publish_setup(target,files,['.agents/skills','.claude/skills',*roots.values()])
     return result
 
-def studio_context(data):
+def studio_context(data,earlier=False):
     root=Path(data['studio_root']).absolute()
     if root.is_symlink(): d.fail('invalid_studio','symlinked studio root')
     text=d.read_text(d.inside(root,'STUDIO.md')); info=d.fields(text)
-    if info.get('Format version')!='3' or info.get('Document model')!='1': d.fail('invalid_studio','fresh document model 1 required')
+    if info.get('Format version')!='3' or info.get('Document model')!='1' and not (earlier and 'Document model' not in info): d.fail('invalid_studio','document model 1 required')
     return root,text,info,d.table(text,'projects')
 
 def valid_projects(root,rows):
@@ -165,15 +170,24 @@ def valid_projects(root,rows):
     for row in rows:
         item=dict(row)
         try:
-            project=d.registered_folder(root,row); info=d.fields((project/'PROJECT.md').read_text()); fid=folder_id(project)
-            if info.get('Project ID')!=row['Project ID'] or fid['folder_id']!=row['Folder ID'] or row['Project ID'] in ids or fid['folder_id'] in folder_ids: d.fail('invalid_identity','registry identity mismatch or duplicate')
-            if info.get('Document model')!='1': d.fail('invalid_project','project lacks document model 1')
-            if any(info.get(key)!=row[key] for key in ('Project','Client','Type','Kind','Status')): d.fail('invalid_identity','registry metadata drift')
-            ids.add(row['Project ID']); folder_ids.add(fid['folder_id']); item['valid']=True; item['resolved_folder']=project.relative_to(root).as_posix()
+            project=d.registered_folder(root,row); info=d.fields((project/'PROJECT.md').read_text())
+            earlier='Document model' not in info
+            # An earlier project may have no folder identity; its Project ID and path identify it.
+            fid=None if 'Folder ID' not in row and not (project/'.as-folder.json').exists() else folder_id(project)['folder_id']
+            if info.get('Project ID')!=row['Project ID'] or 'Folder ID' in row and fid!=row['Folder ID'] or row['Project ID'] in ids or fid and fid in folder_ids: d.fail('invalid_identity','registry identity mismatch or duplicate')
+            if info.get('Document model')!='1' and not earlier: d.fail('invalid_project','unknown document model')
+            if any(info.get(key)!=row[key] for key in ('Project','Client','Type','Kind','Status') if not earlier or key in row and key in info): d.fail('invalid_identity','registry metadata drift')
+            ids.add(row['Project ID']); folder_ids.add(fid); item['valid']=True; item['resolved_folder']=project.relative_to(root).as_posix()
             if item['resolved_folder']!=row['Folder']: item['path_drift']=True
         except (ValueError,OSError,KeyError) as e: item.update(valid=False,error=str(e))
         results.append(item)
     return results
+
+def empty_task_header(path):
+    """Header of an empty standard or extended task register; None when it has rows."""
+    register=d.Register(path)
+    if register.header not in (d.TASK_FIELDS,d.TASK_FIELDS_EXTENDED): d.fail('invalid_register','unexpected '+path.name+' columns')
+    return None if register.records else register.header
 
 def studio_operation(verb,data):
     if verb=='init': return studio_init(data)
@@ -189,7 +203,7 @@ def studio_operation(verb,data):
         if any(r['Project ID']==pi['Project ID'] or r['Folder ID']==fid['folder_id'] or r['Folder']==rel for r in rows): d.fail('duplicate_identity','project already registered or identity conflict')
         row={'Project ID':pi['Project ID'],'Project':pi['Project'],'Client':pi['Client'],'Code':pi['Client code'],'Type':pi['Type'],'Kind':pi['Kind'],'Status':pi['Status'],'Folder':rel,'Opened':pi['Created'],'Folder ID':fid['folder_id']}
         if info['Task register']=='portfolio' and (project/'TASKS.csv').exists():
-            if d.read_csv(project/'TASKS.csv',d.TASK_FIELDS): d.fail('task_conflict','populated project tasks cannot be registered into portfolio mode')
+            if not empty_task_header(project/'TASKS.csv'): d.fail('task_conflict','populated project tasks cannot be registered into portfolio mode')
             changes[rel+'/TASKS.csv']=None
         rows.append(row); text=replace_table(text,'projects',REGISTRY,rows); result['project']=row
     elif verb in ('set-status','archive'):
@@ -207,13 +221,15 @@ def studio_operation(verb,data):
         if mode not in ('project','portfolio'): d.fail('invalid_task_mode','unknown mode')
         if mode==info['Task register']: return {'changed':False,'mode':mode}
         paths=['TASKS.csv'] if info['Task register']=='portfolio' else [d.registered_folder(root,r).relative_to(root).as_posix()+'/TASKS.csv' for r in rows]
+        headers=[]
         for name in paths:
-            if d.read_csv(d.inside(root,name),d.TASK_FIELDS): d.fail('populated_register','task mode change is limited to empty current-model registers')
+            headers.append(empty_task_header(d.inside(root,name)))
+            if not headers[-1]: d.fail('populated_register','task mode change is limited to empty current-model registers')
             changes[name]=None
         next_paths=['TASKS.csv'] if mode=='portfolio' else [d.registered_folder(root,r).relative_to(root).as_posix()+'/TASKS.csv' for r in rows]
         for name in next_paths:
             if d.inside(root,name).exists() and name not in paths: d.fail('collision','destination register already exists')
-            changes[name]=d.csv_bytes([],d.TASK_FIELDS)
+            changes[name]=d.csv_bytes([],d.TASK_FIELDS_EXTENDED if headers and all(h==d.TASK_FIELDS_EXTENDED for h in headers) else d.TASK_FIELDS)
         text=setting(text,'Task register',mode)
     else: d.fail('unknown_operation','unknown studio operation')
     changes['STUDIO.md']=text.encode()
@@ -246,6 +262,56 @@ def vocab(data):
         d.inside(root,value).mkdir(exist_ok=True)
     return {'values':[r['Value'] for r in rows],'changed':not d.dry_run(data),'dry_run':d.dry_run(data)}
 
+IDENTITY={'Format version','Document model','Project ID','Project','Type','Kind','Status','Created','Client code','Client','Document path template'}
+
+def decision_text(root,name):
+    """Context of a registered decision, or the whole numbered file an earlier project keeps in decisions/."""
+    if re.fullmatch(r'D\d{6,}',name):
+        rows=[row for row in d.rows_for(root) if row['id']==name and row['kind']=='decision']
+        if len(rows)!=1: d.fail('unknown_decision',name+' is not a registered decision')
+        path=d.inside(root,rows[0]['path'])
+        if d.digest(path)!=rows[0]['sha256']: d.fail('conflict','the decision differs from its registered bytes')
+        context=re.search(r'(?ms)^## Context[ \t]*\r?$(.*?)(?=^## |\Z)',d.read_text(path))
+        return context[1] if context else ''
+    path=d.inside(root,name)
+    if path.parent!=root/'decisions' or not path.is_file(): d.fail('unknown_decision','name a registered decision or a file in decisions/')
+    return d.read_text(path)
+
+def replace_fact(data):
+    """Keep one current value in PROJECT.md. The old one is in the decision that replaced it, or gains a FACTS-HISTORY.md entry.
+
+    The caller records the decision first and names it here. Adding a fact and finding one restated in prose stay with the
+    skill: maintainers/release/records-acceptance.md.
+    """
+    root,_,_=d.context(data,earlier=True); field=d.safe_text(data['field']); new=[d.safe_text(data['value']),d.safe_text(data['source']),d.date_value(data['date'])]
+    if field in IDENTITY: d.fail('wrong_owner','identity and status are not facts to replace here')
+    text=d.read_text(root/'PROJECT.md'); lines=text.splitlines(keepends=True); section=''; found=[]
+    for index,line in enumerate(lines):
+        if line.startswith('## '): section=line[3:].strip()
+        cells=[v.strip() for v in line.strip().strip('|').split('|')] if line.startswith('|') else []
+        if cells and cells[0]==field and section!='Agreement': found.append((index,cells))
+    if len(found)!=1: d.fail('ambiguous_fact' if found else 'unknown_fact',field+' has '+str(len(found))+' rows in PROJECT.md; one is required')
+    index,cells=found[0]
+    if len(cells)!=4: d.fail('invalid_manifest','a fact row needs Field, Value, Source and Date')
+    if cells[1:]==new: return {'changed':False,'field':field}
+    ending=lines[index][len(lines[index].rstrip('\r\n')):]
+    lines[index]='| '+' | '.join([field,*new])+' |'+ending; text=''.join(lines)
+    changes={}
+    if cells[1]!=new[0] and data.get('decision'):
+        context=decision_text(root,data['decision'])
+        if not all(old and old in context for old in cells[1:]): d.fail('decision_incomplete','the decision must state the old value, its source and its date before the fact is replaced')
+    elif cells[1]!=new[0]:
+        when=d.date_value(data.get('recorded',d.today()))
+        entry='- **'+when+': '+field+'.** Was: '+cells[1]+' (source: '+cells[2]+', dated '+cells[3]+'). Now: '+new[0]+' (source: '+new[1]+', dated '+new[2]+').\n'
+        path=d.inside(root,'FACTS-HISTORY.md')
+        if path.exists(): history=d.read_text(path)
+        else: d.expect_absent(path); history='# Facts history\n\nValues that PROJECT.md no longer holds. Earlier entries are never edited.\n\n'
+        if history and not history.endswith('\n'): history+='\n'
+        changes['FACTS-HISTORY.md']=(history+entry).encode(); text=d.link_record(text,'Earlier fact values','FACTS-HISTORY.md')
+    changes['PROJECT.md']=text.encode()
+    if not d.dry_run(data): d.commit(root,changes)
+    return {'changed':not d.dry_run(data),'dry_run':d.dry_run(data),'field':field,'was':cells[1],'now':new[0],'files':list(changes)}
+
 def resolve_context(data):
     start=Path(data.get('path',os.getcwd())).absolute()
     if start.is_file(): start=start.parent
@@ -254,17 +320,18 @@ def resolve_context(data):
     studio=next((p for p in (start,*start.parents) if (p/'STUDIO.md').exists()),None)
     if project:
         pi=d.fields((project/'PROJECT.md').read_text())
-        if pi.get('Format version')!='3' or pi.get('Document model')!='1': d.fail('invalid_project','fresh document model 1 required')
-        fid=folder_id(project); mode='project'; register=project/'TASKS.csv'
+        d.context({'project_root':str(project)},earlier=True)
+        mode='project'; owner=project
         if studio:
-            _,_,si,rows=studio_context({'studio_root':str(studio)})
-            matches=[r for r in valid_projects(studio,rows) if r['Project ID']==pi['Project ID'] and r['Folder ID']==fid['folder_id']]
+            _,_,si,rows=studio_context({'studio_root':str(studio)},earlier=True)
+            matches=[r for r in valid_projects(studio,rows) if r['Project ID']==pi['Project ID'] and (not r['valid'] or (studio/r['resolved_folder']).resolve()==project.resolve())]
             if len(matches)!=1 or not matches[0]['valid']: d.fail('invalid_registry','project is not uniquely valid in owning studio')
-            mode=si['Task register']
-            if mode=='portfolio': register=studio/'TASKS.csv'
-        return {'type':'project','project_root':str(project),'studio_root':str(studio) if studio else None,'project_id':pi['Project ID'],'kind':pi['Kind'],'project_type':pi['Type'],'status':pi['Status'],'task_mode':mode,'task_register':str(register),'changed':False}
+            mode=si.get('Task register','project')
+            if mode=='portfolio': owner=studio
+        register=d.task_path(owner)
+        return {'type':'project','project_root':str(project),'studio_root':str(studio) if studio else None,'project_id':pi['Project ID'],'kind':pi.get('Kind'),'project_type':pi.get('Type'),'status':pi.get('Status'),'layout':'current' if pi.get('Document model') else 'earlier','task_mode':mode,'task_register':str(register),'changed':False}
     if studio:
-        _,_,_,rows=studio_context({'studio_root':str(studio)})
+        _,_,_,rows=studio_context({'studio_root':str(studio)},earlier=True)
         choices=valid_projects(studio,rows)
         return {'type':'studio-picker' if choices else 'no-projects','studio_root':str(studio),'choices':choices,'changed':False}
     return {'type':'no-context','changed':False}
@@ -273,6 +340,7 @@ def dispatch(operation,data):
     if operation.startswith('studio.'): return studio_operation(operation.split('.',1)[1],data)
     if operation=='project.init': return project_init(data)
     if operation=='project.vocab': return vocab(data)
+    if operation=='project.facts': return replace_fact(data)
     if operation=='project.status':
         root,info,_=d.context(data); return {'identity':info,**d.verify(data)}
     if operation=='context.resolve': return resolve_context(data)

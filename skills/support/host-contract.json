@@ -1,6 +1,6 @@
 {
   "path": "skills/support/SKILL.md",
-  "responsibility": "Help users connect Arch Studio, understand its access and memory, choose a first workflow, and troubleshoot from reported evidence. General architecture and project execution stays with its owning skill.",
+  "responsibility": "Help users connect Arch Studio, understand its access and memory, choose a first workflow, and troubleshoot from reported evidence. General architecture and project execution stays with its owning skill. In the installed plugin this is now part of start; this command still works.",
   "inputs": "Current support question, channel, actual exposed capabilities, scoped supplied evidence and authenticated case context when available. Generic support requires no project or account.",
   "owned_records": [],
   "non_owned_records": [

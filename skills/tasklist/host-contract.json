@@ -52,7 +52,9 @@
       "tasks.update",
       "tasks.complete",
       "tasks.cancel",
-      "tasks.reopen"
+      "tasks.reopen",
+      "tasks.upgrade",
+      "tasks.undo-upgrade"
     ]
   }
 }

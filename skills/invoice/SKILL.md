@@ -16,15 +16,15 @@ allowed-tools:
 Before acting, read the [host contract](../../docs/host-harness-contract.md), this component's [declaration](host-contract.json) (`skill:invoice`), and applicable [workspace semantics](../../docs/workspace-model.md). Load only the required modes from the [shared catalog](../../corpus/host-contracts.json).
 
 <!-- architecture-studio:harness-compatibility -->
-Use the [host adapter](../../docs/host-adapters.md) and [native context procedure](../project/references/context-resolution.md). The harness performs the semantic operations below using its available native tools; ordinary task-specific code is allowed. No Arch Studio runtime, installer, bridge, supplied script or source checkout is required. Direct skill invocation is valid. Existing exact authorization persists; ask only for material missing facts or unavailable access.
+Use the [host adapter](../../docs/host-adapters.md) and [native context procedure](../project/references/context-resolution.md). The harness performs the semantic operations below using its available native tools; ordinary task-specific scripts are allowed. No Arch Studio runtime, installer, bridge, supplied script or source checkout is required. Direct skill invocation is valid. Existing exact authorization persists; ask only for material missing facts or unavailable access.
 
 Own INVOICES.csv; invoice documents are registered through receive with kind `invoice`. No agreement is required: amounts and currency may come from confirmed terms in PROJECT.md's Agreement section or explicit user input. Never infer billability, payment, hours or completion from task/time/activity signals.
 
 ## Before changing records
 
-Before persistent changes, follow the [native mutation sequence](../../docs/workspace-model.md#native-mutation-sequence): **Inspect → Prepare → Verify preparation → Apply → Verify result → Complete**. Inspect pending work first. Finish and verify preparation before the first canonical write: separately reread every saved original and prepared file, check its complete actual bytes, establish durable saving, and inspect actual permissions, ownership and ACLs. Merely writing recovery files does not finish verification. Apply only that verified set. Mark complete only after fresh readback validates the entire affected result and its relationships. Read-only requests and inline drafts need no publication sequence.
+Before persistent changes, follow the [native mutation sequence](../../docs/workspace-model.md#native-mutation-sequence): **Inspect → Prepare → Verify preparation → Apply → Verify result → Complete**. Inspect pending work first. Finish and verify preparation before the first canonical write: separately reread every saved original and prepared file, check its complete actual bytes, establish durable saving, and inspect actual permissions, ownership and ACLs. Merely writing recovery files does not finish verification. Apply only that verified group of files. Mark complete only after fresh readback validates the entire affected result and its relationships. Read-only requests and inline drafts need no publication sequence.
 
-Ledger append/lifecycle changes affect the complete INVOICES.csv only; guard any cited invoice document or Agreement evidence without editing it. Invoice-document creation/registration is a separate authorized document-plus-DOCUMENTS.csv operation. A next-ID preview is read-only and does not reserve identity.
+Ledger append/lifecycle changes affect the complete INVOICES.csv only, except that the first append in a project that has not used it creates the file and adds its link to PROJECT.md in the same set; guard any cited invoice document or Agreement evidence without editing it. Invoice-document creation/registration is a separate authorized document-plus-DOCUMENTS.csv operation. A next-ID preview is read-only and does not reserve identity.
 
 Use `invoice.status` to list preserved rows and separate totals by currency. `invoice.allocate` reports the next permanent I-number without reserving it; append allocates against the actual current register. `invoice.init` reports the fresh setup register without replacing it.
 
@@ -34,11 +34,11 @@ For `invoice.append`, preview invoice number, billing period, currency, base, ex
 
 ## Native execution and completion
 
-Follow the exact [INVOICES semantics](../../docs/workspace-model.md#native-invoice-operations) for
+Follow the exact [INVOICES semantics](../../docs/records/invoices.md) for
 whole-register validation, decimal values, permanent IDs, number uniqueness, correction references,
 registered documents, lifecycle history and retry identity. These are native semantic operations,
 not a script interface. `invoice.init`, `invoice.allocate` and `invoice.status` are read-only;
-init never creates or replaces a missing register. A displayed next ID is not reserved.
+init never creates or replaces a missing register; the first append starts one the project has not used. A displayed next ID is not reserved.
 
 Confirm missing commercial facts before append; preserve existing authorization for exact rows.
 Use decimal arithmetic for all checks and totals, without binary floating-point rounding. Status

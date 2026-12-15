@@ -280,7 +280,7 @@ if os.name != 'nt':
         for f in ('hooks/as-rhino-context.sh', 'skills/as-rhino-index.md', 'skills/as-rhino-lessons.py'):
             (plugin / f).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(root / f, plugin / f)
-        registered = json.loads((root / 'hooks/hooks.json').read_text())['hooks']['SessionStart']
+        registered = json.loads((root / 'hooks/claude-hooks.json').read_text())['hooks']['SessionStart']
         command = next(h['command'] for e in registered for h in e['hooks'] if 'as-rhino-context.sh' in h['command'])
         cmd = command.replace('${CLAUDE_PLUGIN_ROOT}', str(plugin))
         data = home / '.claude/plugins/data/as-skills-for-architects'

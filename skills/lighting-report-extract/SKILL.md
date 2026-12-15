@@ -16,7 +16,7 @@ Before acting, read the [host contract](../../docs/host-harness-contract.md) and
 [catalog](../../corpus/host-contracts.json). Host access must be demonstrated, not inferred.
 
 <!-- architecture-studio:harness-compatibility -->
-Use the [host adapter](../../docs/host-adapters.md) and available native tools or ordinary task-specific code. Operation names identify semantic procedures, not installed functions. No Arch Studio runner, package installation or executable reconstruction is required. Existing exact authorization persists; ask only for material missing information or permission.
+Use the [host adapter](../../docs/host-adapters.md) and available native tools or ordinary task-specific scripts. Operation names identify semantic procedures, not installed functions. No Arch Studio runner, package installation or executable reconstruction is required. Existing exact authorization persists; ask only for material missing information or permission.
 
 Input: supplied report PDF(s), requested rooms/surfaces, metrics and inventory scope. Output: separately
 sourced inventory observations and calculation results with a coverage ledger. No simulation, design adequacy determination or regulatory target is
@@ -45,7 +45,10 @@ produced. One-off extraction requires no studio initialization or schedule adopt
    to the explicitly prepared observations using native computation and the complete grouping rules.
    The normalized result describes supplied identities; it does not establish source verification.
 6. Return extracted metrics plus per-request status: observed, unresolved association, unparsed or
-   not located after inspection. Preserve inspected page coverage and OCR limitations. Only claim
+   not located after inspection. Report [check results](../../docs/completion-reporting.md#check-results)
+   against luminaire quantities or light levels the brief itself states: an observed value passes or
+   fails, and every other status is not checked. This compares values; it does not assess adequacy or
+   compliance. Preserve inspected page coverage and OCR limitations. Only claim
    absence within the supplied and inspected pages, not the full originating report. Save requested
    derived outputs and read them back; do not edit simulation files or adopted schedules. Luminaire
    product specifications belong to `/as:product-spec-pdf-parser`; plan counts to

@@ -2,6 +2,8 @@
 
 Read this policy and the selected component's entry in [the closed catalog](../corpus/geographic-applicability.json) before geographic routing. Geography belongs in reference declarations and sourced project/request context, not nested skill identities. The catalog covers every currently registered skill and tool; `portable` describes a procedure, never worldwide substantive coverage.
 
+In short: the `nyc-*` skills and `zoning-analysis-nyc` work for New York City only. `architecture-knowledge` explains US practice terms. `occupancy-calculator` uses the occupant-load method of the International Building Code and needs the rules that apply to your site.
+
 ## Resolve the actual target
 
 One-off requests work without `PROJECT.md`: use the user's supplied site or report context. If a project exists, reuse its relevant sourced facts. A studio default, machine location, numeric identifier, or familiar city name is not proof of the selected site's jurisdiction. Ask only for missing or conflicting facts material to this task. Do not create or update a project automatically.

@@ -4,7 +4,8 @@
   "inputs": "Supplied task and selected source scope; exact destination only for requested persistence or application work. Load project context only when the task needs project records.",
   "owned_records": [
     "PROJECT.md",
-    "DOCUMENTS.csv (kind=decision)"
+    "DOCUMENTS.csv (kind=decision)",
+    "FACTS-HISTORY.md"
   ],
   "non_owned_records": [
     "STUDIO.md",
@@ -46,6 +47,7 @@
       "context.resolve",
       "project.init",
       "project.status",
+      "project.check",
       "project.vocab",
       "project.facts",
       "project.decision",

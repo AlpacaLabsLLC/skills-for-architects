@@ -1,0 +1,20 @@
+{
+  "path": "agents/materials-researcher.md",
+  "responsibility": "Research products and environmental declarations for a specified selection. Use on demand for evidence and comparisons, not purchasing. Domain operations retain their selected skill contracts.",
+  "inputs": "Product category or supplied product sources, performance criteria, geography and requested comparison or cut sheet.",
+  "owned_records": [],
+  "non_owned_records": [
+    "All canonical records remain owned by the selected skills."
+  ],
+  "delegation": "inherit-scope-target-permissions-and-evidence",
+  "modes": [
+    {
+      "mode": "answer"
+    }
+  ],
+  "execution": {
+    "model": "harness-native",
+    "contract": "docs/agents.md",
+    "operations": []
+  }
+}

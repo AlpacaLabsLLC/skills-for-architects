@@ -1,6 +1,6 @@
 ---
 name: resize-images
-description: "Batch-resize or convert a folder of images for web, social media, slides, or ARCH-size print output while preserving originals. Use for image resizing, format presets, or photo batches; not for product-image background removal."
+description: "Batch-resize or convert a folder of images for web, social media, slides, or ARCH-size print output while preserving originals. Use for image resizing, format presets, or photo batches; not for product-image background removal. Retiring: still works, to be removed in a later release."
 allowed-tools:
   - Read
   - Bash
@@ -9,6 +9,8 @@ allowed-tools:
 ---
 
 # /as:resize-images — Image Resizer for Web, Social, and Print
+
+**Retiring.** This skill still works and will be removed in a later release. Do the requested work first, then say once, in one line, what to use instead: ask your assistant to resize the folder of images, with the sizes you need and the originals kept. For product images, use `/as:product-image-processor`.
 
 Before acting, read the [host contract](../../docs/host-harness-contract.md) and this component's [declaration](host-contract.json) (`skill:resize-images`). Compose only applicable modes from the [shared catalog](../../corpus/host-contracts.json); declarations do not prove access or permission. Use the actual host’s [delivery route](../../docs/host-adapters.md).
 

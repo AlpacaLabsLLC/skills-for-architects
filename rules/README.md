@@ -11,7 +11,8 @@ Rules are cross-cutting conventions that shape every skill output across the who
 | [terminology](./terminology.md) | Style and first-use conventions; original-source retrieval for factual orientation |
 | [output-formatting](./output-formatting.md) | Tables, headings, source attribution, file naming, list structure |
 | [transparency](./transparency.md) | Show your work — link sources, expose inputs, make outputs verifiable |
-
+| [check-results](./check-results.md) | Passed, failed or not checked, compared with the brief |
+| [correspondence](./correspondence.md) | Project language, our role, and a yes before each message is sent |
 | [moments](./moments.md) | Shared session line and task-proportionate invocation/setup behavior |
 
 ## How Rules Work — honestly

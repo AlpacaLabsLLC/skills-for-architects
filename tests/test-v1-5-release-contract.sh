@@ -10,21 +10,35 @@ from pathlib import Path
 
 plugin = json.loads(Path('.claude-plugin/plugin.json').read_text())
 codex_plugin = json.loads(Path('.codex-plugin/plugin.json').read_text())
+gemini_extension = json.loads(Path('gemini-extension.json').read_text())
 marketplace = json.loads(Path('.claude-plugin/marketplace.json').read_text())
-assert plugin['version'] == '1.5.4'
+assert plugin['version'] == '1.5.5'
 assert codex_plugin['version'] == plugin['version']
+assert gemini_extension['version'] == plugin['version']
+assert gemini_extension['name'] == plugin['name'] == 'as'
+assert set(gemini_extension) == {'name', 'version', 'description'}
+# Gemini auto-discovers hooks/hooks.json: keep Claude hooks explicit and isolated.
+assert plugin['hooks'] == './hooks/claude-hooks.json'
+assert Path(plugin['hooks']).is_file()
+assert not Path('hooks/hooks.json').exists()
 assert marketplace['metadata']['version'] == plugin['version']
 assert plugin['description'].startswith('Arch Studio —')
 assert marketplace['plugins'][0]['description'].startswith('Arch Studio —')
 components = json.loads(Path('corpus/components.json').read_text())['components']
 skills = {item['id'] for item in components if item['category'] == 'skills'}
-assert len(skills) == 68
+assert len(skills) == 69
+assert sum(item['category'] == 'tools' for item in components) == 24
+assert sum(item['category'] == 'agents' for item in components) == 7
+assert any(item['id'] == 'tool:discovery-sources' for item in components)
+assert len(list(Path('clusters').glob('*.json'))) == 9
+assert 'skill:discovery-research' in Path('clusters/project-management.json').read_text()
 assert 'skill:ffe-spec-book' in skills and 'skill:spec-book' not in skills
 assert not Path('skills/spec-book').exists()
-assert '68 skills' in Path('rules/terminology.md').read_text()
+assert '69 skills' in Path('rules/terminology.md').read_text()
 PY
 
 grep -q '^## \[Unreleased\]$' CHANGELOG.md
+grep -q '^## \[1\.5\.5\] - 2026-12-15$' CHANGELOG.md
 grep -q '^## \[1\.5\.4\] - 2026-11-25$' CHANGELOG.md
 grep -q '^## \[1\.5\.3\] - 2026-11-11$' CHANGELOG.md
 grep -q '^## \[1\.5\.2\] - 2026-10-14$' CHANGELOG.md
@@ -41,7 +55,8 @@ grep -q '^## \[1\.4\.2\] - 2026-08-10$' CHANGELOG.md
 grep -q '^## \[1\.4\.1\] - 2026-07-29$' CHANGELOG.md
 grep -q '^## \[1\.4\.0\] - 2026-07-26$' CHANGELOG.md
 grep -q 'sequential `major.minor.patch` release scheme' CHANGELOG.md
-grep -q '^\[Unreleased\]: .*compare/v1\.5\.4\.\.\.HEAD$' CHANGELOG.md
+grep -q '^\[Unreleased\]: .*compare/v1\.5\.5\.\.\.HEAD$' CHANGELOG.md
+grep -q '^\[1\.5\.5\]: .*compare/v1\.5\.4\.\.\.v1\.5\.5$' CHANGELOG.md
 grep -q '^\[1\.5\.4\]: .*compare/v1\.5\.3\.\.\.v1\.5\.4$' CHANGELOG.md
 grep -q '^\[1\.5\.3\]: .*compare/v1\.5\.2\.\.\.v1\.5\.3$' CHANGELOG.md
 grep -q '^\[1\.5\.2\]: .*compare/v1\.5\.1\.2\.\.\.v1\.5\.2$' CHANGELOG.md
@@ -72,7 +87,7 @@ active = {
 }
 pillar = 'Governance, Tooling, Knowledge and Memory'
 assert all(pillar in text for path, text in active.items() if path != 'README.md')
-assert '| Governance | Account and access, Configuration, Standards and Assurance |' in active['README.md']
+assert '| Governance | The product control plane' in active['docs/architecture.md']
 for responsibility in ('Account and access', 'Configuration', 'Standards', 'Assurance'):
     assert responsibility in active['docs/architecture.md'], responsibility
 for path, text in active.items():

@@ -21,10 +21,13 @@ FIELDS = ['id','sha256','filename','path','type','kind','phase','stage','scope',
 COORDS = ('phase','stage','scope','originator','date')
 DEFAULT_TEMPLATE = '{phase}/{stage}/{scope}/{originator}/{date}'
 TASK_FIELDS = ['id','project_id','description','owner','due','status','created','updated','completed','cancelled','source','related','history']
+# Accepted only by 1.5.5 and later, so a register gets it through tasks.upgrade, never at setup.
+TASK_FIELDS_EXTENDED = ['id','project_id','description','owner','due','status','waiting_on','notes','created','updated','completed','cancelled','source','related','history']
 TIME_FIELDS = ['id','date','hours','description','sources','correction']
 INVOICE_FIELDS = ['id','invoice_number','period_start','period_end','currency','base','expenses','total','sent','paid','status','correction','document_id','history']
 CHANGE_FIELDS = ['id','description','status','source','document_ids','date','notes']
 REGISTERS = {'DOCUMENTS.csv':FIELDS,'TASKS.csv':TASK_FIELDS,'TIME.csv':TIME_FIELDS,'INVOICES.csv':INVOICE_FIELDS,'CHANGES.csv':CHANGE_FIELDS}
+SETUP_REGISTERS = ('DOCUMENTS.csv','TASKS.csv')  # the others start on first use
 _LOCAL=threading.local()
 
 def versions():
@@ -61,8 +64,9 @@ def date_value(value):
     except ValueError: fail('invalid_date', 'use YYYY-MM-DD or known YYYY-MM precision')
     return value
 
-def safe_text(value):
-    if not isinstance(value, str) or not value.strip() or '|' in value or any(ord(c)<32 for c in value):
+def safe_text(value, pipe=False):
+    """pipe=True for TASKS.csv, where | is ordinary text. MarkdownTable escapes it when the register is Markdown."""
+    if not isinstance(value, str) or not value.strip() or '|' in value and not pipe or any(ord(c)<32 for c in value):
         fail('invalid_input', 'nonempty single-line text required')
     return value
 
@@ -106,18 +110,22 @@ def table(text, name):
         result.append(dict(zip(header, vals)))
     return result
 
-def context(data):
+def context(data, earlier=False):
+    """earlier=True also accepts a project made before document model 1. Its Project ID is its identity."""
     root = Path(data['project_root']).absolute()
     if root.is_symlink() or not root.is_dir(): fail('invalid_project','project root is unavailable or symlinked')
     manifest = inside(root, 'PROJECT.md')
     info = fields(read_text(manifest))
-    if info.get('Format version') != '3' or info.get('Document model') != '1':
-        fail('invalid_project','new document model 1 is required; no conversion is performed')
-    if not info.get('Project ID') or not info.get('Kind'): fail('invalid_project','project identity is incomplete')
-    config=json.loads(read_text(inside(root,'.as-folder.json')))
-    try: valid_id='asf_'+str(uuid.UUID(config.get('folder_id','').removeprefix('asf_')))
-    except ValueError: fail('invalid_identity','invalid project Folder ID')
-    if set(config)!={'format','folder_id','kind'} or config.get('format')!=1 or config.get('kind')!='project' or config['folder_id']!=valid_id: fail('invalid_identity','invalid project folder identity')
+    earlier = earlier and 'Document model' not in info
+    if info.get('Format version') != '3' or (info.get('Document model') != '1' and not earlier):
+        fail('invalid_project','document model 1 is required here; no conversion is performed')
+    if not info.get('Project ID') or not (info.get('Kind') or earlier): fail('invalid_project','project identity is incomplete')
+    identity=inside(root,'.as-folder.json')
+    if identity.exists() or not earlier:
+        config=json.loads(read_text(identity))
+        try: valid_id='asf_'+str(uuid.UUID(config.get('folder_id','').removeprefix('asf_')))
+        except ValueError: fail('invalid_identity','invalid project Folder ID')
+        if set(config)!={'format','folder_id','kind'} or config.get('format')!=1 or config.get('kind')!='project' or config['folder_id']!=valid_id: fail('invalid_identity','invalid project folder identity')
     studio = None
     if data.get('studio_root'):
         studio=Path(data['studio_root']).absolute()
@@ -132,6 +140,11 @@ def context(data):
 
 def registered_folder(studio,row):
     """Folder ID is durable; cached readable paths can drift without losing identity."""
+    if 'Folder ID' not in row:
+        # A studio made before Folder IDs: the Folder path and the Project ID in it must agree.
+        folder=inside(studio,row.get('Folder',''))
+        if fields(read_text(inside(folder,'PROJECT.md'))).get('Project ID')!=row.get('Project ID'): fail('invalid_identity','registered folder holds another project')
+        return folder
     identity=row.get('Folder ID')
     if not identity: fail('invalid_identity','registered Folder ID required')
     matches=[]
@@ -162,6 +175,85 @@ def csv_bytes(rows, header):
     w=csv.DictWriter(stream,fieldnames=header,lineterminator='\n')
     w.writeheader(); w.writerows(rows)
     return stream.getvalue().encode()
+
+def csv_line(cells,eol='\n'):
+    stream=io.StringIO(newline=''); csv.writer(stream,lineterminator=eol).writerow(cells); return stream.getvalue()
+
+class Register:
+    """A CSV register read without normalizing it. Unchanged records keep their exact bytes."""
+    end=None  # line after the last record, when text can follow it
+    def __init__(self,path):
+        if path.is_symlink(): fail('unsafe_path','register is symlinked')
+        if not path.exists(): fail('invalid_register','missing '+path.name)
+        try:
+            text=read_text(path); self.bom='\ufeff' if text.startswith('\ufeff') else ''
+            self.lines=list(io.StringIO(text[len(self.bom):],newline=''))  # newline='' keeps CRLF
+            reader=csv.reader(self.lines,strict=True); records=[]; start=0
+            for cells in reader:
+                if cells: records.append((start,reader.line_num,cells))
+                start=reader.line_num
+        except (UnicodeError,csv.Error) as e: fail('invalid_register',str(e))
+        if not records: fail('invalid_register',path.name+' has no header')
+        self.header=records[0][2]; self.records=records[1:]
+        self.eol='\r\n' if self.lines[0].endswith('\r\n') else '\n'
+    def encode(self,cells): return csv_line(cells,self.eol)
+    def content(self,lines): return (self.bom+''.join(lines)).encode()
+    def append(self,cells):
+        gap='' if self.lines[-1 if self.end is None else self.end-1].endswith(('\n','\r')) else self.eol
+        end=self.end if self.end is not None else len(self.lines)
+        return self.content([*self.lines[:end],gap,self.encode(cells),*self.lines[end:]])
+    def replace(self,index,cells):
+        start,end,_=self.records[index]; new=self.encode(cells)
+        if not self.lines[end-1].endswith(('\n','\r')): new=new[:-len(self.eol)]
+        return self.content([*self.lines[:start],new,*self.lines[end:]])
+
+class MarkdownTable(Register):
+    """One pipe table in a Markdown register. Text around the table and unchanged rows keep their exact bytes."""
+    def __init__(self,bom,lines,start,end):
+        self.bom=bom; self.lines=lines; self.start=start; self.end=end; self.header=self.split(lines[start])
+        self.records=[(i,i+1,self.split(lines[i])) for i in range(start+2,end)]
+        self.eol='\r\n' if lines[start].endswith('\r\n') else '\n'
+    def text(self): return ''.join(self.lines[self.start:self.end]).rstrip('\r\n')
+    def replaced_by(self,line):
+        """The whole file with one line where this table was. Every other byte is the same."""
+        ending=''.join(self.lines[self.start:self.end])[len(self.text()):]
+        return self.content([*self.lines[:self.start],line+ending,*self.lines[self.end:]])
+    @staticmethod
+    def split(line):
+        return [c.strip().replace('\\|','|') for c in re.split(r'(?<!\\)\|',re.sub(r'(?<!\\)\|$','',line.strip()[1:]))]
+    def encode(self,cells):
+        if any('\n' in c or '\r' in c for c in cells): fail('invalid_input','a Markdown table cell is one line')
+        return '| '+' | '.join(c.replace('|','\\|') for c in cells)+' |'+self.eol
+
+def markdown_tables(path):
+    if path.is_symlink(): fail('unsafe_path','register is symlinked')
+    try: text=read_text(path)
+    except UnicodeError as e: fail('invalid_register',str(e))
+    bom='\ufeff' if text.startswith('\ufeff') else ''; lines=list(io.StringIO(text[len(bom):],newline='')); tables=[]; i=0
+    while i+1<len(lines):
+        if lines[i].startswith('|') and re.fullmatch(r'\|[\s:|-]*-[\s:|-]*',lines[i+1].rstrip()):
+            end=i+2
+            while end<len(lines) and lines[end].startswith('|'): end+=1
+            tables.append(MarkdownTable(bom,lines,i,end)); i=end
+        else: i+=1
+    return tables
+
+def task_path(owner):
+    """TASKS.csv, or the TASKS.md of an earlier project that never had one. A linked, missing TASKS.csv stays an error."""
+    path=inside(owner,'TASKS.csv'); earlier=inside(owner,'TASKS.md'); manifest=next(owner/n for n in ('PROJECT.md','STUDIO.md') if (owner/n).exists())
+    return earlier if earlier.exists() and not path.exists() and not linked(manifest.read_text(),'TASKS.csv') else path
+
+def linked(text,name): return ']('+name+')' in text
+
+def link_record(text,label,name):
+    """Add one record link at the end of the Project records section."""
+    if linked(text,name): return text
+    line=label+': ['+name+']('+name+').\n'
+    heading=re.search(r'(?m)^## Project records[ \t]*\r?$',text)
+    if not heading: return text.rstrip('\n')+'\n\n## Project records\n\n'+line
+    after=re.search(r'(?m)^## ',text[heading.end():])
+    end=heading.end()+after.start() if after else len(text)
+    return text[:end].rstrip('\n')+'\n\n'+line+('\n'+text[end:] if after else '')
 
 def digest(path):
     if path.is_symlink(): fail('unsafe_path','cannot hash symlink')
@@ -528,13 +620,17 @@ def verify(data):
         except DomainError as e: findings.append({'code':e.code,'id':row['id'],'message':str(e)})
         expires=json.loads(row['source']).get('expires')
         if expires and expires<as_of: findings.append({'code':'expired_source','id':row['id'],'expires':expires})
-    reserved=set(REGISTERS)|{'PROJECT.md','AGENTS.md','CLAUDE.md','.as-folder.json','.gitignore','product-library.csv','epd-library.csv'}
+    reserved=set(REGISTERS)|{'TASKS.md','FACTS-HISTORY.md','PROJECT.md','AGENTS.md','CLAUDE.md','.as-folder.json','.gitignore','product-library.csv','epd-library.csv'}
+    working=0
     for p in root.rglob('*'):
         rel=p.relative_to(root)
         if any(part.startswith('.') for part in rel.parts): continue
-        if p.is_file() and rel.as_posix() not in covered and not (len(rel.parts)==1 and p.name in reserved) and p.name!='SCHEDULE.csv': findings.append({'code':'unreceived_file','path':rel.as_posix()})
+        if p.is_file() and rel.as_posix() not in covered and not (len(rel.parts)==1 and p.name in reserved) and p.name!='SCHEDULE.csv':
+            # A job folder holds what a skill made for itself; only <job>/[<revision>/]delivery/ has files for other people.
+            if rel.parts[:2]==('ffe','jobs') and len(rel.parts)>3 and 'delivery' not in rel.parts[3:-1][:2]: working+=1
+            else: findings.append({'code':'unreceived_file','path':rel.as_posix()})
     if (root/'.as-document-transaction').exists(): findings.append({'code':'recovery_required'})
-    return {'findings':findings,'valid':not findings,'count':len(rows),'changed':False}
+    return {'findings':findings,'valid':not findings,'count':len(rows),'working_files':working,'changed':False}
 
 def dispatch(operation,data):
     if not isinstance(data,dict): fail('invalid_input','input must be an object')

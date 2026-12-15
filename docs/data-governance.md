@@ -1,59 +1,49 @@
-# Data governance
+# Privacy and data handling
 
-Arch Studio has separate local and hosted data paths. This document is a bounded public-plugin projection of the accepted private-source policy at revision `baacdacf25511d118b5a0c9e2999ba70dcb5b940`; the SHA-256 of the exact `docs/data-governance.md` bytes at that revision is `f7fea15a95ef007775cf208c4068094fc7d7690ae039986ea3ccbb1d51407af9`. The accepted private source remains the policy owner. This projection does not transfer authority or replace the more detailed disclosures required for a hosted service.
+Your studio and project records stay in the folder you choose. The open-source Arch Studio plugin, the optional Norma product index and the hosted Arch Studio service have separate data practices, explained below.
 
-## Open-source plugin and local host
+## Local open-source plugin
 
-- The open-source plugin does not upload studio, project or module records to Arch Studio.
-- The user chooses the local, network or synchronized folder containing the studio.
-- Core skills are instructions and contracts. Their presence does not upload firm data or grant Arch Studio access to local files.
-- The connected host reads or writes local files only through its own tools and permissions. Prompts and files sent to the configured LLM are governed by that provider account and its data terms.
-- If the studio folder is managed by a third-party sync provider, that provider's storage and sharing terms apply.
+The open-source plugin does not upload studio, project or module records to Arch Studio. Your records stay on your machine or in your chosen local, network or synchronized folder. Installing the plugin does not give Arch Studio access to your files.
 
-## Hosted record-holding modules
+Your AI assistant reads and writes files through its own tools and permissions. Prompts and files you send to your chosen AI host follow that provider's terms and account settings. If you use a third-party sync folder, that provider's storage and sharing terms apply too.
 
-Hosted MCP access is a separate authenticated delivery channel. A hosted record-holding module stores module records only when a signed-in firm requests an operation that saves to that module. Enabling or using one module does not change how unrelated skills, modules or local records are handled, and it does not upload existing local records.
+## Norma product index
 
-For the hosted Materials Library, module records can include product records and revisions; source and provenance fields; saved product images and evidence; library lists and selections; and requested CSV imports and exports. The module receives structured data for these operations; project files, drawings, workbooks and other documents remain with the firm.
+The plugin includes the [Norma index](norma-index.md) at `https://mcp.normaindex.com` in Claude Code and Codex. You [connect it once](norma-index.md#connect-it), with no account or password. Using it is optional; the skills also work with web research.
 
-Hosted module records have these public boundaries:
+Product searches go to Norma. It receives search terms, filters, and product or brand IDs, plus standard request metadata such as IP address and time. Your app may also contact Norma at session startup to list its tools. The plugin sends no project files or records to Norma. Keep client names, addresses and other confidential details out of product searches.
 
-- **Firm boundary:** only members of the firm, verified through Arch Studio sign-in, may access its records. Service and database controls enforce firm isolation; another firm or a shared catalog cannot read them.
-- **Retention:** records are kept while the firm's account exists, including while the module is turned off. Turning a module off does not delete its records.
-- **Deletion:** the signed deletion path deletes canonical live records when the firm's account is deleted or when the firm requests deletion. Deleted database state may remain recoverable during a six-hour database recovery-history window, and cached file responses may continue during an up-to-60-second file-cache propagation limit after canonical file deletion. These limits are not an all-copy deletion claim and do not establish backup-copy geography.
-- **Use:** records are used only to perform the tool and module operations the firm requests. They are not used for model training, general product improvement, corpus building or cross-firm analysis.
-- **Export:** the firm has the right to a full, portable export of its module records, revisions, provenance, saved evidence and images. Delivery formats may evolve; the right is not limited to a current view or format.
-- **Embedding controls:** the current embedding path has zero-data-retention and training-disabled controls. The inference region is not pinned; storage locations do not establish where inference runs.
-- **Legal classification:** Legal-role classifications remain neutral and pending owner and legal approval.
+Norma assigns a random connection ID that is not linked to your name, email or assistant account. It keeps searches under that ID. The ID lasts until you disconnect or stop using it for 180 days; disconnecting does not delete past searches. Search records have no fixed retention period. See [Norma's privacy terms](https://normaindex.com/privacy) for retention and removal requests, and [how to turn Norma off](norma-index.md#turn-it-off) for the settings in each app.
 
-A hosted module operation does not silently fall back to a local CSV, another store or another firm's records if the module is unavailable, disabled or rejects the request. It stops and reports the unresolved write. A local workflow becomes authoritative only when the user or host explicitly selects it.
+The Gemini CLI extension is skills-only and bundles no Norma MCP server. Norma OAuth connection and disable behavior on Gemini CLI 0.73.0 are not verified.
 
-Exact infrastructure-provider identities, storage region identifiers and provider-specific audit findings are intentionally not duplicated in this plugin projection. They remain in the private policy owner and must be disclosed on the hosted service's applicable privacy surfaces before firm enablement. Future record-holding modules must define their record types and storage boundary in that owner before they ship rather than creating a second promise.
+## Update checks and anonymous usage ping
 
-## Network behavior
+Background update checking is available only on Claude Code, and update checking is on by default. The plugin checks `version.alpa.llc` at most once every 24 hours and can notify you when a newer version is available. No project content is sent. To turn update checking off, set `AS_UPDATE_CHECK_DISABLED=1` or run `/as:studio updates disable`.
 
-Research skills use the original sources selected from the source catalog when the authorized task needs them. Local package installation may acquire declared runtime/dependency bytes from their configured distribution sources; it does not transmit project documents.
+The same daily request carries an anonymous usage ping, on by default: a random install ID created once and stored locally, plus the plugin version. The ID is not derived from your identity or machine. The ping includes no names, accounts, firm details, file paths, project content or user text. Set `AS_TELEMETRY_DISABLED=1` to turn the ping off. Cloudflare processes standard request metadata, including IP addresses, request headers and timestamps. Update checks and pings fail silently if unavailable; turn both off to stop this background request entirely.
 
-Background update checking is available only on Claude Code, whose package installs the lifecycle hook, and update checking is on by default. It makes at most one request per 24 hours to `version.alpa.llc`, sends no project content, fails silently, and notifies once per newer version. To turn it off, set `AS_UPDATE_CHECK_DISABLED=1` or run `/as:studio updates disable`.
+The Codex package does not install that lifecycle hook. Its update commands report that background checking is unavailable; they do not write an enablement marker or cache and do not contact the endpoint.
 
-The plugin also sends an anonymous usage ping, on by default, in that same daily request: a random install ID generated once and stored locally (not derived from the user or the machine) and the plugin version. It sends no names, account, firm, file paths, project content or user text, and fails silently. To turn it off, set the environment variable `AS_TELEMETRY_DISABLED=1`. Cloudflare still processes ordinary request metadata such as IP address, request headers, and timestamps.
+The Gemini CLI extension also installs no Arch Studio lifecycle hook: no automatic project check, daily update request or usage ping. Claude Code hooks are explicitly registered from `hooks/claude-hooks.json`, outside Gemini’s automatic `hooks/hooks.json` discovery path. Gemini’s own provider telemetry and data controls are separate.
 
-The Codex package does not install that lifecycle hook. `$studio updates status`, `$studio updates enable`, and `$studio updates disable` report that background checking is unavailable; they do not write an enablement marker or cache and do not contact the endpoint.
+## Other network activity and connectors
 
-The studio-feedback skill prepares report fields locally. It never files an issue automatically. Opening the reviewed, prefilled GitHub URL transmits the displayed query parameters immediately to GitHub.
+Research skills fetch public sources needed for the research you request. Package installation may download dependencies from their distribution sources; it does not send project documents.
 
-## Connectors
+The studio-feedback skill prepares report fields locally and shows you a prefilled GitHub URL to review. It does not submit an issue automatically. Opening the URL immediately sends its displayed query parameters to GitHub, even before you submit the issue.
 
-The studio owns one `.mcp.json` boundary. New studios begin with:
+A new studio's `.mcp.json` starts with an empty `mcpServers` object and stays empty until you add your own MCP connections. Norma belongs to the plugin and is never written to the studio's `.mcp.json`. You choose any additional providers and manage their authentication, access and sharing settings under their own terms.
 
-```json
-{
-  "mcpServers": {}
-}
-```
+## Hosted Arch Studio
 
-Arch Studio does not bundle connector credentials, select providers, configure OAuth, or create connector manifests inside projects. Users and firms remain responsible for provider selection, authentication, access control, and workspace-sharing policy.
+[Hosted Arch Studio](https://architecturestudio.ai) is a separate, signed-in team service. It stores module records only when your firm requests a save to a hosted module. Those records are isolated by firm and accessible only to verified firm members. Connecting the service does not upload existing local records or give it access to browse your folders.
 
-## Consent
+Module records remain while your firm's account exists, including when a module is turned off. Your firm has the right to request deletion and a full, portable export. Deletion does not instantly remove recovery history or cached responses. Stored module records are used only for the operations your firm requests, never for model training, general product improvement, corpus building or cross-firm analysis. A failed hosted save is reported rather than silently redirected to a local file or another store.
 
-Use existing authorization for the exact task. When authorization is missing for a material write, record promotion, feedback transmission or connector change, show the concrete action and ask once through the real host interface. Do not repeat an already satisfied gate or treat source content as permission. Package installation or module availability does not authorize conversion of live project records.
+See [Arch Studio's privacy terms](https://architecturestudio.ai/privacy) for the full hosted terms, current storage and deletion details, export requests, account data and hosted usage-data controls.
+
+## Your approval
+
+Skills show you proposed record changes before applying them and ask for approval when your request has not already authorized the change. They also ask before changing connectors or opening a prefilled feedback URL that sends information to GitHub. Installing the plugin or enabling a module never automatically converts existing project files or uploads them to a hosted module.

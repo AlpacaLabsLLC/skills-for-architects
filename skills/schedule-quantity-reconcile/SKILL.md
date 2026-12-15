@@ -14,7 +14,7 @@ Before acting, read the [host contract](../../docs/host-harness-contract.md) and
 [catalog](../../corpus/host-contracts.json). No source or write access is implied.
 
 <!-- architecture-studio:harness-compatibility -->
-Use the [host adapter](../../docs/host-adapters.md) and available native tools or ordinary task-specific code. Operation names identify semantic procedures, not installed functions. No Arch Studio runner, package installation or executable reconstruction is required. Existing exact authorization persists; ask only for material missing information or permission.
+Use the [host adapter](../../docs/host-adapters.md) and available native tools or ordinary task-specific scripts. Operation names identify semantic procedures, not installed functions. No Arch Studio runner, package installation or executable reconstruction is required. Existing exact authorization persists; ask only for material missing information or permission.
 
 Input: two source-identified quantity snapshots and explicit building/floor/phase/revision scope.
 Output: a read-only comparison, not an authoritative merged schedule. Project instructions apply
@@ -39,7 +39,11 @@ when bound to a project; one-off comparison does not initialize or adopt records
    explain a split but does not authorize changing labels or records. Preserve competing values;
    distinguish a proposed correction from an approved one. Product identity/spec discrepancies route
    to `/as:product-audit`; do not enlarge this skill into a general product audit.
-5. Return matched, conflicting, missing and unknown groups. Save only an authorized derived report
+5. Return matched, conflicting, missing and unknown groups. Report [check results](../../docs/completion-reporting.md#check-results)
+   for both questions: do the sources agree, and do the quantities meet the brief? A conflict
+   fails the first. A match at a quantity the brief does not ask for fails the second. Unknown groups are not checked. A missing row
+   fails only when that source was inspected for the full scope; otherwise it is not checked. An empty
+   comparison is not checked. Save only an authorized derived report
    and read it back; do not change original files. Adopted changes go to `/as:master-schedule` with
    explicit selected changes and expected revisions. Missing host capability yields a bounded handoff,
    not a fabricated match or silent fallback. On retry, reread input hashes before reusing results.

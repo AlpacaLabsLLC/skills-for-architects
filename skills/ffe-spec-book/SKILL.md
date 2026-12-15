@@ -47,7 +47,7 @@ Reuse authorization and supplied corrections. Ask once only if a material choice
 
 Build an explicit ordered expected-tag list. Define product-versus-finish grouping through `outputs[].item_ids`; never assume one spreadsheet row equals one sheet. Omissions require recorded user authorization and a revised scope; a missing or failed item is not an authorized omission. Preserve exact tags and isolate filenames by unique `ffe/jobs/<job-id>/<revision>/` folder.
 
-When an expected item still has no selected product or no product source, say so in the ledger. If the user then wants products for it, suggest the [Norma index](../../docs/norma-index.md) (optional; `/as:product-research` uses it when it is connected); never add an unselected product to the book.
+When an expected item still has no selected product or no product source, say so in the ledger. If the user then wants products for it, hand off to `/as:product-research`, which searches the included [Norma index](../../docs/norma-index.md) first and the web when it is not available. When it was not available, the reply says so once, with its [connect step](../../docs/norma-index.md#connect-it); never add an unselected product to the book.
 
 Follow the [shared identity and versioned filename contract](../../tools/renderers/ffe-output-contract.md#encoding-and-exact-identity).
 Keep dotted tags unchanged. Use the current filename contract and exact item identifiers; never infer canonical retagging.
@@ -89,11 +89,13 @@ On interruption, inspect retained pending state first and preserve manifests, fa
 
 The read-only reuse procedure identifies previously verified individual files whose item data/revision, grouping, template, audience, layout and images still match, and whose actual file hash still verifies. Copy only those reusable files into the new job; regenerate invalidated items. A corrected AP-05 invalidates its sheet. A changed template/audience invalidates every affected sheet. Combined output is rebuilt and checked. No automatic background work, retries or overwrite of issued revisions is implied.
 
-Re-read the current authoritative revision set immediately before completion. The verification procedure checks the input snapshot it is given; it cannot discover a newer record unless the host supplies the current read. A restored PDF is not authority to revert schedule data. Do not regenerate record identity while resuming.
+Re-read the current authoritative revisions immediately before completion. The verification procedure checks the input snapshot it is given; it cannot discover a newer record unless the host supplies the current read. A restored PDF is not authority to revert schedule data. Do not regenerate record identity while resuming.
 
 ## 4. Verify completeness and return
 
 Record genuine host visual inspection against the accepted template, image outcomes, working links and audience safety for every individual/combined artifact; bind evidence to artifact and template hashes. Use native `ffe_outputs.check` with current input, contract, design, template and new receipt plus companion evidence paths. Require exact expected file set, page counts and tag order. Unknown renderer capabilities, inaccessible sources or one failed item mean an incomplete package; never mark the whole job complete from successful first items.
+
+Report [check results](../../docs/completion-reporting.md#check-results) against the brief as well as the accepted scope: items, quantities, finishes and any budget the brief states. A book with every page verified still fails if an item the brief asks for is missing or different. An inspection that did not run, or a value with no source, is not checked; never set its inspection flag to true.
 
 Return the requested usable artifact links plus a summary of expected/verified/failed items, omissions (if explicitly authorized), source/template/record revisions and stale outputs. Preserve previous receipts and issued artifacts. Sending, uploading and sharing remain separately authorized host actions. Internal receipts must not be bundled for clients. The native output procedure checks PDF structure/text and hash-bound host evidence; only actual host inspection establishes visual fidelity and hidden-content safety.
 

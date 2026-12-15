@@ -1,0 +1,20 @@
+{
+  "path": "agents/rhino-modeler.md",
+  "responsibility": "Build or check one authorized Rhino modeling deliverable. Use on demand for Rhino 9 geometry and sheets, not autonomous team management. Domain operations retain their selected skill contracts.",
+  "inputs": "Selected Rhino document, units, modeling brief, owned geometry and requested checks/exports.",
+  "owned_records": [],
+  "non_owned_records": [
+    "All canonical records remain owned by the selected skills."
+  ],
+  "delegation": "inherit-scope-target-permissions-and-evidence",
+  "modes": [
+    {
+      "mode": "answer"
+    }
+  ],
+  "execution": {
+    "model": "harness-native",
+    "contract": "docs/agents.md",
+    "operations": []
+  }
+}

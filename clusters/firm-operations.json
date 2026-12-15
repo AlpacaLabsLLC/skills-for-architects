@@ -3,7 +3,7 @@
   "id": "cluster:firm-operations",
   "name": "Firm Operations",
   "maintainer": "Arch Studio maintainers",
-  "scope": "Studio setup, commercial administration and contribution workflows.",
+  "scope": "Studio setup, commercial administration and contribution workflows, plus retiring slide, palette and image skills.",
   "members": [
     "skill:studio",
     "skill:studio-feedback",
@@ -18,7 +18,10 @@
     "tool:plugin-namespace",
     "tool:category-validation",
     "skill:start",
-    "skill:support"
+    "skill:support",
+    "skill:slide-deck-generator",
+    "skill:color-palette-generator",
+    "skill:resize-images"
   ],
   "dependencies": [],
   "coverage": {

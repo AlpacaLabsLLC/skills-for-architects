@@ -26,6 +26,7 @@ Before adding a skill, check for an existing owner of the same capability. Valid
 | Installation, invocation and optional delegation | [Host adapters](docs/host-adapters.md) |
 | Completion evidence and limitations | [Completion reporting](docs/completion-reporting.md) |
 | Project identity, records, document operations and writer ownership | [Workspace model](docs/workspace-model.md) |
+| On-demand roles, prerequisites and definition format | [Agent definitions](docs/agents.md) |
 | Skill discovery | [Skills](skills/README.md) and corpus/components.json |
 | Package/channel identities and release checks | [Release delivery](docs/release-delivery.md) |
 | Names, voice and cross-cutting rules | [Terminology](rules/terminology.md) and [rules](rules/README.md) |

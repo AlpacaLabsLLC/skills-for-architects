@@ -2,7 +2,7 @@
 
 These are shared facts and conversational beats, not mandatory wording or extra gates. The fixed session line is the only byte-identical text. Source listing and quick tasks need no onboarding. Preserve a valid standalone project and earlier authorization. Remember a declined setup offer for the current conversation rather than repeating it.
 
-<!-- AS_SESSION_LINE: Use Arch Studio for architecture and firm work: select the skill that owns the task, and use workplan when substantial multistep work benefits from a plan. Resolve studio or project context only when the task needs durable records. Use rules/moments.md for relevant state guidance without delaying a quick task or repeating a declined setup offer. -->
+<!-- AS_SESSION_LINE: Use Arch Studio for architecture and firm work: select the skill that owns the task, and show the steps and outputs first when substantial multistep work benefits from a plan. Resolve studio or project context only when the task needs durable records. Use rules/moments.md for relevant state guidance without delaying a quick task or repeating a declined setup offer. -->
 
 | Moment | Required facts and action |
 |---|---|
@@ -12,7 +12,7 @@ These are shared facts and conversational beats, not mandatory wording or extra 
 | Hosted without file access | Explain the actual accessible surfaces. Answer without persistence when possible; a connected folder does not itself supply a local runner. |
 | Durable work without a matched project | Ask for the necessary project choice, or continue independent read-only/standalone work. Never create a project implicitly. |
 | Operation unavailable | Name the unavailable operation/capability and its effect. Preserve completed evidence; offer only a real supported route. Do not install source via conversation or claim a substitute passed the missing check. |
-| Help | Tool-catalog describes actual host route, known workspace state and useful next actions from current component metadata. No setup interrogation is required. |
-| Substantial multistep task | Workplan presents a proportionate concrete plan before execution approval. Quick tasks proceed within existing authorization. Prior approval survives resume; workers return questions to the main loop. |
+| Help | `start` describes actual host route, known workspace state and useful next actions from current component metadata. No setup interrogation is required. |
+| Substantial multistep task | Present a proportionate concrete work plan before execution approval. Quick tasks proceed within existing authorization. Prior approval survives resume; workers return questions to the main loop. |
 
 The optional default-preference question belongs to [the preference procedure](../skills/studio/references/assistant-preference.md) and the studio setup flow. A yes to preference setup is not approval of an unseen configuration edit. Branding stays in README only.
