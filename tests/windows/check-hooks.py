@@ -19,7 +19,7 @@ def rec(name):
 
 
 # The commands the run used are the ones hooks.json registers.
-registered = json.loads((repo / "hooks/hooks.json").read_text(encoding="utf-8"))["hooks"]
+registered = json.loads((repo / "hooks/claude-hooks.json").read_text(encoding="utf-8"))["hooks"]
 commands = [h["command"] for event in registered.values() for group in event for h in group["hooks"]]
 used = (out / "commands.txt").read_text(encoding="utf-8").splitlines()
 ok(sorted(commands) == sorted(used), "hooks.json commands match the ones run", (commands, used))
@@ -78,6 +78,21 @@ ok(rc == 0 and stdout == "" and stderr == "", "pointer-broken: silent, exit 0", 
 stdout, stderr, rc = rec("welcome")
 ok(rc == 0 and json.loads(stdout)["hookSpecificOutput"]["hookEventName"] == "SessionStart", "welcome: JSON line", stdout)
 ok("incomplete" not in stdout, "welcome: finds the installed package", stdout)
+
+stdout, stderr, rc = rec("project-outside")
+ok(rc == 0 and stdout == "" and stderr == "", "project check outside a project: silent", (rc, stdout, stderr))
+stdout, stderr, rc = rec("project")
+try:
+    brief = json.loads(stdout)["hookSpecificOutput"]["additionalContext"]
+except Exception as e:
+    brief = ""
+    fails.append("project check: one JSON object: %s %r %r" % (e, stdout[:300], stderr[:300]))
+ok(rc == 0 and stderr == "" and len(stdout.encode()) < 3400, "project check: exit 0, short", (rc, stderr, len(stdout)))
+for want in ("Project: Casa Río (P-01), status active.", "Official record: this folder.", "2026-02-01 Zinc roof (D2)", "Open tasks: 1 (1 waiting).", "T1 Ask, then draw [waiting]",
+             "2 registered in DOCUMENTS.csv", "Files not in DOCUMENTS.csv: 1, most in recibido (1)."):
+    ok(want in brief, "project check: " + want, brief)
+stdout, stderr, rc = rec("project-text")
+ok(rc == 0 and stderr == "" and "- recibido/Señal.pdf" in stdout, "project check on request, from a Windows path: lists the file", (rc, stdout, stderr))
 
 stdout, stderr, rc = rec("version-off")
 ok(rc == 0 and stdout == "" and stderr == "", "version-check off: silent", (rc, stdout, stderr))

@@ -4,14 +4,14 @@ Arch Studio skills install together in one flat catalog. The links below use `/a
 
 The [generated capability catalog](../docs/capabilities.md) provides task-first discovery for the R2 critical paths from the shared component registry. This full catalog retains every skill.
 
+Gemini CLI 0.73.0 discovers all 69 skills automatically through the root `gemini-extension.json`. Ask to use a skill by name; the extension bundles no Norma MCP or Arch Studio lifecycle hooks. See [installation](../README.md#gemini-cli).
+
 ## Firm operations
 
 | Skill | Description |
 |-------|-------------|
-| [`/as:start`](./start) | Show the Arch Studio card: release, setup checklist, practice areas and prompts to try |
-| [`/as:support`](./support) | Arch Studio onboarding, access and memory guidance, and evidence-bound troubleshooting |
+| [`/as:start`](./start) | Start page and help: what is set up, what Arch Studio can do, and how to connect or fix it |
 | [`/as:studio`](./studio) | Set up and inspect the studio and register projects |
-| [`/as:tool-catalog`](./tool-catalog) | Show the available skills |
 | [`/as:learn`](./learn) | Guided, resumable introduction to Codex and Claude Code for architects (use `$learn` on Codex) |
 | [`/as:skill-maker`](./skill-maker) | Create or update governed studio, project or catalog skills using native host authoring |
 | [`/as:studio-feedback`](./studio-feedback) | Prepare a reviewed bug report or feature request without automatic submission |
@@ -26,7 +26,7 @@ Project records form a linked graph of plain files. `/as:project` is the setup a
 |-------|-------------|
 | [`/as:project`](./project) | Initialize a project, maintain sourced facts, and manage durable decisions |
 | [`/as:receive`](./receive) | Register supplied and authored documents in DOCUMENTS.csv with verified identity, coordinates and history |
-| [`/as:workplan`](./workplan) | Plan repository, operational, or AEC delivery work before acting |
+| [`/as:discovery-research`](./discovery-research) | Provenance-tracked discovery folder from a scope: papers, open-source projects, apps and articles, with a cited source ledger |
 | [`/as:meeting-minutes`](./meeting-minutes) | Create source-linked meeting records with explicit promotion handoffs |
 | [`/as:site-visit-report`](./site-visit-report) | Record field observations, reported information, limitations, and follow-up candidates |
 | [`/as:tasklist`](./tasklist) | Maintain project tasks or an opted-in studio portfolio register |
@@ -63,10 +63,9 @@ Project records form a linked graph of plain files. `/as:project` is the setup a
 | [`/as:mobility-analysis`](./mobility-analysis) | Transit, walkability, cycling, and pedestrian infrastructure |
 | [`/as:demographics-analysis`](./demographics-analysis) | Population, income, age, housing, and employment |
 | [`/as:site-history`](./site-history) | Neighborhood context, landmarks, activity, and planned development |
-| [`/as:zoning-analysis-nyc`](./zoning-analysis-nyc) | NYC FAR, height, setback, and use analysis |
-| [`/as:zoning-envelope`](./zoning-envelope) | Self-contained interactive 3D zoning envelope |
+| [`/as:zoning-analysis-nyc`](./zoning-analysis-nyc) | NYC FAR, height, setback, and use analysis, with an optional 3D view |
 
-### Programming and specifications
+### Space programming and specifications
 
 | Skill | Description |
 |-------|-------------|
@@ -93,7 +92,7 @@ Explicitly adopted FF&E schedules use immutable item/schedule records; workbooks
 | [`/as:product-library`](./product-library) | Own reusable CSV products with previews, guarded saves and retry recovery |
 | [`/as:product-url-clip`](./product-url-clip) | Retain supplied URL evidence and inspect durable capture history without adopting products |
 | [`/as:product-research`](./product-research) | Find products from a design brief |
-| [`/as:product-spec-bulk-fetch`](./product-spec-bulk-fetch) | Extract specifications from product URLs at scale |
+| [`/as:product-spec-bulk-fetch`](./product-spec-bulk-fetch) | Extract FF&E product data from product URLs at scale |
 | [`/as:product-spec-pdf-parser`](./product-spec-pdf-parser) | Extract specifications from catalogs, price books, and sheets |
 | [`/as:drawing-quantity-extract`](./drawing-quantity-extract) | Count drawing instances with position-level evidence and coverage gaps |
 | [`/as:schedule-quantity-reconcile`](./schedule-quantity-reconcile) | Compare sourced quantities within matching scopes without changing records |
@@ -110,14 +109,6 @@ Explicitly adopted FF&E schedules use immutable item/schedule records; workbooks
 | [`/as:csv-to-sif`](./csv-to-sif) | Convert canonical product CSV to SIF |
 | [`/as:sif-to-csv`](./sif-to-csv) | Convert SIF into the canonical product CSV schema |
 
-### Presentations
-
-| Skill | Description |
-|-------|-------------|
-| [`/as:slide-deck-generator`](./slide-deck-generator) | Create self-contained HTML slide decks |
-| [`/as:color-palette-generator`](./color-palette-generator) | Create palettes with WCAG contrast checks |
-| [`/as:resize-images`](./resize-images) | Resize images for web, social, slides, and print |
-
 ### 3D / BIM modeling
 
 | Skill | Description |
@@ -130,10 +121,24 @@ Explicitly adopted FF&E schedules use immutable item/schedule records; workbooks
 | [`/as:rhino-bom`](./rhino-bom) | Quantities from a Rhino model, reconciled to the object count |
 | [`/as:rhino-agent-team`](./rhino-agent-team) | Several agents on one Rhino model: a set-out written first, one file per owner, notes in the model and a check across the files |
 
+## Merged or retiring
+
+These seven still work. They will be removed in a later release.
+
+| Skill | What to use instead |
+|-------|-------------|
+| [`/as:tool-catalog`](./tool-catalog) | Now part of `start`: ask it what Arch Studio can do. Still works |
+| [`/as:support`](./support) | Now part of `start`: ask it to help you connect or fix something. Still works |
+| [`/as:zoning-envelope`](./zoning-envelope) | Now the last step of `zoning-analysis-nyc`: the 3D view of the envelope. Still works |
+| [`/as:workplan`](./workplan) | Retiring, still works. Ask your assistant to show the steps and outputs first |
+| [`/as:slide-deck-generator`](./slide-deck-generator) | Retiring, still works. Ask your assistant for a deck in the format your office uses |
+| [`/as:color-palette-generator`](./color-palette-generator) | Retiring, still works. Ask your assistant for a palette with contrast checked |
+| [`/as:resize-images`](./resize-images) | Retiring, still works. Ask your assistant to resize the images and keep the originals |
+
 ## Individual skill documentation
 
 Each directory contains an authoritative `SKILL.md`, any needed human-facing guide, and its owned procedures, scripts, schemas or templates; external knowledge is routed through the source catalog. Create or update studio or project capabilities with `/as:skill-maker`; to contribute a built-in skill, read [CONTRIBUTING.md](../CONTRIBUTING.md).
 
-Practice discovery is generated from the [ten maintained cluster manifests](../docs/practice-clusters.md).
+Practice discovery is generated from the [nine maintained cluster manifests](../docs/practice-clusters.md).
 See the [category authoring contract](../docs/category-authoring.md) for shared ownership;
 public skill names and invocation syntax remain unchanged.

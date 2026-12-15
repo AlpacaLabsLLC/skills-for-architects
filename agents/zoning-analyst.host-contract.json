@@ -1,0 +1,20 @@
+{
+  "path": "agents/zoning-analyst.md",
+  "responsibility": "Prepare a bounded NYC zoning analysis from applicable original sources. Use on demand for zoning questions, never permitting approval. Domain operations retain their selected skill contracts.",
+  "inputs": "Confirmed NYC site identity, proposed use, dimensions, applicable source edition and questions to resolve.",
+  "owned_records": [],
+  "non_owned_records": [
+    "All canonical records remain owned by the selected skills."
+  ],
+  "delegation": "inherit-scope-target-permissions-and-evidence",
+  "modes": [
+    {
+      "mode": "answer"
+    }
+  ],
+  "execution": {
+    "model": "harness-native",
+    "contract": "docs/agents.md",
+    "operations": []
+  }
+}

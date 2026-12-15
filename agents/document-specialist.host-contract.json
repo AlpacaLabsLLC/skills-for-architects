@@ -1,0 +1,20 @@
+{
+  "path": "agents/document-specialist.md",
+  "responsibility": "Prepare and check a requested architecture document or FF&E package. Use on demand with supplied evidence and an explicit output destination. Domain operations retain their selected skill contracts.",
+  "inputs": "Document kind, source files, audience, scope, output format and authorized destination; accepted decisions identified separately from proposals.",
+  "owned_records": [],
+  "non_owned_records": [
+    "All canonical records remain owned by the selected skills."
+  ],
+  "delegation": "inherit-scope-target-permissions-and-evidence",
+  "modes": [
+    {
+      "mode": "answer"
+    }
+  ],
+  "execution": {
+    "model": "harness-native",
+    "contract": "docs/agents.md",
+    "operations": []
+  }
+}

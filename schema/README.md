@@ -6,6 +6,7 @@ This directory owns the portable schemas shared by Arch Studio skills. The contr
 |----------|---------|
 | [product-schema.md](./product-schema.md) | Canonical FF&E product fields and vocabulary |
 | [epd-schema.md](./epd-schema.md) | Optional EPD library fields and provenance requirements |
+| [discovery-sources.md](./discovery-sources.md) | Provenance ledger (`sources.csv`) of a discovery-research folder: header, fields and row rules |
 | [csv-conventions.md](./csv-conventions.md) | CSV encoding, quoting, headers, and interoperability rules |
 | [sif-crosswalk.md](./sif-crosswalk.md) | Mapping between the product CSV and SIF dealer interchange |
 
@@ -34,4 +35,4 @@ See the [record workflow](../studio/ffe/README.md) and [shared product methods](
 
 ## Current local operations and records
 
-- [Documents](documents.schema.json): new-model registered document identity and provenance; [workspace model](../docs/workspace-model.md) owns current writer and CSV semantics.
+- [Documents](documents.schema.json): registered document identity and provenance; the [document rules](../docs/records/documents.md) own current writer and CSV semantics.

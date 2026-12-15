@@ -1583,8 +1583,8 @@
     },
     {
       "id": "source:doe-building-energy-codes",
-      "title": "DOE Building Energy Codes",
-      "url": "https://energycodes.gov/climate-zones",
+      "title": "DOE Building America Climate Zone Guidance",
+      "url": "https://www.energy.gov/cmei/buildings/building-america-climate-specific-guidance",
       "document_kind": "guidance",
       "authority": "authority:u-s-department-of-energy",
       "jurisdiction": "jurisdiction:us",
@@ -1847,8 +1847,8 @@
     },
     {
       "id": "source:usgs-global-seismic-hazard",
-      "title": "USGS Global Seismic Hazard",
-      "url": "https://earthquake.usgs.gov/hazards/hazmaps/global",
+      "title": "USGS International Seismic Hazard Maps",
+      "url": "https://www.usgs.gov/programs/earthquake-hazards/science/international-hazard-maps",
       "document_kind": "guidance",
       "authority": "authority:usgs",
       "jurisdiction": null,
@@ -2320,6 +2320,53 @@
         "site-history"
       ],
       "locators": []
+    },
+    {
+      "id": "source:nps-dsc-design-standards",
+      "title": "National Park Service Denver Service Center Design Standards",
+      "url": "https://www.nps.gov/dscw/dstandards.htm",
+      "document_kind": "guidance",
+      "authority": "authority:national-park-service",
+      "jurisdiction": "jurisdiction:us",
+      "edition": null,
+      "effective_date": null,
+      "checked_at": "2026-12-11T13:05:18Z",
+      "rights": "navigation-only; verify access and reuse at original source",
+      "access": "public",
+      "adapter": null,
+      "identity": null,
+      "existing_skills": [
+        "rhino-model"
+      ],
+      "topics": [
+        "design-guidance",
+        "site-design",
+        "parking",
+        "accessibility",
+        "landscape-architecture"
+      ],
+      "locators": [
+        {
+          "title": "DSC Workflows: publisher and project scope",
+          "url": "https://www.nps.gov/dscw/index.htm"
+        },
+        {
+          "title": "Design Standards General Statements (page updated August 11, 2026; not an edition or effective date)",
+          "url": "https://www.nps.gov/dscw/dstandards.htm"
+        },
+        {
+          "title": "Civil (Site) & Environmental Engineering Standards",
+          "url": "https://www.nps.gov/dscw/ds-civil-environmental.htm"
+        },
+        {
+          "title": "Landscape Architecture Standards: vehicle and road references",
+          "url": "https://www.nps.gov/dscw/ds-landscape-architecture.htm"
+        },
+        {
+          "title": "Accessibility & Universal Design Standards: parking and accessible routes",
+          "url": "https://www.nps.gov/dscw/ds-accessibility-universal-design.htm"
+        }
+      ]
     },
     {
       "id": "source:national-park-service",

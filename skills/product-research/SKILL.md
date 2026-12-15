@@ -84,7 +84,7 @@ Extract as many of these as the designer provides. **Don't ask for fields they d
 
 ## Step 2: Research
 
-**Norma index first, when connected.** If the [Norma index](../../docs/norma-index.md) tools (`search_products`, `get_product`) are in your tool list, search it first and keep its results as sourced candidates. If they are not, suggest connecting it once, as that page says, and go on with web research; it is optional.
+**Norma index first.** The plugin includes the [Norma index](../../docs/norma-index.md). Search it first with its tools (`search_products`, `get_product`), using product words only, and keep its results as sourced candidates. If the tools are missing or a search fails, say so once in the reply, also when another skill handed you the work, name the [connect step](../../docs/norma-index.md#connect-it) if they are missing, and go on with web research; a failed search is not an empty result. Follow [how to report what it returns](../../docs/norma-index.md#reporting-what-it-returns): copy codes and prices exactly, label estimates, say which choices you made, and list the options as text.
 
 Search the web for products matching the brief. Use multiple targeted queries to cover different angles:
 
@@ -104,7 +104,7 @@ Run **3-5 searches** depending on brief complexity. Aim for breadth — differen
 
 Attempt to fetch the product page with WebFetch to extract full specs. If the page is JS-rendered and returns no data:
 - Use the search result only to identify the candidate and locate another current, authoritative source.
-- Never fill price, availability, lead time, dimensions, finishes, certifications, or other purchasing facts from model memory.
+- Never fill price, availability, lead time, dimensions, finishes, certifications, or other purchasing facts from the AI model's own recall.
 - Label any volatile fact without a current manufacturer, authorized-dealer, or certification-registry source as `Not verified`; do not turn a search snippet into a confirmed fact.
 
 For every price, availability, lead-time, finish, dimension, and certification claim, retain the source URL and access date. Prefer the manufacturer's current product page or price list; use an authorized dealer only when the manufacturer does not publish the fact. A candidate may remain useful with `Not verified` fields, but the shortlist must make those gaps visible.

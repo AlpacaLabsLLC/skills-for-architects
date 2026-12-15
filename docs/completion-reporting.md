@@ -30,7 +30,7 @@ actual state before resuming. Inline answers require no file or publication sequ
 | Arch Studio instructions | Skill owner and semantic specifications followed; exact release digest when known. Separate resources retrieved from native operations actually performed. Unknown provenance stays unknown. |
 | Host operations | What the host actually read, fetched, rendered, edited or inspected at the exact target. A connection listing or work-mode name does not prove those operations. |
 | Outputs | Actual linked artifacts or inline result, requested versus produced extent, and destination. Distinguish local exports from provider documents and internal controls from client delivery. |
-| Validation | Checks that ran, their outcome and evidence limits; identify required checks still missing. A schema pass, hash receipt or inspection flag alone does not verify source truth or visual quality. |
+| Validation | Each check as passed, failed or not checked, against the [brief](#check-results), with evidence limits; identify required checks still missing. A schema pass, hash receipt or inspection flag alone does not verify source truth or visual quality. |
 | Unresolved items | Missing inputs, conflicting facts, unparsed coverage, failed outputs and required approvals/capabilities. Keep the original denominator; do not reduce scope to match successful items. |
 | Canonical writes | Which owned records or durable instruction blocks actually changed, with fresh target readback and revision where available; say none only when evidenced. Export is not adoption or save to the requested provider. |
 
@@ -52,13 +52,33 @@ records are incomplete or contradictory, state the uncertainty rather than inven
 or budget-stop reason. Resolve report/artifact discrepancies before delivery; when a delivery is
 already frozen, retain it and record the correction separately rather than rewriting its history.
 
+## Check results
+
+Report every check as **passed**, **failed** or **not checked**, and compare the final result with
+the brief, not only with itself. The [check results rule](../rules/check-results.md) has the method
+and an example. In short:
+
+- **Passed** and **failed** need a check that ran on the final result with data. Everything else is
+  **not checked**: no data, an uninspected source, a failed search, an unknown value or no
+  requirement to compare with. Give the reason. Not checked is never counted as passed.
+- List what the brief asks for, with sources, before doing the work, and do not change the list to
+  fit the result. The brief is the request, the documents supplied for it and the project's accepted
+  requirements. Without one, the comparison with the brief is not checked.
+- A result that is consistent with itself but misses the brief **fails**, even when its sources
+  agree, its totals add up and its files are valid.
+- Give counts for all three results over the full list of requirements.
+
+These words are for the report. Existing operation results, such as `match`, `complete` and
+`matches-supplied-observations`, keep their names and meanings. None of them is a pass against the brief.
+
 ## State the observed outcome
 
-- **Full completion:** the requested extent is fulfilled and all owner-required checks and
-  target readbacks passed. Allowed unknown source facts can remain explicitly unknown when the
-  accepted output contract permits them; do not invent a fact to make a report look complete.
-- **Partial or blocked:** some requested work or required verification is incomplete. Name what
-  succeeded, what remains, the last verified step and the precise next action. If a write outcome
+- **Full completion:** the requested extent is fulfilled, all owner-required checks and
+  target readbacks passed, and the result meets every requirement the brief states. Allowed unknown
+  source facts can remain explicitly unknown when the accepted output contract permits them; do not
+  invent a fact to make a report look complete.
+- **Partial or blocked:** some requested work or required verification is incomplete, or a
+  requirement in the brief failed or was not checked. Name what succeeded, what remains, the last verified step and the precise next action. If a write outcome
   is uncertain, state “write outcome is unknown” and inspect the actual target before retrying;
   neither success nor “nothing changed” follows from a timeout or missing readback.
 - **Instructions delivered:** Arch Studio returned a workflow or references but the host has not performed
@@ -81,6 +101,9 @@ These examples assume the named evidence exists; they are not test receipts or c
 - **2 of 3 sheets:** “Two PDFs passed the package checks; the third remains blocked by an unreadable
   source page. The requested total is 3. The host saved only these 2 outputs; no records changed.”
   Link both files, identify the source page and preserve the third item in the incomplete receipt.
+- **Consistent but misses the brief:** “The schedule misses the brief: it lists 20 task chairs and the
+  brief asks for 24. The plan and schedule agree with each other. Chair finishes were not checked
+  because no finish schedule was supplied. Checks: 1 passed, 1 failed, 1 not checked.”
 - **Instructions only:** “Retrieved the pinned Arch Studio lighting workflow and supporting specifications. The host
   has not read the report or run extraction, so no metrics, output files or canonical changes are verified.”
 - **Provider write uncertain:** “The local export passed validation, but the requested workbook edit

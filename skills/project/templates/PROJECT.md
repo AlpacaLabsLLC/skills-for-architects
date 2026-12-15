@@ -14,14 +14,15 @@
 | Created | {{CREATED_DATE}} | project setup | {{CREATED_DATE}} |
 | Client code | {{CLIENT_CODE}} | project setup | {{CREATED_DATE}} |
 | Client | {{CLIENT}} | project setup | {{CREATED_DATE}} |
+| Correspondence language | {{CORRESPONDENCE_LANGUAGE}} | project setup | {{CREATED_DATE}} |
+| Our role | {{OUR_ROLE}} | project setup | {{CREATED_DATE}} |
+| Official record | {{OFFICIAL_RECORD}} | project setup | {{CREATED_DATE}} |
 | Document path template | {{DOCUMENT_PATH_TEMPLATE}} | project setup | {{CREATED_DATE}} |
 
 ## Project records
 
 - Registered documents: [DOCUMENTS.csv](DOCUMENTS.csv), including decisions, events, plans and commercial documents by kind.
 - Tasks: {{TASKS_RECORD}}
-- Time: [TIME.csv](TIME.csv)
-- Invoices: [INVOICES.csv](INVOICES.csv)
 
 ## Phases
 

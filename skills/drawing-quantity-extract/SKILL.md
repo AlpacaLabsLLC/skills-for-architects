@@ -16,7 +16,7 @@ Before acting, read the [host contract](../../docs/host-harness-contract.md) and
 from the [catalog](../../corpus/host-contracts.json). Requirements do not grant access.
 
 <!-- architecture-studio:harness-compatibility -->
-Use the [host adapter](../../docs/host-adapters.md) and available native tools or ordinary task-specific code. Operation names identify semantic procedures, not installed functions. No Arch Studio runner, package installation or executable reconstruction is required. Existing exact authorization persists; ask only for material missing information or permission.
+Use the [host adapter](../../docs/host-adapters.md) and available native tools or ordinary task-specific scripts. Operation names identify semantic procedures, not installed functions. No Arch Studio runner, package installation or executable reconstruction is required. Existing exact authorization persists; ask only for material missing information or permission.
 
 Input: exact supplied drawing files/revisions, building/floor/phase scope and requested tags/types.
 Output: unadopted instance ledger, scoped counts and coverage/exclusion evidence. No record owner is
@@ -40,8 +40,11 @@ changed. Read owning instructions for project work; one-off files do not require
    It counts supplied classified instances only. Retain the actual result plus the host's per-page
    coverage and visual evidence; neither a successful command nor unique-tag count proves full extraction.
 6. Return counts by exact tag and scope, source locators, excluded/unresolved instances and pages not
-   inspected. Save only requested derived outputs, fresh-read them and preserve originals. Route
-   comparison with inventories or other drawings to `/as:schedule-quantity-reconcile`; route adopted
+   inspected. Report [check results](../../docs/completion-reporting.md#check-results): compare each quantity the
+   brief states with the count, and fail a count that misses it. A tag whose pages were not inspected
+   or whose instances are unresolved is not checked, never zero. Save only requested
+   derived outputs, fresh-read them and preserve originals. Route comparison with inventories or
+   other drawings to `/as:schedule-quantity-reconcile`; route adopted
    record changes to `/as:master-schedule`, under its authorization. Never certify procurement totals.
 
 ## Current document placement

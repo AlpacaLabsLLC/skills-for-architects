@@ -16,3 +16,10 @@
 __pycache__/
 *.py[cod]
 .venv/
+
+# Plugin eval output
+evals/results/
+
+# 1.4.5 arm: the public v1.4.5 tree, materialized and verified by evals-145-arm/evals/materialize.sh, never committed
+/evals-145-arm/*
+!/evals-145-arm/evals/

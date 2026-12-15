@@ -1,0 +1,20 @@
+{
+  "path": "agents/space-programmer.md",
+  "responsibility": "Translate a brief into a checked space program. Use on demand for workplace areas and occupancy assumptions, not unrequested design decisions. Domain operations retain their selected skill contracts.",
+  "inputs": "User brief, headcounts, area units, program constraints and approved assumptions.",
+  "owned_records": [],
+  "non_owned_records": [
+    "All canonical records remain owned by the selected skills."
+  ],
+  "delegation": "inherit-scope-target-permissions-and-evidence",
+  "modes": [
+    {
+      "mode": "answer"
+    }
+  ],
+  "execution": {
+    "model": "harness-native",
+    "contract": "docs/agents.md",
+    "operations": []
+  }
+}

@@ -1,5 +1,7 @@
 # /as:color-palette-generator
 
+**Retiring.** This skill still works and will be removed in a later release. Instead, ask your assistant for a palette, with the contrast of each text and background pair.
+
 Generates harmonious color palettes from descriptions, moods, images, or reference brands for Claude Code. Outputs a self-contained HTML file with visual swatches, color codes, contrast ratios, and example pairings.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](../../LICENSE)

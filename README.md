@@ -15,15 +15,16 @@
 [![Release](https://img.shields.io/github/v/release/AlpacaLabsLLC/skills-for-architects)](https://github.com/AlpacaLabsLLC/skills-for-architects/releases)
 [![Claude Code: plugin](https://img.shields.io/badge/Claude_Code-plugin-blue)](https://code.claude.com/docs)
 [![Codex: plugin](https://img.shields.io/badge/Codex-plugin-blue)](https://developers.openai.com/codex/)
-[![skills: 68](https://img.shields.io/badge/skills-68-blue)](./skills/README.md)
+[![Gemini CLI: extension](https://img.shields.io/badge/Gemini_CLI-extension-blue)](https://geminicli.com/docs/extensions/)
+[![skills: 69](https://img.shields.io/badge/skills-69-blue)](./skills/README.md)
 [![website: architecturestudio.ai](https://img.shields.io/badge/website-architecturestudio.ai-blue)](https://architecturestudio.ai)
 [![Last commit](https://img.shields.io/github/last-commit/AlpacaLabsLLC/skills-for-architects)](https://github.com/AlpacaLabsLLC/skills-for-architects/commits/main)
 
-**Current release: 1.5.4**
+**Current release: 1.5.5**
 
 </div>
 
-Arch Studio is a framework that helps an architecture studio build its own AI practice. It helps you decide how AI is governed in your studio, which practice areas it covers, what it remembers, and which tools it uses, then carries those decisions into [Claude Code](https://code.claude.com/docs) or [Codex](https://developers.openai.com/codex/).
+Arch Studio is a framework that helps an architecture studio build its own AI practice. It helps you decide how AI is governed in your studio, which practice areas it covers, what it remembers, and which tools it uses, then carries those decisions into [Claude Code](https://code.claude.com/docs), [Codex](https://developers.openai.com/codex/) or [Gemini CLI](https://geminicli.com).
 
 ## Contents
 
@@ -48,16 +49,16 @@ Before a studio can trust AI with real work, it has to make a few decisions. Arc
 - **Governance: who approves what.** Adopt your own AI-use policy or start from the default one. The assistant works within it. It shows a work plan before larger jobs, offers findings to your records instead of writing them on its own, and marks building-code, zoning and specification output for professional review. The architect still signs off.
 - **Practice areas: where AI helps.** Skills are grouped by [practice area](docs/practice-clusters.md), from due diligence and programming to specifications and FF&E. Use the areas that fit your practice and ignore the rest.
 - **Memory: what the studio remembers.** Studio settings, project facts, decisions, documents, tasks and time live in plain files in folders you own, so the next session can pick up where the last one ended.
-- **Tooling: what the assistant can use.** Start with the 68 bundled skills as working references. Then write your own with `/as:skill-maker`. Your skills live in your studio or project folder, and plugin updates never overwrite them.
+- **Tooling: what the assistant can use.** Start with the 69 bundled skills as working references. Then write your own with `/as:skill-maker`. Your skills live in your studio or project folder, and plugin updates never overwrite them.
 
 Run `/as:studio` to set up the governance and memory side: your AI-use policy, naming and filing rules, units, jurisdiction and project phases. It shows exactly what it will create and writes nothing until you approve. Then register projects. From there, each request goes to the skill that owns it, within the rules you set. You can also skip setup and try a skill on a single task first.
 
 ## Two editions
 
-- **Arch Studio OSS** (this repository) is the single-user setup. You install the plugin in your own Claude Code or Codex, and your studio and project records stay in local folders. It is free and MIT-licensed.
-- **Arch Studio MCP** is the hosted service, for teams. It delivers Arch Studio content to a connected assistant through a signed-in firm account. It is updated separately after each plugin release, so it may be a release behind: it currently serves 1.5.3, with 1.5.3's skills (no Rhino skills or `start`; `norma` and `norma-support` are still there). It also adds hosted modules, such as the Materials Library, whose records only members of that firm can reach. It sends instructions; your assistant still does the work with its own tools, and the service cannot reach your local files. Project records stay local in both editions. Only records you save to a hosted module are held by the service ([data governance](docs/data-governance.md)).
+- **Arch Studio OSS** (this repository) is the single-player setup. You install the plugin in your own Claude Code or Codex, and your studio and project records stay in local files in folders you own. It is free and MIT-licensed, with no Arch Studio account required.
+- **Hosted Arch Studio** is the hosted service for teams, at [architecturestudio.ai](https://architecturestudio.ai). It provides centralized team access, firm governance and shared studio delivery through a signed-in firm account. It is updated separately from the plugin, so its skills can differ. It also adds hosted modules, such as the Materials Library, whose records only members of that firm can reach. It sends instructions; your assistant still does the work with its own tools, and the service cannot reach your local files. Project records stay local in both editions. Only records you save to a hosted module are held by the service ([data governance](docs/data-governance.md)).
 
-Use one or the other, not both. To ask about Arch Studio MCP, email `hello@alpa.llc`.
+Use one or the other, not both. Get started with hosted at [architecturestudio.ai](https://architecturestudio.ai); see [the two editions](docs/editions.md) for delivery differences.
 
 ## Commercial services
 
@@ -83,74 +84,55 @@ codex plugin add as@skills-for-architects
 codex
 ```
 
+### Gemini CLI
+
+```bash
+gemini extensions install https://github.com/AlpacaLabsLLC/skills-for-architects
+gemini extensions list
+gemini skills list --all
+```
+
+Verified on Gemini CLI 0.73.0: all 69 skills are discovered from `skills/` automatically. Ask Gemini to use the `start` skill by name; `/as:<skill>` and `$<skill>` are the other hosts’ syntax. Version 1.5.5 is skills-only on Gemini: no bundled Norma MCP connection or Arch Studio lifecycle hooks. The seven role files remain readable instructions; native execution is unverified ([agent limits](docs/agents.md)). The project, Rhino, disclaimer and daily update/telemetry hooks remain Claude Code-only.
+
 ### Claude Desktop
 
 Open **Customize → Plugins → + → Add marketplace**, choose a repository source, enter `AlpacaLabsLLC/skills-for-architects`, and install **Arch Studio**. Workspace, hook, and subagent behavior depends on the Claude surface and permissions your organization enables; the workflow below is tested with Claude Code.
 
 ### Rhino 9
 
-The Rhino skills run in Rhino 9 on macOS and Windows. There are two ways in, with the same skills in both. Install the plugin in Claude Code as above, at user scope (the default), for either. On Windows, also install [Git for Windows](https://git-scm.com/downloads/win): Claude Code runs the plugin's hooks in Git Bash, and without it the panel never gets the startup line that points it to the Rhino skills ([hooks reference](https://code.claude.com/docs/en/hooks#exec-form-and-shell-form)). No Python is needed on the computer.
-
-#### Way 1: from Rhino's AI panel
-
-For working in Rhino with an agent beside you.
-
-1. Open a model in Rhino 9 and start a new AI panel session. The panel reads your user settings, so it runs the plugin's startup hook, which points it to the Rhino skills.
-2. Name the skill or Arch Studio, for example "Use Arch Studio rhino-setup to check the connection", then "Use /as:rhino-model to model a 12 by 16 ft shed with a gable roof".
-
-Tested in Rhino 9's AI panel with Claude Code, once each, on pre-release builds. On macOS (build `173b1e1`), `rhino-setup` passed and `rhino-model` built a 12 by 16 ft gable shed. On Windows 11 (10.0.26200) with Rhino 9.1.26315, all five Rhino skills that drive a document (`rhino-setup`, `rhino-model`, `rhino-batch-image-export`, `rhino-bom` and `rhino-axon`) ran in the panel on an earlier build, with the skill index opened by hand before the startup-hook fix; on build `584e284`, a new panel session found the skills through the startup line and `rhino-setup`'s connection check passed. The terminal results are under Way 2. These are single runs, not reliability measurements.
-
-#### Way 2: from your terminal
-
-For automation and agent teams: Claude Code, or another agent, connected to Rhino 9 through its built-in Rhino MCP server. Nothing else needs installing in Rhino.
-
-1. Add the `rhino` server to your agent **one way, not both**, or it is registered twice:
-   - **Either** in Rhino 9, run `MCPConnect` and choose Install next to your agent (Claude Code, Codex, Cursor, Gemini CLI, Windsurf or OpenCode). It adds a `rhino` server to that agent's user settings.
-   - **Or**, for Claude Code, add it from a terminal:
-     - macOS (Terminal): `claude mcp add --scope user rhino -e RHINO_MCP_DEFAULT_VERSION=9 -- "$HOME/Library/Application Support/McNeel/Rhinoceros/ai/bin/rhino-mcp-router"`
-     - Windows (PowerShell): `claude mcp add --scope user rhino -e RHINO_MCP_DEFAULT_VERSION=9 -- "$env:APPDATA\McNeel\Rhinoceros\ai\bin\rhino-mcp-router.exe"`
-
-   This Windows path (`%APPDATA%\McNeel\Rhinoceros\ai\bin`) worked in a terminal run on a pre-release build (`576e603`). `MCPConnect` writes the right path on either system.
-
-   `RHINO_MCP_DEFAULT_VERSION=9` sets the connection's default version to 9, the version it uses when it has to start a Rhino itself because no Rhino 9 server is running. `MCPConnect`'s entry leaves it out by default; its Advanced options list a Default version setting. To set it for every agent instead, in PowerShell: `[Environment]::SetEnvironmentVariable("RHINO_MCP_DEFAULT_VERSION", "9", "User")`, then start a new terminal.
-2. Open the model in Rhino 9 and start its MCP server with `MCPStart`, or turn on "Load MCP server at startup" in Rhino's AI settings. The agent then works on that document.
-3. In a terminal, `claude mcp list` should show `rhino` as connected. Start a new session and name the skill, for example "Use /as:rhino-setup to check the connection". In Claude Code the skills load as plugin skills; the startup hook still names their lessons folder.
-
-Tested once on Rhino 9.0.26300 for Mac with Claude Code, on a pre-release build (`ebfaf34`): from a clean install and the entry above without `RHINO_MCP_DEFAULT_VERSION` (the plugin loaded with `--plugin-dir` under the tester's normal login, and Rhino's MCP server started on a document with no window instead of with `MCPStart`), the agent ran `rhino-setup`, modeled a 12 by 16 ft gable shed whose requirements check passed, and exported an axonometric sheet whose sheet and PDF checks passed. On that Mac, which also had Rhino 8 and its MCP package, the agent's first call started Rhino 8 instead of using the Rhino 9 server. On Windows 11 (10.0.26200) with Rhino 9.1.26315, on a pre-release build (`584e284`), the Windows entry above, with `RHINO_MCP_DEFAULT_VERSION=9`, started Rhino 9 by itself when no Rhino was running, and this way in ran `rhino-setup`, `rhino-model` (also with a layout active), `rhino-batch-image-export`, `rhino-bom` and `rhino-axon`, each passing once, and lessons were saved by `rhino-model` (one) and `rhino-axon` (two). `rhino-thinline` and `rhino-agent-team` also ran headless on Windows, so all seven Rhino skills have run on Windows, in single runs on pre-release builds. Not yet tested on macOS: the entry with `RHINO_MCP_DEFAULT_VERSION=9` and a model started with `MCPStart` in a visible window; on either system: agents other than Claude Code and Codex, and Codex through `MCPConnect`'s router entry.
-
-**Agent teams** (`rhino-agent-team`) need one agent per owner file, each with that file open in Rhino 9 and Rhino's `run_python` tool, and every machine on the same plugin release. On macOS, neither way in has been run with a team yet; on Windows, `rhino-agent-team` ran headless. The team's measured runs used a test harness with documents opened without a window.
-
-**Both ways:** macOS and Windows, with Git for Windows on Windows. Claude Code has been run both ways in, in single runs on pre-release builds. **Codex** works from the terminal once its `rhino` server pre-approves Rhino's tools (once, on macOS): in `~/.codex/config.toml`, under `[mcp_servers.rhino]`, add `default_tools_approval_mode = "approve"`. That run (Codex CLI 0.163, build `6e86f3f`) covered `rhino-setup`'s smoke test and a 12 by 16 ft gable shed whose requirements check passed, against a headless document's own Rhino MCP server rather than `MCPConnect`'s router entry. Without the line, `codex exec` still reads the document with `get_context` but refuses `run_python`, so no skill script runs. The AI panel has been tested with Claude Code only; a plugin installed in Codex is not loaded by the panel (read from McNeel's plugin, not tested). A custom agent prompt or an extra MCP server set in Rhino's AI settings can override the plugin's startup line; if the panel does not find the Arch Studio skills, reset those settings. The skills that run helper scripts need the installed plugin and are not available through hosted MCP. `rhino-axon` and `rhino-thinline` draw one sheet per document; a second sheet goes in another document that holds the model. Known limits are in the [CHANGELOG](./CHANGELOG.md).
+The Rhino skills run in Rhino 9 on macOS and Windows, from Rhino's AI panel or a connected terminal agent. They need the installed plugin. See [Rhino 9 setup, tested routes and limits](docs/rhino.md); Rhino is not needed for other skills.
 
 ### Check that it works
 
-Type `/as:studio` in Claude Code, or `$studio` in Codex. It offers four paths: set up a studio, use the skills without setup, open an existing studio, or learn on a fictional practice project. Nothing is created (no studio, project, ALPA account, cloud store, or git repository) until you approve an exact local folder. Using the skills without setup creates no workspace files; a skill creates only the output you ask for.
+Type `/as:start` in Claude Code, or `$start` in Codex (use the exact name your assistant shows). It explains what is included, asks about your work, and offers local studio setup or your first custom skill. Nothing is written until you choose a task and approve its destination and files. You can also run `/as:studio` to set up or open a studio. Using the skills without setup creates no workspace files; a skill creates only the output you ask for.
 
 New to AI assistants? Start the six-module course with `/as:learn` (Codex: `$learn`).
 
-For teams, Arch Studio MCP is connected rather than installed; see [Two editions](#two-editions). Install the plugin or connect the MCP, not both: the MCP delivers instructions only, does not run skills, and cannot reach your local files. The exception is Rhino: the Rhino skills that run helper scripts (`rhino-agent-team`, `rhino-batch-image-export`, `rhino-thinline`, `rhino-axon`, `rhino-bom`, and `rhino-model`'s requirements check) are plugin-only for now, so every teammate in a Rhino team installs the plugin, on the same release ([firm deployment](docs/firm-deployment.md#rhino-agent-teams)). See [release delivery](docs/release-delivery.md).
+For teams, Hosted Arch Studio is connected rather than installed; see [Two editions](#two-editions). Install the plugin or connect the MCP, not both: the MCP delivers instructions only, does not run skills, and cannot reach your local files. The exception is Rhino: the Rhino skills that run helper scripts (`rhino-agent-team`, `rhino-batch-image-export`, `rhino-thinline`, `rhino-axon`, `rhino-bom`, and `rhino-model`'s requirements check) are plugin-only for now, so every teammate in a Rhino team installs the plugin, on the same release ([firm deployment](docs/firm-deployment.md#rhino-agent-teams)). See [release delivery](docs/release-delivery.md).
 
 ## The basic workflow
 
-1. **start** — Run `/as:start` to see the Arch Studio card: what is installed and connected, and prompts to try.
-2. **studio** — Run `/as:studio` to record your studio's policy, conventions and projects, or skip setup and go straight to a task. Skills work either way. Describe what you need in plain words and the skill that owns it takes it; for larger jobs, **workplan** shows you a work plan (steps, skills, and outputs) before starting.
+1. **start** — Run `/as:start` to see what is included, ask about setup or help, and choose a first task.
+2. **studio** — Run `/as:studio` to record your studio's policy, conventions and projects, or skip setup and go straight to a task. Skills work either way. Describe what you need in plain words and the skill that owns it takes it; for larger jobs, ask your assistant to show the steps and outputs before starting. **workplan** still works in this release.
 3. **Research skills** — Site, zoning, property, product, and EPD skills fetch original sources and cite them. For example, **nyc-property-report** gathers landmarks, permits, violations, ownership, housing, and BSA records into one report.
 4. **Specification and presentation skills** — **spec-writer**, **epd-to-spec**, **product-cut-sheet**, **slide-deck-generator** and others prepare documents from the research. Anything regulatory is marked for professional review.
 5. **Record skills** — **project**, **receive**, **meeting-minutes**, **tasklist** and **timetracker** keep facts, documents, decisions, tasks, and time in your project folder. They offer what to save rather than writing silently, and time is logged only in amounts you confirm.
 6. **skill-maker** — When your firm repeats a procedure, run `/as:skill-maker` to turn it into a studio or project skill.
 
-Not sure what is available? `/as:tool-catalog` lists every skill on your host. `/as:studio` stays the place for studio administration. Optional [default preferences](skills/studio/references/assistant-preference.md) make your assistant use Arch Studio by default for architecture and project work; they need a supported target, an exact diff, and your approval.
+**Already have projects?** Skills work in the layout a project has, including earlier task lists; nothing is converted unless you accept it. New projects start with `PROJECT.md`, `DOCUMENTS.csv` and `TASKS.csv`; time, invoice and change logs start on first use. `PROJECT.md` can name the official copy. In Claude Code, a session starting inside a project gets a short read-only check of recent decisions, open tasks and unregistered files. In Codex, ask the `project` skill for the check.
+
+Not sure what is available? `/as:start` answers that too; `/as:tool-catalog` still lists every skill on your host. `/as:studio` stays the place for studio administration. Optional [default preferences](skills/studio/references/assistant-preference.md) make your assistant use Arch Studio by default for architecture and project work; they need a supported target, an exact diff, and your approval.
 
 **Host syntax.** Claude Code uses `/as:<skill>`; Codex uses `$<skill>`. `as` is the plugin namespace. Use the exact name your assistant shows.
 
 ## What's inside
 
-68 skills, 8 rules, and 5 hooks. Everything installs together. The full catalog, with inputs and outputs, is in [skills/README.md](./skills/README.md).
+69 skills across 9 practice clusters, 7 on-demand agent definitions, 24 tools, 6 studio templates, 5 knowledge files, 10 rules, and 6 hooks. Everything installs together. The full catalog, with inputs and outputs, is in [skills/README.md](./skills/README.md).
 
 ### Skills
 
 **Getting started and studio**
-- **start** — Shows the Arch Studio card: release, what is set up, and prompts to try (plugin only; with the hosted MCP, `as_connect` is the card)
+- **start** — Explains what is included, helps with setup and support, and offers a first task (plugin only; with the hosted MCP, `as_connect` is the card)
 - **support** — Help with setup, access, memory, and troubleshooting
 - **studio** — Set up or open a studio and register projects
 - **tool-catalog** — Lists the skills available on your host
@@ -163,6 +145,7 @@ Not sure what is available? `/as:tool-catalog` lists every skill on your host. `
 - **receive** — File received and authored documents, keeping original filenames
 - **workplan** — Prepare a work plan before larger work starts
 - **meeting-minutes** — Minutes from notes or transcripts, decisions kept separate from discussion
+- **discovery-research** — Research papers, open-source projects, apps and articles with a source ledger and cited findings
 - **site-visit-report** — Site-visit records: what was seen, what was reported, and follow-ups
 - **tasklist** — Project or studio task list (`TASKS.csv`)
 - **timetracker** — Logs only time you confirm (`TIME.csv`)
@@ -209,7 +192,7 @@ Not sure what is available? `/as:tool-catalog` lists every skill on your host. `
 
 **FF&E and materials**
 
-For product search, connect the optional [Norma index](https://normaindex.com) MCP (`https://mcp.normaindex.com`, no login); product-research and product-match use it when it is connected, ffe-spec-book suggests it when an item has no product, and all three work without it. Setup: [docs/norma-index.md](./docs/norma-index.md).
+The optional bundled [Norma index](./docs/norma-index.md) is a public index of furniture and other FF&E products. Connect it once, with no account or password: `claude mcp login plugin:as:norma` in Claude Code, `codex mcp login norma` in Codex. Product-research and product-match use it when connected; ffe-spec-book suggests it when an item has no product. Every skill works without it; see the guide to turn it off or handle a connection you added yourself.
 
 - **product-research** — Find products from a design brief
 - **product-match** — Find similar products from an image, name, or description
@@ -232,7 +215,7 @@ For product search, connect the optional [Norma index](https://normaindex.com) M
 - **csv-to-sif** — Export a product CSV to dealer SIF
 - **sif-to-csv** — Read dealer SIF into a product CSV
 
-**Presentations**
+**Presentation skills (now part of Firm Operations)**
 - **slide-deck-generator** — Self-contained HTML slide decks
 - **color-palette-generator** — Color palettes with contrast checks
 - **resize-images** — Resize images for web, social, slides, and print
@@ -248,6 +231,10 @@ For product search, connect the optional [Norma index](https://normaindex.com) M
 
 **Which specification skill?** A Project Manual section → **spec-writer**. Its EPD and GWP requirements → **epd-to-spec**. One product from a PDF or URL → **product-cut-sheet**. A bound FF&E book → **ffe-spec-book**.
 
+### Agents
+
+The [7 on-demand agent definitions](docs/agents.md) point your assistant to existing skills and references for bounded specialist tasks. The host controls worker creation, permissions and tools; Codex can read the definitions without native agent registration.
+
 ### Rules
 
 Shared conventions the skills follow. They guide output; only the hooks below check anything automatically. See the [rules index](./rules/README.md).
@@ -261,16 +248,19 @@ Shared conventions the skills follow. They guide output; only the hooks below ch
 | [terminology](./rules/terminology.md) | Style and first-use conventions |
 | [output-formatting](./rules/output-formatting.md) | Tables, source attribution, file names, lists |
 | [transparency](./rules/transparency.md) | Showing inputs, assumptions, calculations, and sources |
+| [check-results](./rules/check-results.md) | Passed, failed or not checked, compared with the brief |
+| [correspondence](./rules/correspondence.md) | Project language, our role, and approval before sending each message |
 | [moments](./rules/moments.md) | The shared session line, when to suggest setup, and how to invoke skills |
 
 ### Hooks
 
-Claude Code loads four hook handlers across two events. Codex loads one, `session-start-ambient`, and runs it only once you trust it: with Codex CLI 0.163 it ran in a session with hook trust and did not run without. Codex finds the skills either way. See the [hooks index](./hooks/README.md).
+Claude Code loads five hook handlers across two events. Codex loads one, `session-start-ambient`, and runs it only once you trust it: with Codex CLI 0.163 it ran in a session with hook trust and did not run without. Codex finds the skills either way. See the [hooks index](./hooks/README.md).
 
 | Hook | Host | When | What it does |
 |------|------|------|--------------|
 | [session-start-welcome](./hooks/session-start-welcome.sh) | Claude Code | Every session start | Shows a short message pointing to `/as:start`, and the session line; writes nothing |
 | [as-rhino-context](./hooks/as-rhino-context.sh) | Claude Code | Session start, resume, clear and compaction | Adds one line pointing to the Rhino skill index and naming the lessons folder, for the Rhino AI panel and terminal sessions |
+| [project-check](./hooks/project-check.sh) | Claude Code | Session start, resume, clear and compaction | Inside a project, adds a read-only brief of decisions, tasks and unregistered files; silent elsewhere |
 | [version-check](./hooks/version-check.sh) | Claude Code | Session start, at most daily | Checks for a newer release (see [telemetry](#data-privacy-and-telemetry)) |
 | [post-write-disclaimer-check](./hooks/post-write-disclaimer-check.sh) | Claude Code | After Write or Edit | Flags regulatory output missing the professional disclaimer |
 | [session-start-ambient](./hooks/session-start-ambient.sh) | Codex (runs once you trust it) | Session start | Adds short Arch Studio routing context; reads and writes nothing |
@@ -314,19 +304,20 @@ More detail: [architecture](docs/architecture.md), [workspace model](docs/worksp
 
 Run `/as:studio-feedback` (Codex: `$studio-feedback`). It prepares a bug report or feature request on your machine for you to read. It opens a prefilled GitHub issue only when you choose to, and never submits it for you.
 
-For setup or access questions, ask `/as:support`. You can also [open an issue](https://github.com/AlpacaLabsLLC/skills-for-architects/issues) directly.
+For setup or access questions, ask `/as:start` (Codex: `$start`) or `/as:support`. You can also [open an issue](https://github.com/AlpacaLabsLLC/skills-for-architects/issues) directly.
 
 ## Updating and what's new
 
-Current version: **1.5.4**. On Claude Code, a daily check tells you when a newer release is out. Release notes, including breaking changes and upgrade steps, are in the [CHANGELOG](./CHANGELOG.md).
+Current version: **1.5.5**. On Claude Code, a daily check tells you when a newer release is out. Release notes, including breaking changes and upgrade steps, are in the [CHANGELOG](./CHANGELOG.md).
 
-### Upgrading from 1.5.3
+### Upgrading from 1.5.4
 
-Update with `claude plugin marketplace update skills-for-architects`, then `claude plugin update as@skills-for-architects`, and start a new session (in Rhino 9, a new AI panel session). Your plugin data folder, studio and project folders are kept. This release removes three things, with no aliases:
+Update with `claude plugin marketplace update skills-for-architects`, then `claude plugin update as@skills-for-architects`, and start a new session (in Rhino 9, a new AI panel session). Your plugin data folder, studio and project folders are kept. See [upgrading](docs/upgrading.md) for other hosts.
 
-- The `norma` skill is gone: describe the task or name the skill; `workplan` plans larger jobs. Norma is now a separate product index; connect it for product search as in [docs/norma-index.md](./docs/norma-index.md).
-- The `norma-support` skill is now `support` (`/as:support`).
-- The agents (the Norma worker and seven specialists) are gone: name the skill instead. Every skill runs as before.
+- Adds discovery research, seven on-demand specialist definitions, optional bundled Norma product search, a first-task walkthrough and a read-only project check. Existing projects keep their layout; changed facts keep one current value in `PROJECT.md` and preserve the earlier value in a decision or `FACTS-HISTORY.md`.
+- Task-list upgrades are offered only when needed and only applied if you accept. **Arch Studio 1.5.4 and earlier cannot use an upgraded task list**; everyone on that project needs 1.5.5 or later.
+- New projects create time, invoice and change logs on first use. **Plugin 1.5.4 and instructions from 1.5.3 cannot log time or invoices in a new project until 1.5.5 has created those files.** Apply compatibility limits to the connected service's declared instructions, rather than assuming a hosted release.
+- All 69 commands still work. Seven are retiring in a later release; see the [CHANGELOG](./CHANGELOG.md#retiring) for replacements.
 
 ## Contributing
 
@@ -341,7 +332,8 @@ Arch Studio runs inside your own Claude Code or Codex session. Your AI model pro
 - The open-source plugin does not upload or store studio, project or module records on Arch Studio servers. Hosted record-holding modules use the separate boundaries in the [data-governance documentation](./docs/data-governance.md).
 - Prompts and files you send to the AI model are handled under your provider account.
 - Research skills contact the public sources named in their documentation when you run them.
-- New studios include an empty `.mcp.json`. Arch Studio does not pick providers, set up logins, or ship credentials.
+- Product searches go to the [Norma index](./docs/norma-index.md#what-it-receives): search words, filters and product or brand IDs, not your project files or records. When you connect, Norma gives the connection a random ID and keeps it with your searches. Your app may also contact Norma when a session starts. Use product words only, leaving out client, project, firm and people's names or addresses. [Turn it off](./docs/norma-index.md#turn-it-off).
+- Norma is the only outside service whose tools the plugin includes. Arch Studio ships no credentials. New studios still include an empty `.mcp.json`, for connections you choose.
 - `/as:studio-feedback` prepares everything locally. Opening the prefilled GitHub link sends what is shown on screen.
 
 **Telemetry (Claude Code only).** Once a day at most, the version-check hook makes one request to `version.alpa.llc` to look for updates. That request also carries an anonymous usage ping: a random install ID created once and stored on your machine (not derived from you or the machine) and the plugin version. It sends no names, account, firm, file paths, project content, or text you typed, and fails silently. Cloudflare still sees ordinary request data such as IP address, headers, and time. Both are on by default:
@@ -349,7 +341,7 @@ Arch Studio runs inside your own Claude Code or Codex session. Your AI model pro
 - Turn off the usage ping: `AS_TELEMETRY_DISABLED=1`
 - Turn off the update check: `AS_UPDATE_CHECK_DISABLED=1`, or `/as:studio updates disable`
 
-Codex installs no lifecycle hook that makes this request, so it sends neither.
+Codex installs no lifecycle hook that makes this request, so it sends neither. Gemini CLI also installs none of the Arch Studio lifecycle hooks and sends neither.
 
 Full details: [data-governance documentation](./docs/data-governance.md).
 

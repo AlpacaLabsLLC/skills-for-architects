@@ -1,0 +1,20 @@
+{
+  "path": "agents/project-records-specialist.md",
+  "responsibility": "Maintain explicitly requested project records in their existing layout. Use on demand for tasks, documents and confirmed time, not always-on administration. Domain operations retain their selected skill contracts.",
+  "inputs": "Resolved project identity, exact record operation, evidence, authorized write scope and confirmed time amounts when relevant.",
+  "owned_records": [],
+  "non_owned_records": [
+    "All canonical records remain owned by the selected skills."
+  ],
+  "delegation": "inherit-scope-target-permissions-and-evidence",
+  "modes": [
+    {
+      "mode": "answer"
+    }
+  ],
+  "execution": {
+    "model": "harness-native",
+    "contract": "docs/agents.md",
+    "operations": []
+  }
+}

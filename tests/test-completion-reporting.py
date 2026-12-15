@@ -23,6 +23,28 @@ class CompletionReporting(unittest.TestCase):
         for file in ('docs/host-harness-contract.md', 'docs/host-adapters.md', 'skills/studio/SKILL.md'):
             self.assertIn('completion-reporting.md', (ROOT / file).read_text())
 
+    def test_not_checked_is_never_a_pass_and_the_brief_decides(self):
+        rule = (ROOT / 'rules/check-results.md').read_text(encoding='utf-8')
+        report = (ROOT / 'docs/completion-reporting.md').read_text(encoding='utf-8')
+        for text in (rule, report):
+            flat = ' '.join(text.split())
+            self.assertRegex(flat, r'Not checked is never (a pass|counted as passed)')
+            self.assertIn('no data', flat)
+            self.assertRegex(flat, r'consistent with itself but misses the brief \**fails')
+        self.assertIn('## Check results', report)
+        self.assertIn('../rules/check-results.md', report)
+        self.assertIn('./check-results.md', (ROOT / 'rules/README.md').read_text(encoding='utf-8'))
+
+    def test_schedule_and_ffe_skills_report_check_results_against_the_brief(self):
+        for name in ('drawing-quantity-extract', 'lighting-report-extract', 'schedule-quantity-reconcile',
+                     'master-schedule', 'ffe-spec-book', 'spec-writer', 'product-audit'):
+            with self.subTest(skill=name):
+                text = (ROOT / 'skills' / name / 'SKILL.md').read_text(encoding='utf-8')
+                linked = [part for part in text.split('\n\n') if 'completion-reporting.md#check-results' in part]
+                self.assertEqual(len(linked), 1)
+                for phrase in ('brief', 'not checked', 'fail'):
+                    self.assertIn(phrase, ' '.join(linked[0].split()))
+
     def test_every_declared_critical_capability_requires_the_same_reference(self):
         definitions = capabilities.definitions(ROOT)
         components = json.loads((ROOT / 'corpus/components.json').read_text())['components']

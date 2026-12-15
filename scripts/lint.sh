@@ -3,7 +3,7 @@
 #
 # Layout assumptions (flat-plugin structure):
 #   skills/<name>/SKILL.md + README.md   — all skills, flat, one dir each
-#   hooks/<name>.sh + hooks/hooks.json   — event-driven automations
+#   hooks/<name>.sh + hooks/claude-hooks.json   — event-driven automations
 #   .codex-plugin/plugin.json            — Codex plugin manifest
 #   .agents/plugins/marketplace.json     — Codex Git marketplace
 #   .claude-plugin/plugin.json           — the one plugin manifest
@@ -181,8 +181,9 @@ plugin_namespace = 'as'
 # inventory is represented by catalog coverage instead of an aggregate count.
 for label, actual in (('agents', agent_count), ('rules', rule_count),
                       ('hooks', hook_count)):
-    claims = re.findall(rf'\b(\d+) {label}\b', readme)
-    if not claims and not (label == 'agents' and actual == 0):   # no agent definitions ship, so none to count
+    noun = r'on-demand agent definitions' if label == 'agents' else label
+    claims = re.findall(rf'\b(\d+) {noun}\b', readme)
+    if not claims:
         errors.append(f"README never states a '{label}' count (expected {actual})")
     for c in claims:
         if int(c) != actual:
@@ -213,6 +214,15 @@ else:
 # Root plugin.json + single-entry marketplace.json.
 plugin = json.loads(pathlib.Path('.claude-plugin/plugin.json').read_text(encoding='utf-8'))
 mp = json.loads(pathlib.Path('.claude-plugin/marketplace.json').read_text(encoding='utf-8'))
+for manifest_path in ('.codex-plugin/plugin.json', 'gemini-extension.json'):
+    manifest = json.loads(pathlib.Path(manifest_path).read_text(encoding='utf-8'))
+    for key in ('name', 'version', 'description'):
+        if not isinstance(manifest.get(key), str) or not manifest[key].strip():
+            errors.append(f"{manifest_path} missing nonempty '{key}'")
+    if manifest.get('version') != plugin.get('version'):
+        errors.append(f"{manifest_path} version differs from Claude manifest")
+    if manifest.get('name') != plugin.get('name'):
+        errors.append(f"{manifest_path} name differs from Claude manifest")
 
 for key in ('name', 'version', 'description'):
     if not plugin.get(key):

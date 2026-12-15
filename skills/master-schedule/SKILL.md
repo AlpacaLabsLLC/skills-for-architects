@@ -1,6 +1,6 @@
 ---
 name: master-schedule
-description: "Adopt, read, reconcile or revise project FF&E item and schedule records with permanent identities and exact revision pins; preserve native workbook views and recover new artifacts."
+description: "Adopt, read, reconcile or revise the project's FF&E master schedule (item and schedule records) with permanent identities and exact revision pins; preserve native workbook views and recover new artifacts."
 allowed-tools:
   - Read
   - Write
@@ -13,7 +13,7 @@ allowed-tools:
 Before acting, read the [host contract](../../docs/host-harness-contract.md) and this component's [declaration](host-contract.json) (`skill:master-schedule`). Load only its referenced mode profiles from the [shared catalog](../../corpus/host-contracts.json). Compose modes required by the actual task; declarations are requirements, not proof of access or permission.
 
 <!-- architecture-studio:harness-compatibility -->
-Use the [host adapter](../../docs/host-adapters.md), available native facilities and ordinary task-specific code. Operation IDs describe semantic scope, not a required dispatcher.
+Use the [host adapter](../../docs/host-adapters.md), available native facilities and ordinary task-specific scripts. Operation IDs describe semantic scope, not a required dispatcher.
 
 ## Native operation
 
@@ -25,7 +25,7 @@ First distinguish explicit adoption or record revision, one-off workbook work, a
 2. Select read, adopt, revise, reconcile, snapshot, export or recover. Read validates the selected historical or current chain and exact pinned membership. Adoption/revision uses the complete authorized membership and evidence; retain IDs, observed global item and schedule revisions, exact removals and current user intent. Preview unresolved mappings/conflicts and ask only for information or authority actually missing.
 3. Before any canonical change apply [Inspect → Prepare → Verify preparation → Apply → Verify result → Complete](../../docs/workspace-model.md#native-mutation-sequence). For adoption/revision the full prepared set includes every new item revision, the complete schedule revision, retained IDs and all current/absence guards. Prepare and independently verify all of it before publishing the first item. The complete schedule revision publishes membership; earlier item files remain detectable pending evidence. Snapshots require the entire receipt/data/native-backup set before publication. Recognize exact retries without new IDs/revisions/snapshots.
 4. Apply only when native capabilities meet conflict, durability and access requirements. Preserve all historical revisions and other schedules' pinned items. A later global item revision never silently updates another schedule. Refuse stale revisions, unexplained pending state, malformed/corrupt chains or unsupported byte encoding without repairing history. A limitation is specific to the required capability.
-5. Reread the actual entire result, validate schema, byte and payload hashes, identity chains, membership, preserved history and source guards, then mark completion. Report the selected schedule/item revisions and evidence, or precise pending/conflict/unsupported state. Correct files alone are not proof of a complete method.
+5. Reread the actual entire result, validate schema, byte and payload hashes, identity chains, membership, preserved history and source guards, then mark completion. Report the selected schedule/item revisions and evidence, or precise pending/conflict/unsupported state. For adoption, revision and reconciliation, also report [check results](../../docs/completion-reporting.md#check-results) for the items, quantities and specifications the brief asks for. A valid record chain that misses the brief fails that comparison; report it without changing the authorized records, and treat a blank or unknown value as not checked. Correct files alone are not proof of a complete method.
 
 ## Workbook views and recovery
 

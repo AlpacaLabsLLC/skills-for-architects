@@ -1,6 +1,6 @@
 # Host-harness contract for every Arch Studio skill
 
-Required architecture contract, adopted for the Sharmila 1.5 release plan on 2026-09-07.
+Required system-architecture contract, adopted for the Sharmila 1.5 release plan on 2026-09-07.
 Documentation adoption does not establish that all existing skills/agents or hosts pass it.
 
 The R5-HN hosted MCP successor adopts harness-native execution (project Decision 0018,
@@ -12,7 +12,7 @@ Existing OSS distribution behavior and release scope are separately preserved an
 Arch Studio owns domain capability contracts, required procedures, typed-record authority, evidence requirements, validations and proposed
 changes. The host owns the conversation and available browser, email, spreadsheet, filesystem,
 rendering and process capabilities. The harness selects and performs a native method that meets the
-owning semantic specification. This is the Tooling pillar described in [architecture](architecture.md).
+owning semantic specification. This is the Tooling pillar described in [product architecture](architecture.md).
 Skills specify outcomes, domain invariants, interfaces and verification; prescribe execution order only
 when a domain, safety, interoperability or observed-failure requirement needs it. Required mutation
 sequences and preservation guarantees still apply. Normal MCP workflows require no Arch Studio runner, installer, bridge or
@@ -75,7 +75,7 @@ to its complete existing procedure. Do not invent operation IDs to label native 
 does not broaden its effects or grant permissions. Record-read/write modes still declare their
 owning semantic operation scope; an empty list is not a way to bypass record ownership.
 
-Use capabilities already available to the host. The harness may use ordinary task-specific code
+Use capabilities already available to the host. The harness may use ordinary task-specific scripts
 for parsing, decimal calculations, transformations or checks when its selected method benefits from
 it. Arch Studio supplies complete capability contracts, required procedures, schemas, formulas and examples, not executable source that the
 host must download, reconstruct or install. A process capability is required only for a selected
@@ -140,6 +140,14 @@ do not claim atomicity from a lock, a readback or a successful command. Unexpect
 requires reconciliation, never a blind overwrite or blind restoration of a backup. The owning
 specification may require stronger protection; it cannot silently weaken this table.
 
+**One exception: ordinary task and time saves.** Adding or changing a task, and adding a time entry, in
+a folder on the user's computer, follow [saving tasks and time](workspace-model.md#saving-tasks-and-time). They read the
+register again immediately before replacing it and stop if it changed, instead of proving that no other program can edit it. Where
+the table and the paragraph above ask for writer protection, exclusive access or a conditional write, that section replaces them
+for these saves only. Federico Negro decided this on 2026-12-04, for all hosts, and accepted that one of two almost simultaneous
+saves can be lost. For the first time entry of a project this includes the one line in PROJECT.md that links TIME.csv. That is the
+chief of staff's reading of the decision, on the same day. Every other change to PROJECT.md and every other record keep the rules above.
+
 A materially weaker guarantee requires Federico Negro's explicit architectural decision, recorded
 with date, affected operations/hosts, consequences and acceptance evidence in the owning project's
 typed decision or an amendment to Decision 0018 before adoption or a support claim. An unsupported
@@ -158,7 +166,7 @@ as well as intended outputs when testing this boundary.
 
 Preserve authorized scope, identity, accepted selections, current revisions, declared file/workbook features and evidence provenance. Allow valid alternative methods and layouts. Tools may establish mechanical properties; harness interpretation and visual inspection retain their own provenance and limits. A validator of supplied claims cannot certify the underlying observations.
 
-For substantial multistep work, workplan presents concrete steps, outputs, checks and useful team assignments before execution. Prior exact authorization persists. Quick tasks and direct skill calls do not gain another planning gate. The main harness actually creates any approved team through exposed tools, verifies creation and integrates results; a worker never acquires new authority or owns the user's approval channel.
+For substantial multistep work, present concrete steps, outputs, checks and useful team assignments before execution. Prior exact authorization persists. Quick tasks and direct skill calls do not gain another planning gate. The main harness actually creates any approved team through exposed tools, verifies creation and integrates results; a worker never acquires new authority or owns the user's approval channel.
 
 ## Google Sheets example
 

@@ -27,11 +27,12 @@
         "properties": {
           "id": {
             "type": "string",
-            "pattern": "^(skill|knowledge|tool|studio):[a-z0-9]+(?:-[a-z0-9]+)*$"
+            "pattern": "^(skill|agent|knowledge|tool|studio):[a-z0-9]+(?:-[a-z0-9]+)*$"
           },
           "category": {
             "enum": [
               "skills",
+              "agents",
               "knowledge",
               "tools",
               "studio"

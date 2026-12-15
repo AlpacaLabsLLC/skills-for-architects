@@ -4,6 +4,8 @@ Contributions should preserve Arch Studio’s governance, memory ownership, and 
 
 Private firm and project skills belong in the user-owned studio workspace and do not require an upstream contribution. Use `$skill-maker` on Codex or `/as:skill-maker` on Claude Code. The process below is for general-purpose work proposed to the maintained public plugin.
 
+A good upstream skill has no firm or client secrets, clear inputs and outputs, cites its sources, keeps professional review in place, and includes tests or examples.
+
 ## Local prerequisites
 
 `./scripts/lint.sh` and the test suite degrade quietly when a tool is absent — checks are skipped with a notice rather than failing, and CI enforces them afterwards. Install these so a local run means what it says:
@@ -34,6 +36,16 @@ Read [PATTERNS.md](./PATTERNS.md) for the authoring boundary and pointers to the
 
 Do not include client data, firm secrets, credentials, or proprietary procedures in a pull request. Codex invokes catalog and private skills as `$name`; Claude Code uses namespaced catalog commands such as `/as:site-history` and local `/{name}` commands for private workspace skills.
 
+## Add or change an on-demand agent definition
+
+Follow [the definition schema and host boundaries](docs/agents.md). Keep one bounded role per `agents/<name>.md`, register its `agent:<name>` in `corpus/components.json` with dependencies on existing skills, and update the guide and README count together. Run `bash tests/test-agent-definitions.sh`, lint and affected contracts; verify an exported package. Do not add a runtime, tool grants, persistent managers or unsupported host registration claims.
+
+## Add a rule
+
+Add the file under `rules/`, its row in [`rules/README.md`](./rules/README.md), and in the same branch update the root `README.md`: the rule count and the Rules table. Lint compares the count with the files, and stops before the contract tests when they differ.
+
+A pull request stacked on another issue branch gets no automatic CI. Run the required checks locally before requesting review.
+
 ## Documentation ownership
 
 - Root `README.md`: product, installation, first use, and architectural orientation
@@ -59,7 +71,7 @@ Run the foundation validators and all affected contracts before proposing a chan
 
 Use the approved project plan and its latest owner amendments. State the outcome, base SHA, file owner, affected callers and checks. Work in a stable focused worktree; keep primary checkouts clean, preserve unrelated changes and stage explicit files. Update the owner contract and its current consumers as one coherent change. Independent agents may work in parallel only with exclusive file ownership and explicit dependency handoffs.
 
-Review every component, rewrite only affected or conflicting ones and preserve valid alternative workflows. Deterministic tools enforce objective invariants; harness judgment is not replaced by a fixture-specific renderer or a mandatory validator runtime. R4 is forward-only; new-model operation integrity remains required.
+Review every component, rewrite only affected or conflicting ones and preserve valid alternative workflows. Deterministic tools enforce objective invariants; harness judgment is not replaced by a fixture-specific renderer or a mandatory validator runtime. Existing projects keep working in the layout they have; a register is converted only through a previewed upgrade the user accepts.
 
 Ordinary engineering checks accompany implementation. For R5-HN, the bounded tasklist/context MCP pilot runs on a nonproduction endpoint and must pass its predefined repeated protocol before catalog replication. Final actual-host execution verification runs after full implementation, package and documentation integration. Independent review distinguishes observed passes from missing or unsupported routes. Record exact tested commits, results and skips; later changes invalidate affected evidence. Do not equate implemented, integrated, staged, production and accepted.
 

@@ -12,7 +12,7 @@ The agents are ordinary Claude Code sessions, one per owner plus the coordinator
 {"mcpServers": {"rhino": {"type": "stdio", "command": "<router>", "args": [], "env": {"RHINO_MCP_DEFAULT_VERSION": "9"}}}}
 ```
 
-`<router>` is Rhino 9's MCP router: `~/Library/Application Support/McNeel/Rhinoceros/ai/bin/rhino-mcp-router` on macOS (write the full path), `%APPDATA%\McNeel\Rhinoceros\ai\bin\rhino-mcp-router.exe` on Windows (see the [README](../../README.md#rhino-9)). Each session works only in its own owner file (`summary()`, then the team check on the shared folder).
+`<router>` is Rhino 9's MCP router: `~/Library/Application Support/McNeel/Rhinoceros/ai/bin/rhino-mcp-router` on macOS (write the full path), `%APPDATA%\McNeel\Rhinoceros\ai\bin\rhino-mcp-router.exe` on Windows (see the [Rhino 9 guide](../../docs/rhino.md)). Each session works only in its own owner file (`summary()`, then the team check on the shared folder).
 
 **Setup notes (macOS, from two Orca runs; an Orca update stopped the first after one round):**
 

@@ -1,5 +1,7 @@
 # Slide Deck Generator
 
+**Retiring.** This skill still works and will be removed in a later release. Instead, ask your assistant for a deck, in the slide format or app your office uses.
+
 A Claude Code skill that generates self-contained HTML slide decks with an editorial design system.
 
 ## Usage

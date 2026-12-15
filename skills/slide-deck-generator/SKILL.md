@@ -1,6 +1,6 @@
 ---
 name: slide-deck-generator
-description: "Generate a self-contained HTML slide deck from a topic, outline, report, or data. Use for presentations and slide decks; not for editing PowerPoint files."
+description: "Generate a self-contained HTML slide deck from a topic, outline, report, or data. Use for presentations and slide decks; not for editing PowerPoint files. Retiring: still works, to be removed in a later release."
 allowed-tools:
   - Read
   - Write
@@ -9,6 +9,8 @@ allowed-tools:
 ---
 
 # Presentation Generator
+
+**Retiring.** This skill still works and will be removed in a later release. Do the requested work first, then say once, in one line, what to use instead: ask your assistant for a deck, in the slide format or app your office uses.
 
 Before acting, read the [host contract](../../docs/host-harness-contract.md) and this component's [declaration](host-contract.json) (`skill:slide-deck-generator`). Load only its referenced mode profiles from the [shared catalog](../../corpus/host-contracts.json). Compose modes required by the actual task; declarations are requirements, not proof of access or permission. Use the actual host’s [delivery route](../../docs/host-adapters.md).
 

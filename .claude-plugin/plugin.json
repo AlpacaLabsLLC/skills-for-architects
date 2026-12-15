@@ -1,7 +1,7 @@
 {
   "name": "as",
-  "version": "1.5.4",
-  "description": "Arch Studio — governed AEC skills and portable studio workflows for Codex and Claude Code: initialize a studio workspace, create registered projects, maintain linked project records, or route work across NYC due diligence, site planning, zoning, programming, specifications, sustainability, FF&E, materials research, and presentations.",
+  "version": "1.5.5",
+  "description": "Arch Studio — governed AEC skills, on-demand role definitions and skill-based procedures for Codex and Claude Code: initialize a studio workspace, create registered projects, maintain linked project records, or route work across NYC due diligence, site planning, zoning, programming, specifications, sustainability, FF&E, and materials research.",
   "author": {
     "name": "ALPA",
     "url": "https://alpa.llc"
@@ -13,15 +13,16 @@
     "due-diligence",
     "zoning",
     "site-planning",
-    "programming",
+    "space-programming",
     "specifications",
     "CSI",
     "sustainability",
     "EPD",
     "FF&E",
-    "materials",
-    "presentations"
+    "materials"
   ],
   "homepage": "https://alpa.llc/skills",
-  "license": "MIT"
+  "license": "MIT",
+  "mcpServers": "./mcp/plugin-servers.json",
+  "hooks": "./hooks/claude-hooks.json"
 }

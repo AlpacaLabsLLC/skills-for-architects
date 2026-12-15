@@ -204,6 +204,8 @@ v.CaptureToBitmap(System.Drawing.Size(640, 560)).Save(path)   # then read the PN
 
 The capture tool's `cameraLocation`/`target` produced an empty view, its `view` argument turned the Perspective viewport into a second Front view, and its images arrived as text that could not be viewed (about 30k tokens each). Scripted captures worked every time.
 
+In a headless document (`d.IsHeadless`) the same script got `None` from `CaptureToBitmap` though `GetViewList` returned four views, and `Write3dmFile` saved no preview (`File3dm.ReadPreviewImage` returned `None`); Rhino 9.1 on macOS, 2026-12-06. Report that no image is available.
+
 ## Documents
 
 Never rely on `close_doc` or `open_doc` for a fresh document. On Rhino 8 for Mac, `close_doc` saved and reported success while the document stayed open, and closed the open Grasshopper definitions; `open_doc` threw and imported nothing. Build under a new parent layer instead, and say the document is not saved unless the user asked for a save.

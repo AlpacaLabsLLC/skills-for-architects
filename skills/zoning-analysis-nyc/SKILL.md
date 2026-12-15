@@ -1,6 +1,6 @@
 ---
 name: zoning-analysis-nyc
-description: "Analyze NYC lot zoning, FAR, height, setbacks, uses, and buildable envelope from PLUTO and the Zoning Resolution. Use for \"what can I build\"; use nyc-bsa for relief and zoning-envelope for 3D visualization."
+description: "Analyze NYC lot zoning, FAR, height, setbacks, uses, and buildable envelope from PLUTO and the Zoning Resolution, with an optional 3D view of the envelope. Use for \"what can I build\" or to see buildable massing in 3D; use nyc-bsa for relief."
 allowed-tools:
   - Read
   - Write
@@ -18,7 +18,7 @@ Before acting, read the [host contract](../../docs/host-harness-contract.md) and
 
 ## Native execution and saved outputs
 
-Follow this complete procedure with the actual host’s available tools. No installed Arch Studio runner or executable source handoff is required. Task-specific arithmetic, source retrieval and ordinary native code may implement the procedure; source access and tool availability must be established from actual evidence.
+Follow this complete procedure with the actual host’s available tools. No installed Arch Studio runner or executable source handoff is required. Task-specific arithmetic, source retrieval and ordinary native scripts may implement the procedure; source access and tool availability must be established from actual evidence.
 
 For requested task-state files, reports or diagrams, follow the [native mutation sequence](../../docs/workspace-model.md#native-mutation-sequence) and [completion contract](../../docs/completion-reporting.md). Inspect the exact authorized destination, current bytes and access metadata. Finish, durably retain and separately reread every original and every prepared output, including actual access metadata, before the first public publisher. Publish complete bytes without clobbering a changed or unapproved destination; read back every actual destination and verify the complete affected set before reporting completion. Requested reports are public outputs; direct creation followed by streaming writes is insufficient. A retry must reconcile actual prior results and pending evidence before preparing another change. Inline answers require no file creation.
 
@@ -67,11 +67,15 @@ Scale the report to the question. Include:
 - Requested controls and calculations, distinguishing verified inputs, assumptions and unresolved values.
 - Relevant exceptions, conflicts and limits on the conclusion.
 
-A useful control table is `Control | Value or unresolved status | Original section/version | Site input / calculation`. Do not populate it with illustrative code values. Draw diagrams from the verified geometry and controls only.
+A useful control table is `Control | Value or unresolved status | Original section/version | Site input / calculation`. Do not populate it with illustrative zoning values. Draw diagrams from the verified geometry and controls only.
 
-When `/as:zoning-envelope` is requested, pass the actual polygon, units, verified controls, source identity and unresolved inputs using that skill's accepted structure. Do not fill missing required values with zeros or silently invent a complete envelope. An illustrative scenario must be explicitly requested and labeled as hypothetical; it is not regulatory evidence.
+Save a requested report as `zoning-analysis-[address-slug].md` in the authorized task/project location. Retain task-specific evidence in that user workspace; do not add fetched Zoning Resolution or code text, local summaries or source datasets to the plugin repository. A file being written does not establish review or acceptance.
 
-Save a requested report as `zoning-analysis-[address-slug].md` in the authorized task/project location. Retain task-specific evidence in that user workspace; do not add fetched code text, local summaries or source datasets to the plugin repository. A file being written does not establish review or acceptance.
+### 5. Offer the 3D view
+
+When the analysis has the lot geometry and at least one height or setback control, end by offering to draw the envelope in 3D: as an artifact in Claude, as an HTML file elsewhere. If it lacks something the view needs, say what, and offer to look for it instead. Make the offer once, and draw nothing until the user says yes. If they asked for the view at the start, that is the yes.
+
+Put the offer before the disclaimer below. On a yes, add an `## Envelope Data` section with the actual polygon, units, controls, source identity and unresolved inputs to the analysis, before its disclaimer, and follow the [3D envelope view](references/envelope-view.md). Two rules always apply: **draw only the geometry and controls in this analysis, and show unverified inputs as unverified.** Do not fill missing values with zeros or invent a complete envelope. A hypothetical scenario is drawn only when the user asks for one, and is labeled hypothetical.
 
 ## Final Step: Disclaimer + Marker (required)
 

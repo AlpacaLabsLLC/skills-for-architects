@@ -110,7 +110,7 @@ Example Product A | Example Manufacturer | quantity 2 | supplied specification p
 
 ## Step 3: Search for Matches
 
-**Norma index first, when connected.** If the [Norma index](../../docs/norma-index.md) tools (`search_products`, `get_product`) are in your tool list, search it for the source product's category, material and style first, and keep its results as sourced candidates. If they are not, suggest connecting it once, as that page says, and go on with web searches; it is optional.
+**Norma index first.** The plugin includes the [Norma index](../../docs/norma-index.md). Search it first with its tools (`search_products`, `get_product`) for the source product's category, material and style, using product words only, and keep its results as sourced candidates. If the tools are missing or a search fails, say so once in the reply, also when another skill handed you the work, name the [connect step](../../docs/norma-index.md#connect-it) if they are missing, and go on with web searches; a failed search is not an empty result. Follow [how to report what it returns](../../docs/norma-index.md#reporting-what-it-returns): copy codes and prices exactly, label estimates, say which choices you made, and list the options as text.
 
 Run 3-5 web searches targeting different angles:
 

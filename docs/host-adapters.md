@@ -72,6 +72,8 @@ distinguish not-attempted, proxy/policy rejection, robots/anti-bot blocking, log
 and an observed origin HTTP 404. An unfinished logged attempt is not a completed URL check. Keep the
 supplied-link denominator separate from replacement search and do not widen a frozen task's permissions.
 
+The OSS 1.5.5 [on-demand definitions](agents.md) map roles to existing skills; consult that guide for native discovery versus readable-instruction fallback. File presence never proves worker creation.
+
 Delegate only when the host exposes that capability and the current request permits it. A specialist
 receives the same task boundary, sources, unresolved facts and permissions, and refers to the same
 domain skill instead of copying its logic. Without delegation, the host may follow the applicable

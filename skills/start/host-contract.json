@@ -1,7 +1,7 @@
 {
   "path": "skills/start/SKILL.md",
-  "responsibility": "Show the Arch Studio card: logotype, installed release, setup checklist, welcome sections and prompts to try. Read-only.",
-  "inputs": "The installed plugin's manifest, the bundled clusters and the session's observed tool list and working folder; no project, workspace, account or application requirement.",
+  "responsibility": "Arch Studio's start page and help: the card, what it can do, and how to connect or fix it. Read-only.",
+  "inputs": "The installed plugin's manifest, the bundled clusters, component registry and support knowledge, and the session's observed tool list and working folder; no project, workspace, account or application requirement.",
   "owned_records": [],
   "non_owned_records": [
     "PROJECT.md",
