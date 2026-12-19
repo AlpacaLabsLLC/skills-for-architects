@@ -22,7 +22,7 @@ Arch Studio v1.5.5 supports local firm rollouts through the OSS plugin and hoste
 - Keep credentials out of Markdown, CSV, skill bodies, and source control. Connector authentication is administered separately; the empty studio `.mcp.json` does not configure a provider.
 - The plugin includes the Norma index for product search. Decide whether to allow it, and [turn it off](./norma-index.md#turn-it-off) before the pilot if not.
 - Define retention and deletion rules for studio records, generated outputs, logs, and backups before the pilot.
-- For accidental disclosure, compromised credentials, or incorrect regulated output, stop the affected workflow, preserve relevant local evidence, rotate credentials where applicable, and follow the firm's incident and professional-review procedures. ALPA does not receive or administer the firm's project records.
+- For accidental disclosure, compromised credentials, or incorrect regulated output, stop the affected workflow, preserve relevant local evidence, rotate credentials where applicable, and follow the firm's incident and professional-review procedures. When using the OSS plugin or hosted MCP instruction delivery, ALPA does not receive or administer the firm's project records. For managed single-tenant storage and Anthropic document processing, see [Arch Studio Cloud](#arch-studio-cloud-managed-single-tenant) and [data governance](./data-governance.md#arch-studio-cloud-managed-single-tenant).
 
 ## Distribution, rollback, and support
 
@@ -42,9 +42,9 @@ Arch Studio issues belong in `$studio-feedback` on Codex or `/as:studio-feedback
 
 For firms that want a shared, Slack-connected studio environment without operating infrastructure, **Arch Studio Cloud** runs as a single-tenant team deployment hosted by ALPA at [architecturestudio.ai](https://architecturestudio.ai).
 
-- **Included studio environment:** Slack connectivity, persistent storage, the Norma materials index, media tools, firm skills, and the architectural ontology.
+- **Included studio environment:** Slack connectivity, persistent storage (database and private object storage dedicated to the firm's single-tenant environment), the Norma materials index, media tools, firm skills, and the architectural ontology. Unlike the OSS plugin and hosted MCP modes, project records and artifacts saved into the managed Cloud workspace are stored in that single-tenant environment.
 - **Inference keys and OAuth:** Teams bring their own **Anthropic API key** for inference. OAuth connects Slack and external tools, not Anthropic inference.
-- **Document toolchain boundary:** Document creation and editing use Anthropic's hosted document container (`docx`, `pdf`, `xlsx`, and `pptx` Agent Skills plus the Files API) rather than custom document toolchains maintained inside the studio container.
+- **Document toolchain boundary:** Document creation and editing use Anthropic's hosted document container (pre-built `docx`, `pdf`, `xlsx`, and `pptx` Agent Skills plus custom skills) and the Files API rather than custom document toolchains maintained inside the studio container. The hosted document container has no outbound network access, so external APIs and MCP connections remain in the studio runtime. Files in the Files API should be deleted after the studio runtime collects the outputs, and Zero Data Retention (ZDR) eligibility depends on Anthropic's current feature terms ([data governance](./data-governance.md#arch-studio-cloud-managed-single-tenant)).
 - **Autonomous runs:** Anthropic Managed Agents provides the cloud upgrade path for longer autonomous runs.
 
 For teams connecting individual assistants instead of a Slack-connected studio environment, the hosted MCP delivers instructions only and stores records only when a team explicitly saves to a hosted module ([data governance](./data-governance.md)).
@@ -79,8 +79,9 @@ Verified 2026-12-19 against `platform.claude.com`. Self-Hosted deployments on Go
 | Files API | Not supported | Supported |
 | MCP connector | Not supported | Supported |
 | Web fetch | Not supported | Supported |
+| Programmatic tool calling | Not supported | Supported |
 | Claude Managed Agents | Not supported | Supported |
-| Billing and IAM | Google Cloud billing and IAM | GCP Marketplace billing and Google Cloud IAM credentials |
+| Billing and IAM | Google Cloud billing and IAM | GCP Marketplace billing and Google Cloud IAM credentials (instead of static API keys) |
 | Enterprise controls | Standard Google Cloud controls | GCP KMS CMEK, HIPAA readiness, ZDR on request (subject to feature eligibility) |
 
-Classic Google-managed Vertex AI supports core reasoning and client-tool workflows, but it does not support the hosted document container (`docx`, `pdf`, `xlsx`, `pptx` Agent Skills), Files API, MCP connector, web fetch, or Claude Managed Agents. Anthropic-managed Claude Models on Google Cloud keeps billing and IAM inside Google Cloud while providing full parity with the Claude API and Arch Studio Cloud's runtime expectations. Re-verify current parity on `platform.claude.com` during enterprise procurement.
+Classic Google-managed Vertex AI supports core reasoning and client-tool workflows, but it does not support the hosted document container (pre-built `docx`, `pdf`, `xlsx`, `pptx` or custom Agent Skills), Files API, MCP connector, web fetch, programmatic tool calling, or Claude Managed Agents. Anthropic-managed Claude Models on Google Cloud keeps billing and IAM inside Google Cloud (using Google Cloud IAM credentials rather than static API keys) and matches the listed Claude API, document container, programmatic tool calling, and Managed Agents capabilities, subject to documented platform exceptions. Re-verify current parity and exceptions on `platform.claude.com` during enterprise procurement.
