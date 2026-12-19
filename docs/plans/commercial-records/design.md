@@ -66,7 +66,7 @@ YYMMDD-CCC-PROJECT-NAME
 Example:
 
 ```text
-260819-TGS-SECONDARY-SCHOOL
+260819-CLA-SAMPLE-CIVIC-SCHOOL
 ```
 
 Rules:
@@ -142,7 +142,7 @@ site-reports/2026-09-03-foundation-inspection.md
 studio-root/
 ├── STUDIO.md
 └── projects/
-    └── 260819-TGS-SECONDARY-SCHOOL/
+    └── 260819-CLA-SAMPLE-CIVIC-SCHOOL/
         ├── PROJECT.md
         ├── TASKS.md
         ├── TIMELOG.md
@@ -170,8 +170,8 @@ Directories and records are created only when relevant. An internal project does
 ```markdown
 | Project ID | Project | Client | Code | Type | Status | Folder | Opened |
 |---|---|---|---|---|---|---|---|
-| 260819-TGS-SECONDARY-SCHOOL | TGS Secondary School | The Garzón School | TGS | client | active | projects/260819-TGS-SECONDARY-SCHOOL | 2026-08-19 |
-| office-tools | Arch Studio | — | INTERNAL | internal | active | 10-PROJECTS/INTERNAL/architecture-studio | 2026-08-19 |
+| 260819-CLA-SAMPLE-CIVIC-SCHOOL | Sample Civic School | Client A | CLA | client | active | projects/260819-CLA-SAMPLE-CIVIC-SCHOOL | 2026-08-19 |
+| office-tools | Arch Studio | - | INTERNAL | internal | active | projects/internal/sample-tools | 2026-08-19 |
 ```
 
 `/as:studio` remains the only writer. It creates projects, reports advisory naming mismatches, updates status, and preserves closed rows. Project ID, display name, code, and Folder are independent values. The registry is the source for client, type, status, and chronological views; it is not a second copy of project content.
