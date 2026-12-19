@@ -171,7 +171,7 @@ Directories and records are created only when relevant. An internal project does
 | Project ID | Project | Client | Code | Type | Status | Folder | Opened |
 |---|---|---|---|---|---|---|---|
 | 260819-CLA-SAMPLE-CIVIC-SCHOOL | Sample Civic School | Client A | CLA | client | active | projects/260819-CLA-SAMPLE-CIVIC-SCHOOL | 2026-08-19 |
-| office-tools | Arch Studio | — | INTERNAL | internal | active | 10-PROJECTS/INTERNAL/architecture-studio | 2026-08-19 |
+| office-tools | Arch Studio | - | INTERNAL | internal | active | projects/internal/sample-tools | 2026-08-19 |
 ```
 
 `/as:studio` remains the only writer. It creates projects, reports advisory naming mismatches, updates status, and preserves closed rows. Project ID, display name, code, and Folder are independent values. The registry is the source for client, type, status, and chronological views; it is not a second copy of project content.
