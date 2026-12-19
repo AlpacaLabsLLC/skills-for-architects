@@ -31,6 +31,23 @@ Read only the policies, declarations and domain guidance required by the selecte
 - Normal MCP workflows use harness-native execution. Arch Studio specifies outcomes, schemas, formulas, preservation and evidence; it does not require a local runner, installer, bridge or executable-source handoff. Native task-specific scripts are allowed. Existing bounded services remain explicitly scoped; MCP connection does not establish local access. See the host contract for minimum mutation guarantees.
 - Current-format writers share semantic document operations and current schemas. Keep each record owner authoritative; skills extend an earlier project in the layout it has, and only the accepted, undoable [task upgrade](records/upgrade.md) converts a register. Do not add other format converters or compatibility-only aliases. A reusable implementation is not a new workflow or a second owner.
 
+## Deployment tiers and runtime boundaries
+
+Arch Studio uses the same four pillars across three deployment tiers ([editions](editions.md)):
+
+- **Arch Studio OSS (single-player):** Local plugin running in the architect's own AI harness (Claude Code, Codex, Gemini CLI, Antigravity, Cursor, Claude Desktop, and Rhino 9). Records live in user-owned local folders.
+- **Arch Studio Cloud (teams):** Managed single-tenant deployment hosted by ALPA with a Slack-connected studio environment, persistent storage, Norma materials index, media tools, firm skills, and architectural ontology.
+- **Arch Studio Self-Hosted (enterprise / BYOC):** Enterprise deployment roadmap delivering a signed container image and minimal infrastructure template (compute, Postgres, private object storage, Secret Manager, and outbound-only HTTPS; Slack Socket Mode requires zero inbound firewall ports) inside a customer's own cloud or VPC (such as Google Cloud or AWS).
+
+In Cloud (and parity-compatible Self-Hosted) deployments, runtime responsibilities are separated across two boundaries:
+
+- **Studio runtime:** Owns Slack connectivity, persistent storage, Norma materials index access, media tools, external APIs and MCP connections, firm skills, and the architectural ontology.
+- **Anthropic hosted document container:** Runs with no outbound network access and owns pre-built `docx`, `pdf`, `xlsx`, and `pptx` Agent Skills, custom skills, and the Files API so the studio container does not need to maintain custom document toolchains. Files uploaded to or generated in the Files API should be deleted after the studio runtime collects the outputs. Longer autonomous runs use Anthropic Managed Agents as the cloud upgrade path.
+
+On Arch Studio Cloud, teams bring their own Anthropic API key; OAuth connects Slack and external tools, not Anthropic inference. Self-Hosted deployments that run against Google Cloud must account for feature differences between classic Google-managed Vertex AI (`:rawPredict`), which lacks Code Execution, Agent Skills, the Files API, the MCP connector, web fetch, programmatic tool calling, and Claude Managed Agents, and Anthropic-managed Claude Models on Google Cloud, which supports those listed Claude API, document container, and Managed Agents capabilities while using GCP Marketplace billing and Google Cloud IAM credentials instead of static API keys (subject to documented platform exceptions; see [Google Cloud and Vertex AI parity](firm-deployment.md#google-cloud-and-vertex-ai-parity), verified 2026-12-19 against `platform.claude.com`).
+
+The separate hosted MCP connection remains available for lightweight instruction delivery to individual assistants without accessing local files.
+
 ## Implementation and release
 
 Change the smallest complete behavior, its current callers and meaningful checks. Keep component instructions, operational docs and generated discovery coherent. Each work unit has one owner and an exact source/verification handoff. Existing frozen evidence remains dated evidence.

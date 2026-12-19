@@ -1,6 +1,6 @@
 # Privacy and data handling
 
-Your studio and project records stay in the folder you choose. The open-source Arch Studio plugin, the optional Norma product index and the hosted Arch Studio service have separate data practices, explained below.
+With the open-source plugin and hosted MCP instruction delivery, your studio and project records stay in the folder you choose. The open-source Arch Studio plugin, the optional Norma product index, hosted MCP instruction delivery, and managed Arch Studio Cloud deployments have separate data practices, explained below.
 
 ## Local open-source plugin
 
@@ -38,9 +38,17 @@ A new studio's `.mcp.json` starts with an empty `mcpServers` object and stays em
 
 ## Hosted Arch Studio
 
-[Hosted Arch Studio](https://architecturestudio.ai) is a separate, signed-in team service. It stores module records only when your firm requests a save to a hosted module. Those records are isolated by firm and accessible only to verified firm members. Connecting the service does not upload existing local records or give it access to browse your folders.
+[Hosted Arch Studio](https://architecturestudio.ai) is a separate, signed-in team service. In **hosted MCP** mode, it stores module records only when your firm requests a save to a hosted module. Those records are isolated by firm and accessible only to verified firm members. Connecting the hosted MCP does not upload existing local records or give it access to browse your folders.
 
 Module records remain while your firm's account exists, including when a module is turned off. Your firm has the right to request deletion and a full, portable export. Deletion does not instantly remove recovery history or cached responses. Stored module records are used only for the operations your firm requests, never for model training, general product improvement, corpus building or cross-firm analysis. A failed hosted save is reported rather than silently redirected to a local file or another store.
+
+### Arch Studio Cloud (managed single-tenant)
+
+Managed **Arch Studio Cloud** deployments operate a dedicated, single-tenant studio environment hosted by ALPA for your firm's Slack-connected workspace, persistent storage (database and private object storage), Norma materials index access, media tools, firm skills, and architectural ontology. Unlike the open-source plugin and hosted MCP modes, project records and artifacts saved into that managed workspace reside in the firm's single-tenant Cloud environment rather than on a local machine.
+
+Teams bring their own **Anthropic API key** for inference; OAuth connects Slack and external tools, not Anthropic inference. When workflows invoke document creation or editing through Anthropic's hosted document container (pre-built `docx`, `pdf`, `xlsx`, and `pptx` skills plus custom skills) and the Files API, those files are processed under the firm's Anthropic API account and terms. The hosted document container has no outbound network access; external APIs and MCP connections remain in the studio runtime. Files uploaded to or generated in the Files API are intended for transient processing and should be deleted after the studio runtime collects the outputs, rather than treated as long-term storage. Zero Data Retention (ZDR) availability and eligibility depend on Anthropic's current feature terms and may restrict specific hosted container or Files API features.
+
+In **Arch Studio Self-Hosted** (enterprise / BYOC) deployments, the studio runtime, database, private object storage, and Secret Manager run inside the customer's cloud account or VPC, and inference and document-processing data handling follow the chosen model provider endpoint ([Google Cloud and Vertex AI parity](firm-deployment.md#google-cloud-and-vertex-ai-parity)).
 
 See [Arch Studio's privacy terms](https://architecturestudio.ai/privacy) for the full hosted terms, current storage and deletion details, export requests, account data and hosted usage-data controls.
 
