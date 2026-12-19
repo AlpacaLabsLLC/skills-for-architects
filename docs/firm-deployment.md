@@ -1,6 +1,6 @@
 # Firm deployment guide
 
-Arch Studio v1.5.5 supplies governed workflows through plugin and hosted instruction delivery. Project records remain local. Assign a technology owner before firm distribution and keep the studio workspace in firm-controlled storage. The [release guide](release-delivery.md) separates candidate, host acceptance and publication.
+Arch Studio v1.5.5 supports local firm rollouts through the OSS plugin and hosted MCP instruction delivery, alongside managed single-tenant team deployments (**Arch Studio Cloud**) and an enterprise bring-your-own-cloud path (**Arch Studio Self-Hosted**). See [editions](editions.md) for the three-tier ladder. Project records remain local when using the OSS plugin or hosted MCP. Assign a technology owner before firm distribution and keep local studio workspaces in firm-controlled storage. The [release guide](release-delivery.md) separates candidate, host acceptance and publication.
 
 ## Pilot ownership
 
@@ -37,3 +37,50 @@ Firms install approved plugin releases from the documented marketplace, the same
 - **Same release before a team session:** `claude plugin marketplace update skills-for-architects`, then `claude plugin update as@skills-for-architects` on every machine. Each file records the plugin version and a fingerprint of the helpers that wrote it (including `rhino-model`'s check scripts), and the team check refuses to call the model settled until every owner matches the coordinator.
 
 Arch Studio issues belong in `$studio-feedback` on Codex or `/as:studio-feedback` on Claude Code after the outbound fields are reviewed. Account, billing, AI model and retention questions belong with OpenAI or Anthropic and the firm's host administrator. Storage, sync, access, and backup incidents belong with the firm's provider and internal owners.
+
+## Arch Studio Cloud (managed single-tenant)
+
+For firms that want a shared, Slack-connected studio environment without operating infrastructure, **Arch Studio Cloud** runs as a single-tenant team deployment hosted by ALPA at [architecturestudio.ai](https://architecturestudio.ai).
+
+- **Included studio environment:** Slack connectivity, persistent storage, the Norma materials index, media tools, firm skills, and the architectural ontology.
+- **Inference keys and OAuth:** Teams bring their own **Anthropic API key** for inference. OAuth connects Slack and external tools, not Anthropic inference.
+- **Document toolchain boundary:** Document creation and editing use Anthropic's hosted document container (`docx`, `pdf`, `xlsx`, and `pptx` Agent Skills plus the Files API) rather than custom document toolchains maintained inside the studio container.
+- **Autonomous runs:** Anthropic Managed Agents provides the cloud upgrade path for longer autonomous runs.
+
+For teams connecting individual assistants instead of a Slack-connected studio environment, the hosted MCP delivers instructions only and stores records only when a team explicitly saves to a hosted module ([data governance](./data-governance.md)).
+
+## Self-Hosted enterprise deployment (BYOC)
+
+For enterprises that require deployment inside their own cloud account or VPC (for example, Google Cloud or AWS), **Arch Studio Self-Hosted** is the bring-your-own-cloud enterprise path. It is offered as an enterprise roadmap engagement rather than a self-serve download; contact `hello@alpa.llc` for pilots and availability.
+
+The planned delivery package consists of a **signed container image** plus a minimal infrastructure template covering:
+
+- **Compute:** Container runtime hosting the single-tenant Arch Studio environment.
+- **Postgres:** Relational database for persistent state and studio records.
+- **Private object storage:** Bucket storage for project artifacts, uploads, and media.
+- **Secret Manager:** Managed storage for Anthropic API keys, Slack tokens, and external tool credentials.
+- **Outbound-only HTTPS:** Network egress only; Slack Socket Mode requires zero inbound firewall ports.
+
+### Google Cloud and Vertex AI parity
+
+Verified 2026-12-19 against `platform.claude.com`. Self-Hosted deployments on Google Cloud have two distinct ways to run Claude models, with major feature differences affecting Arch Studio's document container and agent runtime:
+
+| Capability | Claude Models on Google Cloud (Google managed / classic Vertex AI `:rawPredict`) | Claude Models on Google Cloud (Anthropic managed: GCP Marketplace billing + Google Cloud IAM credentials) |
+|---|---|---|
+| Core Messages API | Supported | Supported |
+| Prompt caching | Supported | Supported |
+| Thinking | Supported | Supported |
+| Client tools | Supported | Supported |
+| Web search | Supported | Supported |
+| Citations | Supported | Supported |
+| Structured outputs | Supported | Supported |
+| Code Execution (hosted document container) | Not supported | Supported |
+| Agent Skills (`docx`, `pdf`, `xlsx`, `pptx`, custom skills) | Not supported | Supported |
+| Files API | Not supported | Supported |
+| MCP connector | Not supported | Supported |
+| Web fetch | Not supported | Supported |
+| Claude Managed Agents | Not supported | Supported |
+| Billing and IAM | Google Cloud billing and IAM | GCP Marketplace billing and Google Cloud IAM credentials |
+| Enterprise controls | Standard Google Cloud controls | GCP KMS CMEK, HIPAA readiness, ZDR on request (subject to feature eligibility) |
+
+Classic Google-managed Vertex AI supports core reasoning and client-tool workflows, but it does not support the hosted document container (`docx`, `pdf`, `xlsx`, `pptx` Agent Skills), Files API, MCP connector, web fetch, or Claude Managed Agents. Anthropic-managed Claude Models on Google Cloud keeps billing and IAM inside Google Cloud while providing full parity with the Claude API and Arch Studio Cloud's runtime expectations. Re-verify current parity on `platform.claude.com` during enterprise procurement.
