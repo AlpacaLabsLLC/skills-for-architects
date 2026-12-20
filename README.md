@@ -16,6 +16,7 @@
 [![Claude Code: plugin](https://img.shields.io/badge/Claude_Code-plugin-blue)](https://code.claude.com/docs)
 [![Codex: plugin](https://img.shields.io/badge/Codex-plugin-blue)](https://developers.openai.com/codex/)
 [![Gemini CLI: extension](https://img.shields.io/badge/Gemini_CLI-extension-blue)](https://geminicli.com/docs/extensions/)
+[![Google Antigravity: plugin](https://img.shields.io/badge/Google_Antigravity-plugin-blue)](https://antigravity.google)
 [![skills: 69](https://img.shields.io/badge/skills-69-blue)](./skills/README.md)
 [![website: architecturestudio.ai](https://img.shields.io/badge/website-architecturestudio.ai-blue)](https://architecturestudio.ai)
 [![Last commit](https://img.shields.io/github/last-commit/AlpacaLabsLLC/skills-for-architects)](https://github.com/AlpacaLabsLLC/skills-for-architects/commits/main)
@@ -24,7 +25,10 @@
 
 </div>
 
-Arch Studio is a framework that helps an architecture studio build its own AI practice. It helps you decide how AI is governed in your studio, which practice areas it covers, what it remembers, and which tools it uses, then carries those decisions into [Claude Code](https://code.claude.com/docs), [Codex](https://developers.openai.com/codex/) or [Gemini CLI](https://geminicli.com).
+Arch Studio is a framework that helps an architecture studio build its own AI practice. It helps you decide how AI is governed in your studio, which practice areas it covers, what it remembers, and which tools it uses, then carries those decisions into [Claude Code](https://code.claude.com/docs), [Codex](https://developers.openai.com/codex/), [Gemini CLI](https://geminicli.com), or [Google Antigravity](https://antigravity.google).
+
+- **Open source (individual):** Free, MIT-licensed plugin with 69 skills and local files you own, with no Arch Studio account required. [Install Arch Studio OSS](#install) in Claude Code, Codex, Gemini CLI, or Google Antigravity.
+- **Managed Cloud (teams):** Want a Slack-connected, single-tenant studio environment hosted by ALPA with persistent storage, the Norma materials index, media tools, and firm skills? Visit [architecturestudio.ai](https://architecturestudio.ai) or compare [OSS, Cloud, and Self-Hosted editions](#editions). On an individual assistant, use the OSS plugin or the hosted MCP, not both.
 
 ## Contents
 
@@ -96,6 +100,15 @@ gemini skills list --all
 ```
 
 Verified on Gemini CLI 0.73.0: all 69 skills are discovered from `skills/` automatically. Ask Gemini to use the `start` skill by name; `/as:<skill>` and `$<skill>` are the other hosts’ syntax. Version 1.5.5 is skills-only on Gemini: no bundled Norma MCP connection or Arch Studio lifecycle hooks. The seven role files remain readable instructions; native execution is unverified ([agent limits](docs/agents.md)). The project, Rhino, disclaimer and daily update/telemetry hooks remain Claude Code-only.
+
+### Google Antigravity
+
+```bash
+agy plugin install https://github.com/AlpacaLabsLLC/skills-for-architects
+agy plugin list
+```
+
+Verified on Antigravity CLI 1.5.31 (`agy`): `plugin install` imports the repository through `gemini-extension.json` (`Source: gemini-cli`) into `~/.gemini/config/plugins/as`, installing all 69 skills and 7 agent definitions. Ask Antigravity to use a skill by name (such as `start`); `/as:<skill>` and `$<skill>` are Claude Code and Codex syntax. The imported plugin includes no bundled Norma MCP connection and no Arch Studio lifecycle hooks (no automatic project check, daily update check, or telemetry ping). In `agy plugin validate`, the files in `rules/` are skipped as active rules because they lack Antigravity `trigger` frontmatter (skills still reference them as files), and `skills/rhino-model/SKILL.md` triggers a size warning above Antigravity's 24,000-byte body limit. Native execution of the 7 imported agent definitions is unverified ([agent limits](docs/agents.md)). The project, Rhino, disclaimer, and daily update/telemetry hooks remain Claude Code-only.
 
 ### Claude Desktop
 
@@ -344,7 +357,7 @@ Arch Studio runs inside your own Claude Code or Codex session. Your AI model pro
 - Turn off the usage ping: `AS_TELEMETRY_DISABLED=1`
 - Turn off the update check: `AS_UPDATE_CHECK_DISABLED=1`, or `/as:studio updates disable`
 
-Codex installs no lifecycle hook that makes this request, so it sends neither. Gemini CLI also installs none of the Arch Studio lifecycle hooks and sends neither.
+Codex installs no lifecycle hook that makes this request, so it sends neither. Gemini CLI and Google Antigravity also install none of the Arch Studio lifecycle hooks and send neither.
 
 Full details: [data-governance documentation](./docs/data-governance.md).
 
