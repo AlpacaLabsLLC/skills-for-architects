@@ -18,6 +18,8 @@ Norma assigns a random connection ID that is not linked to your name, email or a
 
 The Gemini CLI extension is skills-only and bundles no Norma MCP server. Norma OAuth connection and disable behavior on Gemini CLI 0.73.0 are not verified.
 
+Google Antigravity CLI 1.5.31 imports the repository via `gemini-extension.json` and bundles no Norma MCP server.
+
 ## Update checks and anonymous usage ping
 
 Background update checking is available only on Claude Code, and update checking is on by default. The plugin checks `version.alpa.llc` at most once every 24 hours and can notify you when a newer version is available. No project content is sent. To turn update checking off, set `AS_UPDATE_CHECK_DISABLED=1` or run `/as:studio updates disable`.
@@ -27,6 +29,8 @@ The same daily request carries an anonymous usage ping, on by default: a random 
 The Codex package does not install that lifecycle hook. Its update commands report that background checking is unavailable; they do not write an enablement marker or cache and do not contact the endpoint.
 
 The Gemini CLI extension also installs no Arch Studio lifecycle hook: no automatic project check, daily update request or usage ping. Claude Code hooks are explicitly registered from `hooks/claude-hooks.json`, outside Gemini’s automatic `hooks/hooks.json` discovery path. Gemini’s own provider telemetry and data controls are separate.
+
+Google Antigravity CLI 1.5.31 likewise imports no Arch Studio lifecycle hooks: no automatic project check, daily update request, or usage ping. Antigravity's own provider telemetry and data controls are separate.
 
 ## Other network activity and connectors
 
