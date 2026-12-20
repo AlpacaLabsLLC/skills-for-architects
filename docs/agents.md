@@ -1,6 +1,6 @@
 # On-demand agent definitions
 
-**Upcoming OSS 1.5.5:** seven Markdown role definitions, not seven running agents. Shipped 1.5.4 removed the former pack; this is a new bounded set, not a restoration of its coordinator or retired roles. The definitions point a harness to the right skills, procedures, tools and references for one assignment. They do not install a runtime, provide credentials or enforce permissions.
+**OSS 1.5.5:** seven Markdown role definitions, not seven running agents. Shipped 1.5.4 removed the former pack; this is a new bounded set, not a restoration of its coordinator or retired roles. The definitions point a harness to the right skills, procedures, tools and references for one assignment. They do not install a runtime, provide credentials or enforce permissions.
 
 ## Catalog
 
@@ -18,7 +18,7 @@ The canonical inventory is [corpus/components.json](../corpus/components.json): 
 
 ## Installation and discovery
 
-The definitions travel with the full 1.5.5 plugin package under `agents/`; no separate agent pack, daemon, host settings change or MCP connection is needed. Public install commands in the [README](../README.md#install) install the published release, not this unreleased candidate. Maintainers review the exact candidate package before release.
+The definitions ship with the published 1.5.5 plugin package under `agents/`; no separate agent pack, daemon, host settings change or MCP connection is needed. Public install commands in the [README](../README.md#install) install the published release containing these definitions. Native execution and delegation remain unverified where noted below.
 
 - **Claude Code:** `agents/*.md` is its plugin-agent layout. After installing/reloading a release containing these files, inspect the host’s agent listing and use the exact registered name it shows (which may be namespaced). Ask for the relevant specialist for one bounded job; verify the host’s creation receipt before saying it ran. File presence and static validation do not prove native registration or execution.
 - **Codex:** the plugin manifest registers skills, not these Markdown files as native agents. No Codex agent registration is claimed. Ask the assistant to read the selected installed `agents/<name>.md` and use its linked skills directly. A host adapter may supply that same file as instructions to a permitted native worker only after verifying actual delegation support. Do not invent a spawn command or copy Claude settings into Codex.

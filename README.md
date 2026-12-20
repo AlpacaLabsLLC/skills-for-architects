@@ -108,7 +108,7 @@ agy plugin install https://github.com/AlpacaLabsLLC/skills-for-architects
 agy plugin list
 ```
 
-Verified on Antigravity CLI 1.5.31 (`agy`): `plugin install` imports the repository through `gemini-extension.json` (`Source: gemini-cli`) into `~/.gemini/config/plugins/as`, installing all 69 skills and 7 agent definitions. Ask Antigravity to use a skill by name (such as `start`); `/as:<skill>` and `$<skill>` are Claude Code and Codex syntax. The imported plugin includes no bundled Norma MCP connection and no Arch Studio lifecycle hooks (no automatic project check, daily update check, or telemetry ping). In `agy plugin validate`, the files in `rules/` are skipped as active rules because they lack Antigravity `trigger` frontmatter (skills still reference them as files), and `skills/rhino-model/SKILL.md` triggers a size warning above Antigravity's 24,000-byte body limit. Native execution of the 7 imported agent definitions is unverified ([agent limits](docs/agents.md)). The project, Rhino, disclaimer, and daily update/telemetry hooks remain Claude Code-only.
+Verified on Antigravity CLI 1.5.31 (`agy`): `plugin install` imports the repository through `gemini-extension.json` (`Source: gemini-cli`) into `~/.gemini/config/plugins/as`, reporting 69 skills and 7 agent definitions. Ask Antigravity to use a skill by name (such as `start`); `/as:<skill>` and `$<skill>` are Claude Code and Codex syntax. The imported plugin includes no bundled Norma MCP connection and no Arch Studio lifecycle hooks (no automatic project check, daily update check, or telemetry ping). In `agy plugin validate`, the files in `rules/` are skipped as active rules because they lack Antigravity `trigger` frontmatter (skills still reference them as files). Antigravity also truncates `skills/rhino-model/SKILL.md`, loading only the first 24,000 of 35,749 bytes, so the full `rhino-model` procedure is not loaded or verified on Antigravity. Native execution of the 7 imported agent definitions is unverified ([agent limits](docs/agents.md)). The project, Rhino, disclaimer, and daily update/telemetry hooks remain Claude Code-only.
 
 ### Claude Desktop
 
@@ -343,7 +343,7 @@ Read [CONTRIBUTING.md](./CONTRIBUTING.md) first. Repository conventions are in [
 
 ## Data, privacy and telemetry
 
-Arch Studio runs inside your own Claude Code or Codex session. Your AI model provider's data controls, retention, and account policies apply: see Anthropic's [Privacy Center](https://privacy.claude.com/) or OpenAI's [privacy policy](https://openai.com/policies/privacy-policy/).
+Arch Studio runs inside your own host assistant session, including Claude Code, Codex, Gemini CLI, and Google Antigravity. Each provider's own data controls, retention, and account policies apply (terms differ across providers and account types): see Anthropic's [Privacy Center](https://privacy.claude.com/), OpenAI's [privacy policy](https://openai.com/policies/privacy-policy/), or Google's [privacy policy](https://policies.google.com/privacy) (and any Workspace or enterprise data terms on your Gemini CLI or Google Antigravity account). Those provider terms are separate from the Arch Studio telemetry described below.
 
 - The open-source plugin does not upload or store studio, project or module records on Arch Studio servers. Hosted record-holding modules use the separate boundaries in the [data-governance documentation](./docs/data-governance.md).
 - Prompts and files you send to the AI model are handled under your provider account.
