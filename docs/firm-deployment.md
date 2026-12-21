@@ -40,7 +40,7 @@ Arch Studio issues belong in `$studio-feedback` on Codex or `/as:studio-feedback
 
 <a id="arch-studio-cloud-managed-single-tenant"></a>
 
-## Arch Studio for Firms (Private Pilot — Hosted)
+## Arch Studio for Firms (Private Pilot - Hosted)
 
 The hosted option for **Arch Studio for Firms** is an invitation-only private pilot of a single-tenant Slack + firm MCP environment managed by ALPA. Contact `hello@alpa.llc`; there is no public self-serve Cloud signup at `architecturestudio.ai`. The following describes pilot scope and planning boundaries, not generally available features:
 
@@ -53,7 +53,7 @@ The legacy Hosted MCP preview delivers instructions and stores records only on a
 
 ## Self-Hosted enterprise deployment (BYOC)
 
-For enterprises that require deployment inside their own cloud account or VPC (for example, Google Cloud or AWS), **Arch Studio for Firms — Self-Hosted (BYOC)** is the private-pilot enterprise path under a commercial enterprise agreement. Deployment and delivery packaging are scoped as an enterprise roadmap engagement rather than a self-serve download; contact `hello@alpa.llc` for invitations and availability.
+For enterprises that require deployment inside their own cloud account or VPC (for example, Google Cloud or AWS), **Arch Studio for Firms - Self-Hosted (BYOC)** is the private-pilot enterprise path under a commercial enterprise agreement. Deployment and delivery packaging are scoped as an enterprise roadmap engagement rather than a self-serve download; contact `hello@alpa.llc` for invitations and availability.
 
 The planned delivery package consists of a **signed container image** plus a minimal infrastructure template covering:
 

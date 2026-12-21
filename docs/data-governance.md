@@ -50,13 +50,13 @@ Module records remain while your firm's account exists, including when a module 
 
 <a id="arch-studio-cloud-managed-single-tenant"></a>
 
-### Arch Studio for Firms (Private Pilot — Hosted)
+### Arch Studio for Firms (Private Pilot - Hosted)
 
 The hosted option for **Arch Studio for Firms** is an invitation-only private pilot of a dedicated, single-tenant Slack + firm MCP environment managed by ALPA. Storage, integrations, and document workflows are scoped during pilot planning. Project records and artifacts saved into that managed workspace reside in the firm's single-tenant environment rather than on a local machine.
 
 Inference credentials and provider terms are agreed for the pilot; OAuth for Slack and external tools does not provide Anthropic inference access. Anthropic's hosted document container (pre-built `docx`, `pdf`, `xlsx`, and `pptx` skills plus custom skills) and the Files API are potential provider capabilities for document workflows under evaluation, not generally available Arch Studio features. Before enabling such workflows, the firm must assess processing under its provider account and terms. The hosted document container has no outbound network access; external APIs and MCP connections would remain in the studio runtime. Files uploaded to or generated in the Files API should be deleted after output collection rather than treated as long-term storage. Zero Data Retention (ZDR) availability and eligibility depend on the provider's current feature terms and may restrict specific hosted container or Files API features.
 
-For **Arch Studio for Firms — Self-Hosted (BYOC)** pilots, enterprise deployment planning places the studio runtime, database, private object storage, and Secret Manager inside the firm's own cloud account or VPC under a commercial enterprise agreement. Inference and document-processing data handling depend on the chosen provider endpoint. The dated [Google Cloud and Vertex AI parity](firm-deployment.md#google-cloud-and-vertex-ai-parity) comparison is planning guidance, not a shipped adapter claim.
+For **Arch Studio for Firms - Self-Hosted (BYOC)** pilots, enterprise deployment planning places the studio runtime, database, private object storage, and Secret Manager inside the firm's own cloud account or VPC under a commercial enterprise agreement. Inference and document-processing data handling depend on the chosen provider endpoint. The dated [Google Cloud and Vertex AI parity](firm-deployment.md#google-cloud-and-vertex-ai-parity) comparison is planning guidance, not a shipped adapter claim.
 
 See [Arch Studio's privacy terms](https://architecturestudio.ai/privacy) for the full hosted terms, current storage and deletion details, export requests, account data and hosted usage-data controls.
 

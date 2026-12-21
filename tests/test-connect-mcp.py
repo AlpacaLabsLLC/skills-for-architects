@@ -98,6 +98,17 @@ class ConnectMCPContracts(unittest.TestCase):
             with self.subTest(invariant=invariant):
                 self.assertIn(invariant, text)
         self.assertNotIn('\u2014', text)
+        for invariant in ('only public self-serve edition today',
+                          'Arch Studio for Firms is an invitation-only private pilot',
+                          'Slack + firm MCP environment', 'commercial enterprise agreement',
+                          'no public self-serve Cloud signup', 'hello@alpa.llc',
+                          'Existing legacy Hosted MCP preview users should migrate to OSS',
+                          'editions.md#plugin-only-workflows-rhino'):
+            with self.subTest(invariant=invariant):
+                self.assertIn(invariant, text)
+        self.assertNotIn('editions.md#choose-one-connection', text)
+        self.assertNotIn("service's current onboarding", text)
+        self.assertNotIn('Pair this arrangement with Hosted Arch Studio (Cloud)', text)
         self.assertIn('(docs/setups.md)', (ROOT / 'README.md').read_text())
 
 

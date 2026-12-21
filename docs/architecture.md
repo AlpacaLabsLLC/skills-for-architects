@@ -36,7 +36,7 @@ Read only the policies, declarations and domain guidance required by the selecte
 Arch Studio uses the same four pillars across its deployment paths ([editions](editions.md)):
 
 - **Arch Studio OSS (Individual / Local):** Free, MIT-licensed plugin running in the architect's own local AI harness (Claude Code, Codex, Gemini CLI, Antigravity, Cursor, Claude Desktop, and Rhino 9), with a user-supplied assistant subscription. Records live in user-owned local folders. This is the only public self-serve edition today.
-- **Arch Studio for Firms (Private Pilot — Hosted or Self-Hosted):** An invitation-only Slack + firm MCP environment, either managed by ALPA as a single tenant or deployed in the firm's own cloud under a commercial enterprise agreement. Contact `hello@alpa.llc`. There is no public self-serve Cloud signup.
+- **Arch Studio for Firms (Private Pilot - Hosted or Self-Hosted):** An invitation-only Slack + firm MCP environment, either managed by ALPA as a single tenant or deployed in the firm's own cloud under a commercial enterprise agreement. Contact `hello@alpa.llc`. There is no public self-serve Cloud signup.
 
 For firm pilots, the studio runtime owns Slack and firm MCP connectivity and any persistent storage and integrations agreed for the pilot. Self-Hosted packaging is part of enterprise roadmap planning: a signed container image and minimal infrastructure template covering compute, Postgres, private object storage, Secret Manager, and outbound-only HTTPS. Slack Socket Mode requires zero inbound firewall ports.
 

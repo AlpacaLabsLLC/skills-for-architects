@@ -1,12 +1,11 @@
 # Arch Studio editions
 
-**Arch Studio OSS (Individual / Local)** is the only public self-serve edition today. **Arch Studio for Firms (Private Pilot — Hosted or Self-Hosted)** is available by invitation. These deployment paths share Arch Studio's practice guidance, but have different runtime and data boundaries.
+**Arch Studio OSS (Individual / Local)** is the only public self-serve edition today. **Arch Studio for Firms (Private Pilot - Hosted or Self-Hosted)** is available by invitation. These deployment paths share Arch Studio's practice guidance, but have different runtime and data boundaries.
 
 | Edition | Best for | Where it runs | Assistant and inference | Availability |
 |---|---|---|---|---|
 | **Arch Studio OSS (Individual / Local)** | Solo architects and technical leads | Your own local AI harness | Bring your own assistant subscription | Free, MIT-licensed plugin (`skills-for-architects`); public self-serve |
-| **Arch Studio for Firms — Hosted** | Firms piloting a shared Slack + firm MCP environment | Managed single-tenant environment hosted by ALPA | Inference and integrations agreed for the pilot | Private pilot by invitation; `hello@alpa.llc` |
-| **Arch Studio for Firms — Self-Hosted (BYOC)** | Firms requiring deployment in their own cloud | Firm's cloud account or VPC under a commercial enterprise agreement | Provider capabilities assessed during enterprise planning | Private pilot by invitation; `hello@alpa.llc` |
+| **Arch Studio for Firms (Private Pilot - Hosted or Self-Hosted)** | Firms piloting a shared Slack + firm MCP environment | Managed single-tenant environment hosted by ALPA, or the firm's own cloud (BYOC) under a commercial enterprise agreement | Inference and integrations agreed for the pilot | Private pilot by invitation; `hello@alpa.llc` |
 
 ## Arch Studio OSS (Individual / Local)
 
@@ -14,7 +13,7 @@ This repository is the free, MIT-licensed plugin for solo architects and technic
 
 All 67 skills, 7 on-demand agent definitions, hooks, and project records live in folders you own. All workspace files stay local; the plugin does not upload project records to Arch Studio. Your assistant's processing and any connectors you choose follow their providers' terms and your permissions ([data governance](data-governance.md)). Hook, agent, and connector behavior depends on the host assistant (for example, Gemini CLI and Google Antigravity install without bundled Arch Studio lifecycle hooks or the Norma MCP connection).
 
-## Arch Studio for Firms (Private Pilot — Hosted or Self-Hosted)
+## Arch Studio for Firms (Private Pilot - Hosted or Self-Hosted)
 
 Arch Studio for Firms is an invitation-only private pilot for a shared Slack + firm MCP environment. Contact `hello@alpa.llc` to discuss scope and availability. There is no public self-serve Cloud signup at `architecturestudio.ai`.
 
