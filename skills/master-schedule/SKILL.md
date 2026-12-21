@@ -1,6 +1,6 @@
 ---
 name: master-schedule
-description: "Adopt, read, reconcile or revise the project's FF&E master schedule (item and schedule records) with permanent identities and exact revision pins; preserve native workbook views and recover new artifacts."
+description: "Adopt, reconcile or revise canonical FF&E schedule records with stable identities and revision pins; not reusable product-library management."
 allowed-tools:
   - Read
   - Write

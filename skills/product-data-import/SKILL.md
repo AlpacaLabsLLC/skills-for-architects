@@ -1,6 +1,6 @@
 ---
 name: product-data-import
-description: "Normalize supplied FF&E information and record accepted document-job inputs with exact product tags and source hashes. Use for intake or corrections; reusable library saves and schedule adoption go to their record owners."
+description: "Normalize FF&E inputs into reviewed document-job evidence with product tags and source hashes; not library saves or schedule adoption."
 allowed-tools:
   - Read
   - Write

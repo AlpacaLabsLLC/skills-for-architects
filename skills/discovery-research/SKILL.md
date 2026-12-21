@@ -1,6 +1,6 @@
 ---
 name: discovery-research
-description: "Turn a research scope or question into a provenance-tracked discovery folder covering papers, open-source projects, apps and articles, with per-scope summaries and a sources.csv ledger. Use for landscape scans, tool or literature surveys and \"what exists for X\" questions; not for FF&E products, EPDs or site research, which have their own skills."
+description: "Research papers, open-source projects, apps and landscape scans with a cited source ledger; not product sourcing, EPDs, site, zoning or environmental research."
 allowed-tools:
   - Read
   - Write

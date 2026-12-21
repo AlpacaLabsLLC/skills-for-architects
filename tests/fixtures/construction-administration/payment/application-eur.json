@@ -1,0 +1,26 @@
+{
+  "certificate_no": "IC-05",
+  "period_end": "2026-05-31",
+  "currency": "EUR",
+  "received": "02/06/2026",
+  "review_days": 14,
+  "contract": {"original_sum": "480.000,00", "approved_changes": "0,00", "revised_sum": "480.000,00"},
+  "retainage": {"work_percent": "5", "cap_percent_of_contract": "5"},
+  "other_deductions": [{"label": "Advance payment recovery", "amount": "5.000,00"}],
+  "tax": {"rate_percent": "21", "amount": "9.962,40", "gross_due": "57.402,40"},
+  "stated": {
+    "total_completed_and_stored": "237.600,00",
+    "retainage": "11.880,00",
+    "earned_less_retainage": "225.720,00",
+    "previous_certificates": "173.280,00",
+    "current_payment_due": "47.440,00",
+    "balance_to_finish": "254.280,00"
+  },
+  "lines": [
+    {"item": "A", "description": "Preliminaries", "contract value": "48.000,00", "previously certified": "19.200,00", "this period": "4.800,00", "cumulative": "24.000,00", "%": "50,0"},
+    {"item": "B", "description": "Substructure", "contract value": "96.000,00", "previously certified": "96.000,00", "this period": "0,00", "cumulative": "96.000,00", "%": "100,0"},
+    {"item": "C", "description": "Superstructure", "contract value": "168.000,00", "previously certified": "67.200,00", "this period": "33.600,00", "cumulative": "100.800,00", "%": "60,0"},
+    {"item": "D", "description": "Finishes", "contract value": "120.000,00", "previously certified": "0,00", "this period": "12.000,00", "cumulative": "12.000,00", "%": "10,0"},
+    {"item": "E", "description": "Building services", "contract value": "48.000,00", "previously certified": "0,00", "this period": "4.800,00", "cumulative": "4.800,00", "%": "10,0"}
+  ]
+}

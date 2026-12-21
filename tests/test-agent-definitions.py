@@ -50,7 +50,7 @@ def validate_roles(root):
     assert '7 on-demand agent definitions' in (root / 'README.md').read_text(encoding='utf-8')
     assert not (root / 'workflows').exists()
     assert all(r['category'] != 'workflows' for r in components.values())
-    assert len([r for r in components.values() if r['category'] == 'skills']) == 69
+    assert len([r for r in components.values() if r['category'] == 'skills']) == 67
     assert 'No Codex agent registration is claimed' in guide
     assert 'Shipped 1.5.4 removed the former pack' in guide
     assert 'prose alone is not a sandbox' in guide

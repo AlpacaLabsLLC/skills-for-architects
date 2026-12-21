@@ -1,6 +1,6 @@
 ---
 name: rhino-agent-team
-description: "Run several agents on one Rhino 9 model split into one file per owner: a coordinator writes the set-out first (datum, levels, required points, minimum sizes and each owner's share of shared space), then reviews the combined model every round and sends each owner issue notes at the objects that must change, and reissues the set-out when something changes; each owner builds its part with rhino-model. Use when the user has decided to split a Rhino model across agents (separate owners, or more than one session can hold). Not for a model one agent can build alone."
+description: "Coordinate explicitly requested agents on a split Rhino 9 model with shared set-out and cross-file checks; not models one agent can build alone."
 ---
 
 # /as:rhino-agent-team

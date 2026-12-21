@@ -1,6 +1,6 @@
 ---
 name: tasklist
-description: "Maintain the canonical TASKS.csv with permanent IDs, provenance and lifecycle history; list, add, update, complete, cancel or import selected actions."
+description: "Maintain canonical TASKS.csv IDs, sources and lifecycle history; list, add, update or import confirmed actions without inferring decisions or time."
 allowed-tools:
   - Read
   - Write

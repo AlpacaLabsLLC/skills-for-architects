@@ -1,6 +1,6 @@
 ---
 name: product-cut-sheet
-description: "Create a source-faithful single-product FF&E cut sheet or spec book entry from a supplied PDF or product URL. Preserve selected identity and source limits; use ffe-spec-book for a complete FF&E book and spec-writer for Project Manual requirements."
+description: "Create one source-faithful product cut sheet from a PDF or URL; use ffe-spec-book for full books and spec-writer for design requirements."
 allowed-tools:
   - Read
   - Write

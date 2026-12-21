@@ -1,6 +1,6 @@
 ---
 name: rhino-bom
-description: "Take quantities from a Rhino model built under one parent layer with every object named by element type: a bill of quantities per layout in which every object lands in exactly one line, every line states its source, and what the model does not contain is listed with the reason. Use when the user asks for a BOM, takeoff or quantities from a Rhino model. Not for pricing, procurement or structural sizing, and a count does not validate the thing counted."
+description: "Take sourced quantities from a named Rhino model parent layer with reconciled object counts; not pricing, procurement or structural validation."
 ---
 
 # /as:rhino-bom

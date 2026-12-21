@@ -1,6 +1,6 @@
 ---
 name: nyc-dob-violations
-description: "Look up open and resolved DOB and ECB violations for any NYC building, with class, status, and penalty detail. Use when the user asks whether a building has violations, stop-work orders, or outstanding ECB penalties. NYC only; for housing-code violations use /as:nyc-hpd."
+description: "Look up NYC DOB and ECB violations, stop-work orders and penalties; use nyc-hpd for residential housing violations, complaints and registration."
 allowed-tools:
   - WebFetch
   - Write

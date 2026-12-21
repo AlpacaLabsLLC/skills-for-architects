@@ -1,6 +1,6 @@
 ---
 name: workplace-programmer
-description: "Build office space programs through guided workplace strategy: area splits, room schedules, and planned seat counts. Use to program or size a workplace; not for code occupant-load calculations."
+description: "Plan office area splits, room schedules and seat counts through workplace strategy; use occupancy-calculator for code occupant loads and egress."
 allowed-tools:
   - Read
   - Write

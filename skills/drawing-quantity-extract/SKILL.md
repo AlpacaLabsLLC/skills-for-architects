@@ -1,6 +1,6 @@
 ---
 name: drawing-quantity-extract
-description: "Extract countable FF&E or luminaire instances from supplied drawings with position-level evidence. Use for plan quantities or symbol counts; not area takeoffs, product specs or cross-source reconciliation."
+description: "Count FF&E or luminaire instances in drawings with source locators and unknowns; not area takeoffs, schedule reconciliation or adopted-record updates."
 allowed-tools:
   - Read
   - Write

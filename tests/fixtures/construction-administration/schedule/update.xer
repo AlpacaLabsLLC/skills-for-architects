@@ -1,0 +1,20 @@
+ERMHDR	19.12	2026-06-01	Project	user	User	dbxDatabaseNoName	Project Management	USD
+%T	PROJECT
+%F	proj_id	proj_short_name	last_recalc_date
+%R	100	SAMPLE-UPD	2026-06-01 00:00
+%T	CALENDAR
+%F	clndr_id	clndr_name	day_hr_cnt	week_hr_cnt
+%R	10	Standard 5 Day	8	40
+%T	TASK
+%F	task_id	proj_id	clndr_id	task_code	task_name	task_type	status_code	phys_complete_pct	total_float_hr_cnt	target_drtn_hr_cnt	cstr_type	cstr_date	act_start_date	act_end_date	early_start_date	early_end_date	target_start_date	target_end_date
+%R	1	100	10	B100	Slab on grade	TT_Task	TK_Complete	100		80			2026-05-04 08:00	2026-05-15 17:00			2026-05-04 08:00	2026-05-15 17:00
+%R	2	100	10	B110	Masonry walls	TT_Task	TK_Active	40	-40	120			2026-05-18 08:00		2026-06-01 08:00	2026-06-12 17:00	2026-05-18 08:00	2026-06-05 17:00
+%R	3	100	10	B120	Roof steel	TT_Task	TK_Active	10	-40	80			2026-05-28 08:00		2026-06-01 08:00	2026-06-26 17:00	2026-06-08 08:00	2026-06-19 17:00
+%R	4	100	10	B130	Level of effort: site supervision	TT_LOE	TK_Active	0	0	400			2026-05-04 08:00		2026-06-01 08:00	2026-07-10 17:00	2026-05-04 08:00	2026-07-10 17:00
+%R	5	100	10	B140	Weathertight	TT_FinMile	TK_NotStart	0	-40	0	CS_MEOB	2026-06-19 17:00			2026-06-26 17:00	2026-06-26 17:00	2026-06-19 17:00	2026-06-19 17:00
+%T	TASKPRED
+%F	task_pred_id	task_id	pred_task_id	proj_id	pred_proj_id	pred_type	lag_hr_cnt
+%R	1	2	1	100	100	PR_FS	0
+%R	2	3	2	100	100	PR_FS	0
+%R	3	5	3	100	100	PR_FS	0
+%E

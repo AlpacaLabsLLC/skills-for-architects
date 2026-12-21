@@ -1,6 +1,6 @@
 ---
 name: ffe-spec-book
-description: "Assemble an ordered FF&E specification book from selected product cut sheets, with every product accounted for and verified package receipts. Use for grouped sheets or a combined FF&E book; use spec-writer for Project Manual sections."
+description: "Create a complete FF&E specification book from selected products and sourced evidence; not a single cut sheet or Project Manual requirements."
 allowed-tools:
   - Read
   - Write

@@ -12,7 +12,7 @@
 - **The task list upgrade is optional.** It adds waiting, deferred and notes. The task skill shows every change first, needs a yes, keeps the original file and can undo it. **Arch Studio 1.5.4 and earlier cannot use an upgraded list,** so everyone on the project needs 1.5.5 or later before you accept it.
 - **New projects start with fewer files.** `TIME.csv`, `INVOICES.csv` and `CHANGES.csv` appear on first use. **Plugin 1.5.4 and instructions from 1.5.3 cannot log time or invoices in a new project** until 1.5.5 has created those files.
 - **Norma product search is included.** See [what it receives, how to connect it and how to turn it off](norma-index.md). If you already added Norma yourself, see [what happens](norma-index.md#if-you-already-added-norma-yourself).
-- **Seven skills are merged or retiring.** They still work in 1.5.5 and will be removed in a later release. The [CHANGELOG](../CHANGELOG.md) lists what to use instead.
+- **Seven deprecated skills are removed in 1.5.6.** They remained available in 1.5.5. The [CHANGELOG](../CHANGELOG.md) lists what to use instead.
 
 Hosted delivery is versioned separately. Check the connected service’s declared version and capability contract before applying an older-version limit; no current hosted version is asserted here.
 
@@ -21,5 +21,5 @@ Hosted delivery is versioned separately. Check the connected service’s declare
 1.5.4 removed three things, with no aliases. They are gone in 1.5.5 too:
 
 - The `norma` skill is gone: describe the task or name the skill. Norma is now a separate product index; see [Norma index](norma-index.md).
-- The `norma-support` skill is now `support` (`/as:support`).
+- Help formerly provided by `norma-support` now belongs to `start` (`/as:start`) in 1.5.6.
 - The agents (the Norma worker and seven specialists) are gone: name the skill instead. Every skill runs as before.

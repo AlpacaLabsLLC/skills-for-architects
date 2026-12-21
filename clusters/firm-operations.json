@@ -12,16 +12,12 @@
     "skill:invoice",
     "skill:skill-maker",
     "skill:learn",
-    "skill:tool-catalog",
     "studio:workspace-contract",
     "studio:studio-template",
     "tool:plugin-namespace",
     "tool:category-validation",
     "skill:start",
-    "skill:support",
-    "skill:slide-deck-generator",
-    "skill:color-palette-generator",
-    "skill:resize-images"
+    "skill:connect-mcp"
   ],
   "dependencies": [],
   "coverage": {

@@ -1,6 +1,6 @@
 ---
 name: nyc-bsa
-description: "Look up NYC BSA variances, special permits, and appeals that modify as-of-right zoning. Use for zoning relief; use zoning-analysis-nyc for base controls."
+description: "Look up NYC BSA variances, special permits and appeals for zoning relief; use zoning-analysis-nyc for base as-of-right lot controls."
 allowed-tools:
   - WebFetch
   - Write

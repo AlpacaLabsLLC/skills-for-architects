@@ -1,0 +1,85 @@
+{
+  "path": "skills/rfi-submittal/SKILL.md",
+  "responsibility": "Track contractor RFIs and submittals: turnaround deadlines, cross-references, status drift, and scope or cost changes hidden in a question.",
+  "inputs": "Supplied contractor documents and selected source scope; exact destination only for requested persistence. Load project context only when the task needs project records.",
+  "owned_records": [
+    "construction/RFI-LOG.csv",
+    "construction/SUBMITTAL-LOG.csv"
+  ],
+  "non_owned_records": [
+    "PROJECT.md",
+    "STUDIO.md",
+    "TASKS.csv",
+    "TIME.csv",
+    "INVOICES.csv",
+    "DOCUMENTS.csv",
+    "PROJECT.md#agreement and registered agreement/contract documents",
+    "ffe/items-and-schedules",
+    "product-library.csv",
+    "epd-library.csv",
+    "ffe/jobs/input-manifests",
+    "CHANGES.csv",
+    "construction/SOV.csv",
+    "construction/CERTIFICATES.csv"
+  ],
+  "delegation": "inherit-scope-target-permissions-and-evidence",
+  "modes": [
+    {
+      "mode": "answer"
+    },
+    {
+      "mode": "file-read",
+      "when": "When reading supplied contractor documents, exports and working copies of their figures.",
+      "required": [
+        "file.read"
+      ],
+      "optional": [
+        "process.run"
+      ]
+    },
+    {
+      "mode": "record-read",
+      "required": [
+        "file.read"
+      ],
+      "optional": [
+        "process.run"
+      ]
+    },
+    {
+      "mode": "record-write",
+      "required": [
+        "file.read",
+        "file.write"
+      ],
+      "optional": [
+        "process.run"
+      ]
+    },
+    {
+      "mode": "file-output",
+      "when": "For a requested report or a working copy of transcribed figures at the exact destination; the read-only checker `tools/validators/rfi_submittal_log.py` runs where a shell exists (`process.run`, optional).",
+      "required": [
+        "file.read",
+        "file.write"
+      ],
+      "optional": [
+        "process.run"
+      ]
+    },
+    {
+      "mode": "delegate"
+    }
+  ],
+  "execution": {
+    "model": "harness-native",
+    "contract": "docs/records/construction.md",
+    "operations": [
+      "context.resolve",
+      "log.check",
+      "log.append",
+      "log.set-lifecycle",
+      "rfi.draft-response"
+    ]
+  }
+}

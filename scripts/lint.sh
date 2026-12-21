@@ -405,7 +405,6 @@ nyc-hpd
 nyc-bsa
 nyc-property-report
 zoning-analysis-nyc
-zoning-envelope
 occupancy-calculator
 epd-to-spec
 site-visit-report

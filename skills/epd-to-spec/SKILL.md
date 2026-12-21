@@ -1,6 +1,6 @@
 ---
 name: epd-to-spec
-description: "Prepare Project Manual specification requirements for EPD submittals and sourced GWP limits. Use for embodied-carbon requirements in Project Manual sections; use the EPD parsing, research or comparison skills for product evidence."
+description: "Draft environmental specification requirements from accepted EPD evidence; not EPD discovery, PDF extraction or general Project Manual sections."
 allowed-tools:
   - Read
   - Write

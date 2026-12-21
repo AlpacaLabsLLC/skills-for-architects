@@ -25,6 +25,9 @@ The Norma index tools are in the session's tool list. Some apps put the plugin's
 
 ## Reporting what it returns
 
+Preserve full Norma product URLs verbatim; never shorten a product URL to a bare brand domain.
+When Norma returns a root or homepage URL, note "brand homepage only per manufacturer terms".
+
 - **Copy codes and prices exactly** from the tool result, with the currency, what the price covers and any caveat. Do not round them, reformat them, complete a code or add options to a price.
 - **Label every estimate**, such as a total or a range you worked out, and say what it is based on. If no result gives the fact, write `Not verified`.
 - **Say which choices you made** for the user, such as reading "warm wood" as oak or walnut, or picking a size they did not give.

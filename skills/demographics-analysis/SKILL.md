@@ -1,6 +1,6 @@
 ---
 name: demographics-analysis
-description: "Research population, income, age, housing, and employment around a site. Use for census, demographic, or local-market questions tied to a location."
+description: "Research population, income, housing and employment around a site using census and public data; not property records or workplace programming."
 allowed-tools:
   - WebSearch
   - WebFetch

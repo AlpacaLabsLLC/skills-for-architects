@@ -1,6 +1,6 @@
 ---
 name: rhino-thinline
-description: "Drawing conventions for black and white vector sheets from a Rhino 9 model: a line hierarchy, line styles, hatch by material on the cut faces of details, labels and leaders, detail tags, a title block, the sheet layout, a tamper-proof request record and a checked PDF. Use when the user asks for a line drawing, drawing sheet or black and white export from a Rhino model; for an axonometric, load rhino-axon, which chooses the view and loads this skill's library. Not for construction documents, coloured images or renders; line weights and hatch patterns are working conventions."
+description: "Make checked black and white vector sheets from Rhino 9 with linework, hatches and labels; use rhino-axon for axon views, not renders or CD sets."
 ---
 
 # /as:rhino-thinline

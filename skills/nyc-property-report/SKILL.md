@@ -1,6 +1,6 @@
 ---
 name: nyc-property-report
-description: "Compile NYC landmarks, DOB, ACRIS, HPD, and BSA findings into one property due-diligence report. Use for a full report; use individual NYC skills for one dataset."
+description: "Compile NYC LPC, DOB, ACRIS, HPD and BSA findings into a property due-diligence report; use individual NYC skills for a single dataset."
 allowed-tools:
   - WebFetch
   - Write

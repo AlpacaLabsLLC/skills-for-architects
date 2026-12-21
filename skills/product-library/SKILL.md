@@ -1,6 +1,6 @@
 ---
 name: product-library
-description: "Inspect or save reusable FF&E library products through reviewed, guarded transactions. Use for explicit library imports, corrections or recovery; adopted selections and workbook reconciliation belong to master-schedule."
+description: "Inspect or save reusable FF&E library products through reviewed transactions; use master-schedule for adopted selections and workbook reconciliation."
 allowed-tools:
   - Read
   - Write

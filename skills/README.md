@@ -4,7 +4,7 @@ Arch Studio skills install together in one flat catalog. The links below use `/a
 
 The [generated capability catalog](../docs/capabilities.md) provides task-first discovery for the R2 critical paths from the shared component registry. This full catalog retains every skill.
 
-Gemini CLI 0.73.0 discovers all 69 skills automatically through the root `gemini-extension.json`. Ask to use a skill by name; the extension bundles no Norma MCP or Arch Studio lifecycle hooks. See [installation](../README.md#gemini-cli).
+Arch Studio 1.5.5 was verified on Gemini CLI 0.73.0: all 69 skills were discovered automatically through the root `gemini-extension.json`; this revision has not been tested in Gemini. Ask to use a skill by name; the extension bundles no Norma MCP or Arch Studio lifecycle hooks. See [installation](../README.md#gemini-cli).
 
 ## Firm operations
 
@@ -13,6 +13,7 @@ Gemini CLI 0.73.0 discovers all 69 skills automatically through the root `gemini
 | [`/as:start`](./start) | Start page and help: what is set up, what Arch Studio can do, and how to connect or fix it |
 | [`/as:studio`](./studio) | Set up and inspect the studio and register projects |
 | [`/as:learn`](./learn) | Guided, resumable introduction to Codex and Claude Code for architects (use `$learn` on Codex) |
+| [`/as:connect-mcp`](./connect-mcp) | Connect a user-supplied MCP with local credentials and honest host verification |
 | [`/as:skill-maker`](./skill-maker) | Create or update governed studio, project or catalog skills using native host authoring |
 | [`/as:studio-feedback`](./studio-feedback) | Prepare a reviewed bug report or feature request without automatic submission |
 
@@ -27,12 +28,12 @@ Project records form a linked graph of plain files. `/as:project` is the setup a
 | [`/as:project`](./project) | Initialize a project, maintain sourced facts, and manage durable decisions |
 | [`/as:receive`](./receive) | Register supplied and authored documents in DOCUMENTS.csv with verified identity, coordinates and history |
 | [`/as:discovery-research`](./discovery-research) | Provenance-tracked discovery folder from a scope: papers, open-source projects, apps and articles, with a cited source ledger |
-| [`/as:meeting-minutes`](./meeting-minutes) | Create source-linked meeting records with explicit promotion handoffs |
-| [`/as:site-visit-report`](./site-visit-report) | Record field observations, reported information, limitations, and follow-up candidates |
+| [`/as:meeting-minutes`](./meeting-minutes) | Create source-linked meeting records with explicit promotion handoffs; optional OAC carry-forward |
+| [`/as:site-visit-report`](./site-visit-report) | Record field observations, reported information, limitations, and follow-up candidates; optional running punch list |
 | [`/as:tasklist`](./tasklist) | Maintain project tasks or an opted-in studio portfolio register |
 | [`/as:timetracker`](./timetracker) | Reconstruct activity and append only user-confirmed time |
 | [`/as:proposal`](./proposal) | Maintain project-local proposals with protected issued terms and flexible lifecycle records |
-| [`/as:agreement`](./agreement) | Maintain sourced agreement context and check work against its scope |
+| [`/as:agreement`](./agreement) | Maintain sourced agreement context, check work against its scope and flag potential Additional Services |
 | [`/as:invoice`](./invoice) | Record user-directed invoices with cap warnings and gap detection |
 
 ### Professional practice knowledge
@@ -64,6 +65,17 @@ Project records form a linked graph of plain files. `/as:project` is the setup a
 | [`/as:demographics-analysis`](./demographics-analysis) | Population, income, age, housing, and employment |
 | [`/as:site-history`](./site-history) | Neighborhood context, landmarks, activity, and planned development |
 | [`/as:zoning-analysis-nyc`](./zoning-analysis-nyc) | NYC FAR, height, setback, and use analysis, with an optional 3D view |
+
+### Construction administration
+
+Construction-phase services after the construction contract is signed. Each skill works in the registers and logs a project already has, runs a read-only checker for every figure, and records the architect's decisions without making them. Layouts and checks are in the [construction administration records](../docs/records/construction.md). `/as:site-visit-report` and `/as:meeting-minutes` (OAC mode) above belong here too.
+
+| Skill | Description |
+|-------|-------------|
+| [`/as:change-order`](./change-order) | Review contractor change quotes and keep the change register, with approval evidence and a hard flag on unapproved billing |
+| [`/as:payment-certificate`](./payment-certificate) | Verify contractor payment applications against the Schedule of Values, approved changes and prior certificates |
+| [`/as:schedule-audit`](./schedule-audit) | Audit a contractor schedule update against its baseline and turn findings into OAC questions |
+| [`/as:rfi-submittal`](./rfi-submittal) | Track RFIs and submittals: deadlines, cross-references, status drift and changes hidden in a question |
 
 ### Space programming and specifications
 
@@ -120,20 +132,6 @@ Explicitly adopted FF&E schedules use immutable item/schedule records; workbooks
 | [`/as:rhino-axon`](./rhino-axon) | The view for an axonometric sheet from a Rhino model: camera, cut-away, occlusion, details |
 | [`/as:rhino-bom`](./rhino-bom) | Quantities from a Rhino model, reconciled to the object count |
 | [`/as:rhino-agent-team`](./rhino-agent-team) | Several agents on one Rhino model: a set-out written first, one file per owner, notes in the model and a check across the files |
-
-## Merged or retiring
-
-These seven still work. They will be removed in a later release.
-
-| Skill | What to use instead |
-|-------|-------------|
-| [`/as:tool-catalog`](./tool-catalog) | Now part of `start`: ask it what Arch Studio can do. Still works |
-| [`/as:support`](./support) | Now part of `start`: ask it to help you connect or fix something. Still works |
-| [`/as:zoning-envelope`](./zoning-envelope) | Now the last step of `zoning-analysis-nyc`: the 3D view of the envelope. Still works |
-| [`/as:workplan`](./workplan) | Retiring, still works. Ask your assistant to show the steps and outputs first |
-| [`/as:slide-deck-generator`](./slide-deck-generator) | Retiring, still works. Ask your assistant for a deck in the format your office uses |
-| [`/as:color-palette-generator`](./color-palette-generator) | Retiring, still works. Ask your assistant for a palette with contrast checked |
-| [`/as:resize-images`](./resize-images) | Retiring, still works. Ask your assistant to resize the images and keep the originals |
 
 ## Individual skill documentation
 

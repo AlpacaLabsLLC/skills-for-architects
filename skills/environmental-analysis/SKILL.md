@@ -1,6 +1,6 @@
 ---
 name: environmental-analysis
-description: "Research climate, sun, flood, seismic, soil, contamination, and topography for a site. Use for environmental site analysis or hazard questions tied to a location."
+description: "Research site climate, sun, wind, flood and environmental conditions from public sources; not engineering certification or zoning analysis."
 allowed-tools:
   - WebSearch
   - WebFetch

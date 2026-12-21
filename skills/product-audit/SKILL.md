@@ -1,6 +1,6 @@
 ---
 name: product-audit
-description: "Audit a product, selection or FF&E schedule against sourced evidence and flag discrepancies, unknowns and stale specifications. Use to check product data; not to repair records, certify compliance or generate cut sheets."
+description: "Check FF&E product facts against sources and flag conflicts, unknowns and stale data; not record repair, compliance certification or cut sheets."
 allowed-tools:
   - Read
   - Write

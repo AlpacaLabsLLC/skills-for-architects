@@ -1,0 +1,5 @@
+id,subject,spec_section,drawing_ref,from,received,due,responded,status,ball_in_court,cost_impact,time_impact,change_ref,notes
+RFI-001,Confirm slab edge dimension at grid A,03 30 00,S-201,General contractor,2026-05-04,2026-05-14,2026-05-11,closed,,no,no,,
+RFI-002,Door hardware set for storage room 114,08 71 00,A-601,General contractor,2026-05-12,2026-05-22,2026-05-21,answered,General contractor,no,no,,
+RFI-003,Ceiling height conflict with duct at corridor 2,09 51 00,A-301; M-201,Mechanical subcontractor,2026-06-01,2026-06-11,,open,Architect,no,no,,
+RFI-007,Blocking and floor box locations at reception desk,06 10 00,A-501,General contractor,2026-05-15,2026-05-25,2026-05-20,closed,,yes,no,PCO-003,

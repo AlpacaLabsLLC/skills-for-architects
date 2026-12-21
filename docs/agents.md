@@ -14,7 +14,7 @@
 | [rhino-modeler](../agents/rhino-modeler.md) | Build or check one authorized Rhino modeling deliverable. Use on demand for Rhino 9 geometry and sheets, not autonomous team management. |
 | [project-records-specialist](../agents/project-records-specialist.md) | Maintain explicitly requested project records in their existing layout. Use on demand for tasks, documents and confirmed time, not always-on administration. |
 
-The canonical inventory is [corpus/components.json](../corpus/components.json): category `agents`, IDs `agent:<name>`, paths `agents/<name>.md`, execution `instructions`, and dependency IDs pointing to the owning skills. Skills total 69; the new definitions are counted separately. There is no standalone workflows category or installable workflows directory. Skill compositions and their typed handoffs remain in their owning skills; CI workflows are unrelated.
+The canonical inventory is [corpus/components.json](../corpus/components.json): category `agents`, IDs `agent:<name>`, paths `agents/<name>.md`, execution `instructions`, and dependency IDs pointing to the owning skills. Skills total 67; the new definitions are counted separately. There is no standalone workflows category or installable workflows directory. Skill compositions and their typed handoffs remain in their owning skills; CI workflows are unrelated.
 
 ## Installation and discovery
 

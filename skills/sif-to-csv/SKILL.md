@@ -1,6 +1,6 @@
 ---
 name: sif-to-csv
-description: "Parse a SIF (Standard Interchange Format) input into a readable preview and optionally append canonical product rows to the project's CSV library. Use when asked to convert or inspect SIF dealer data. For the reverse direction use /as:csv-to-sif."
+description: "Preview dealer-system SIF data and optionally append canonical product rows to a CSV library; use csv-to-sif for the reverse export direction."
 allowed-tools:
   - Read
   - Write

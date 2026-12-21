@@ -17,18 +17,18 @@
 [![Codex: plugin](https://img.shields.io/badge/Codex-plugin-blue)](https://developers.openai.com/codex/)
 [![Gemini CLI: extension](https://img.shields.io/badge/Gemini_CLI-extension-blue)](https://geminicli.com/docs/extensions/)
 [![Google Antigravity: plugin](https://img.shields.io/badge/Google_Antigravity-plugin-blue)](https://antigravity.google)
-[![skills: 69](https://img.shields.io/badge/skills-69-blue)](./skills/README.md)
+[![skills: 67](https://img.shields.io/badge/skills-67-blue)](./skills/README.md)
 [![website: architecturestudio.ai](https://img.shields.io/badge/website-architecturestudio.ai-blue)](https://architecturestudio.ai)
 [![Last commit](https://img.shields.io/github/last-commit/AlpacaLabsLLC/skills-for-architects)](https://github.com/AlpacaLabsLLC/skills-for-architects/commits/main)
 
-**Current release: 1.5.5**
+**Current release: 1.5.6**
 
 </div>
 
 Arch Studio is a framework that helps an architecture studio build its own AI practice. It helps you decide how AI is governed in your studio, which practice areas it covers, what it remembers, and which tools it uses, then carries those decisions into [Claude Code](https://code.claude.com/docs), [Codex](https://developers.openai.com/codex/), [Gemini CLI](https://geminicli.com), or [Google Antigravity](https://antigravity.google).
 
-- **Open source (individual):** Free, MIT-licensed plugin with 69 skills and local files you own, with no Arch Studio account required. [Install Arch Studio OSS](#install) in Claude Code, Codex, Gemini CLI, or Google Antigravity.
-- **Managed Cloud (teams):** Want a Slack-connected, single-tenant studio environment hosted by ALPA with persistent storage, the Norma materials index, media tools, and firm skills? Visit [architecturestudio.ai](https://architecturestudio.ai) or compare [OSS, Cloud, and Self-Hosted editions](#editions). On an individual assistant, use the OSS plugin or the hosted MCP, not both.
+- **Open source (individual)**: Free, MIT-licensed plugin with 67 skills and local files you own, with no Arch Studio account required. [Install Arch Studio OSS](#install) in Claude Code, Codex, Gemini CLI, or Google Antigravity.
+- **Managed Cloud (teams)**: Want a Slack-connected, single-tenant studio environment hosted by ALPA with persistent storage, the Norma materials index, media tools, and firm skills? Visit [architecturestudio.ai](https://architecturestudio.ai) or compare [OSS, Cloud, and Self-Hosted editions](#editions). On an individual assistant, use the OSS plugin or the hosted MCP, not both.
 
 ## Contents
 
@@ -53,7 +53,7 @@ Before a studio can trust AI with real work, it has to make a few decisions. Arc
 - **Governance: who approves what.** Adopt your own AI-use policy or start from the default one. The assistant works within it. It shows a work plan before larger jobs, offers findings to your records instead of writing them on its own, and marks building-code, zoning and specification output for professional review. The architect still signs off.
 - **Practice areas: where AI helps.** Skills are grouped by [practice area](docs/practice-clusters.md), from due diligence and programming to specifications and FF&E. Use the areas that fit your practice and ignore the rest.
 - **Memory: what the studio remembers.** Studio settings, project facts, decisions, documents, tasks and time live in plain files in folders you own, so the next session can pick up where the last one ended.
-- **Tooling: what the assistant can use.** Start with the 69 bundled skills as working references. Then write your own with `/as:skill-maker`. Your skills live in your studio or project folder, and plugin updates never overwrite them.
+- **Tooling: what the assistant can use.** Start with the 67 bundled skills as working references. Then write your own with `/as:skill-maker`. Your skills live in your studio or project folder, and plugin updates never overwrite them.
 
 Run `/as:studio` to set up the governance and memory side: your AI-use policy, naming and filing rules, units, jurisdiction and project phases. It shows exactly what it will create and writes nothing until you approve. Then register projects. From there, each request goes to the skill that owns it, within the rules you set. You can also skip setup and try a skill on a single task first.
 
@@ -70,6 +70,8 @@ On an individual assistant, use the OSS plugin or the hosted MCP, not both. Get 
 ## Commercial services
 
 Arch Studio OSS is open source under the MIT license. If your studio wants help working through these decisions, writing its own skills, moving a team to Arch Studio MCP, training, or support, email ALPA at `hello@alpa.llc`.
+
+Choose a [recommended setup](docs/setups.md): zero-CLI, CLI / IDE, or CLI with agent orchestration, on macOS or Windows.
 
 ## Install
 
@@ -99,7 +101,7 @@ gemini extensions list
 gemini skills list --all
 ```
 
-Verified on Gemini CLI 0.73.0: all 69 skills are discovered from `skills/` automatically. Ask Gemini to use the `start` skill by name; `/as:<skill>` and `$<skill>` are the other hosts’ syntax. Version 1.5.5 is skills-only on Gemini: no bundled Norma MCP connection or Arch Studio lifecycle hooks. The seven role files remain readable instructions; native execution is unverified ([agent limits](docs/agents.md)). The project, Rhino, disclaimer and daily update/telemetry hooks remain Claude Code-only.
+Skills are discovered from `skills/` automatically. This installation route was verified on Gemini CLI 0.73.0 with Arch Studio 1.5.5; this revision has not been tested in Gemini. Ask Gemini to use the `start` skill by name; `/as:<skill>` and `$<skill>` are the other hosts' syntax. The extension is skills-only on Gemini: no bundled Norma MCP connection or Arch Studio lifecycle hooks. The seven role files remain readable instructions; native execution is unverified ([agent limits](docs/agents.md)). The project, Rhino, disclaimer and daily update/telemetry hooks remain Claude Code-only.
 
 ### Google Antigravity
 
@@ -108,7 +110,7 @@ agy plugin install https://github.com/AlpacaLabsLLC/skills-for-architects
 agy plugin list
 ```
 
-Verified on Antigravity CLI 1.5.31 (`agy`): `plugin install` imports the repository through `gemini-extension.json` (`Source: gemini-cli`) into `~/.gemini/config/plugins/as`, reporting 69 skills and 7 agent definitions. Ask Antigravity to use a skill by name (such as `start`); `/as:<skill>` and `$<skill>` are Claude Code and Codex syntax. The imported plugin includes no bundled Norma MCP connection and no Arch Studio lifecycle hooks (no automatic project check, daily update check, or telemetry ping). In `agy plugin validate`, the files in `rules/` are skipped as active rules because they lack Antigravity `trigger` frontmatter (skills still reference them as files). Antigravity also truncates `skills/rhino-model/SKILL.md`, loading only the first 24,000 of 35,749 bytes, so the full `rhino-model` procedure is not loaded or verified on Antigravity. Native execution of the 7 imported agent definitions is unverified ([agent limits](docs/agents.md)). The project, Rhino, disclaimer, and daily update/telemetry hooks remain Claude Code-only.
+The 1.5.5 installation route was verified on Antigravity CLI 1.5.31 (`agy`): `plugin install` imports the repository through `gemini-extension.json` (`Source: gemini-cli`) into `~/.gemini/config/plugins/as`, reporting 69 skills and 7 agent definitions at that release. This revision contains 67 skills and 7 agent definitions and has not been tested in Antigravity. Ask Antigravity to use a skill by name (such as `start`); `/as:<skill>` and `$<skill>` are Claude Code and Codex syntax. The imported plugin includes no bundled Norma MCP connection and no Arch Studio lifecycle hooks (no automatic project check, daily update check, or telemetry ping). In `agy plugin validate`, the files in `rules/` are skipped as active rules because they lack Antigravity `trigger` frontmatter (skills still reference them as files). Antigravity also truncates `skills/rhino-model/SKILL.md`, loading only the first 24,000 of 35,975 bytes, so the full `rhino-model` procedure is not loaded or verified on Antigravity. Native execution of the 7 imported agent definitions is unverified ([agent limits](docs/agents.md)). The project, Rhino, disclaimer, and daily update/telemetry hooks remain Claude Code-only.
 
 ### Claude Desktop
 
@@ -128,122 +130,119 @@ For teams, Arch Studio Cloud is a managed deployment and the hosted MCP is conne
 
 ## The basic workflow
 
-1. **start** — Run `/as:start` to see what is included, ask about setup or help, and choose a first task.
-2. **studio** — Run `/as:studio` to record your studio's policy, conventions and projects, or skip setup and go straight to a task. Skills work either way. Describe what you need in plain words and the skill that owns it takes it; for larger jobs, ask your assistant to show the steps and outputs before starting. **workplan** still works in this release.
-3. **Research skills** — Site, zoning, property, product, and EPD skills fetch original sources and cite them. For example, **nyc-property-report** gathers landmarks, permits, violations, ownership, housing, and BSA records into one report.
-4. **Specification and presentation skills** — **spec-writer**, **epd-to-spec**, **product-cut-sheet**, **slide-deck-generator** and others prepare documents from the research. Anything regulatory is marked for professional review.
-5. **Record skills** — **project**, **receive**, **meeting-minutes**, **tasklist** and **timetracker** keep facts, documents, decisions, tasks, and time in your project folder. They offer what to save rather than writing silently, and time is logged only in amounts you confirm.
-6. **skill-maker** — When your firm repeats a procedure, run `/as:skill-maker` to turn it into a studio or project skill.
+1. **start**: Run `/as:start` to see what is included, ask about setup or help, and choose a first task.
+2. **studio**: Run `/as:studio` to record your studio's policy, conventions and projects, or skip setup and go straight to a task. Skills work either way. Describe what you need in plain words and the skill that owns it takes it; for larger jobs, ask your assistant to show the steps and outputs before starting.
+3. **Research skills**: Site, zoning, property, product, and EPD skills fetch original sources and cite them. For example, **nyc-property-report** gathers landmarks, permits, violations, ownership, housing, and BSA records into one report.
+4. **Specification skills**: **spec-writer**, **epd-to-spec**, **product-cut-sheet** and others prepare documents from the research. Anything regulatory is marked for professional review.
+5. **Record skills**: **project**, **receive**, **meeting-minutes**, **tasklist** and **timetracker** keep facts, documents, decisions, tasks, and time in your project folder. They offer what to save rather than writing silently, and time is logged only in amounts you confirm.
+6. **skill-maker**: When your firm repeats a procedure, run `/as:skill-maker` to turn it into a studio or project skill.
 
 **Already have projects?** Skills work in the layout a project has, including earlier task lists; nothing is converted unless you accept it. New projects start with `PROJECT.md`, `DOCUMENTS.csv` and `TASKS.csv`; time, invoice and change logs start on first use. `PROJECT.md` can name the official copy. In Claude Code, a session starting inside a project gets a short read-only check of recent decisions, open tasks and unregistered files. In Codex, ask the `project` skill for the check.
 
-Not sure what is available? `/as:start` answers that too; `/as:tool-catalog` still lists every skill on your host. `/as:studio` stays the place for studio administration. Optional [default preferences](skills/studio/references/assistant-preference.md) make your assistant use Arch Studio by default for architecture and project work; they need a supported target, an exact diff, and your approval.
+Not sure what is available? `/as:start` answers that too. `/as:studio` stays the place for studio administration. Optional [default preferences](skills/studio/references/assistant-preference.md) make your assistant use Arch Studio by default for architecture and project work; they need a supported target, an exact diff, and your approval.
 
 **Host syntax.** Claude Code uses `/as:<skill>`; Codex uses `$<skill>`. `as` is the plugin namespace. Use the exact name your assistant shows.
 
 ## What's inside
 
-69 skills across 9 practice clusters, 7 on-demand agent definitions, 24 tools, 6 studio templates, 5 knowledge files, 10 rules, and 6 hooks. Everything installs together. The full catalog, with inputs and outputs, is in [skills/README.md](./skills/README.md).
+67 skills across 10 practice clusters, 7 on-demand agent definitions, 29 tools, 6 studio templates, 5 knowledge files, 10 rules, and 6 hooks. Everything installs together. The full catalog, with inputs and outputs, is in [skills/README.md](./skills/README.md).
 
 ### Skills
 
 **Getting started and studio**
-- **start** — Explains what is included, helps with setup and support, and offers a first task (plugin only; with the hosted MCP, `as_connect` is the card)
-- **support** — Help with setup, access, memory, and troubleshooting
-- **studio** — Set up or open a studio and register projects
-- **tool-catalog** — Lists the skills available on your host
-- **learn** — Six-module, resumable course using a sample museum project
-- **skill-maker** — Create or update your own studio or project skills
-- **studio-feedback** — Prepare a bug report or feature request for you to review and send
+- **start**: Explains what is included, helps with setup and support, and offers a first task (plugin only; with the hosted MCP, `as_connect` is the card)
+- **studio**: Set up or open a studio and register projects
+- **learn**: Six-module, resumable course using a sample museum project
+- **skill-maker**: Create or update your own studio or project skills
+- **studio-feedback**: Prepare a bug report or feature request for you to review and send
 
 **Project records**
-- **project** — Set up a project and keep its facts and decisions
-- **receive** — File received and authored documents, keeping original filenames
-- **workplan** — Prepare a work plan before larger work starts
-- **meeting-minutes** — Minutes from notes or transcripts, decisions kept separate from discussion
-- **discovery-research** — Research papers, open-source projects, apps and articles with a source ledger and cited findings
-- **site-visit-report** — Site-visit records: what was seen, what was reported, and follow-ups
-- **tasklist** — Project or studio task list (`TASKS.csv`)
-- **timetracker** — Logs only time you confirm (`TIME.csv`)
+- **project**: Set up a project and keep its facts and decisions
+- **receive**: File received and authored documents, keeping original filenames
+- **meeting-minutes**: Minutes from notes or transcripts, decisions kept separate from discussion
+- **discovery-research**: Research papers, open-source projects, apps and articles with a source ledger and cited findings
+- **site-visit-report**: Site-visit records: what was seen, what was reported, and follow-ups
+- **tasklist**: Project or studio task list (`TASKS.csv`)
+- **timetracker**: Logs only time you confirm (`TIME.csv`)
 
 **Proposals, agreements and invoices**
-- **proposal** — Prepare and register proposals; protects terms once issued
-- **agreement** — Keep agreement scope on hand and check work against it
-- **invoice** — Append-only invoice ledger from billing facts you supply
+- **proposal**: Prepare and register proposals; protects terms once issued
+- **agreement**: Keep agreement scope on hand and check work against it
+- **invoice**: Append-only invoice ledger from billing facts you supply
+
+**Construction administration**
+- **change-order**: Contractor change quotes and the change register: checked arithmetic, approval evidence, unapproved billing flagged
+- **payment-certificate**: Contractor payment applications checked against the Schedule of Values, approved changes and prior certificates
+- **schedule-audit**: Contractor schedule update against its baseline, with plain questions for the OAC meeting
+- **rfi-submittal**: RFI and submittal logs: deadlines, cross-references, status drift and hidden changes
 
 **Professional practice**
-- **architecture-knowledge** — Plain explanations of US practice terms: phases, CD sets, AIA contracts, CSI/NCS
+- **architecture-knowledge**: Plain explanations of US practice terms: phases, CD sets, AIA contracts, CSI/NCS
 
 **NYC due diligence**
-- **nyc-landmarks** — Landmark and historic-district check (LPC)
-- **nyc-dob-permits** — DOB permits and job filings
-- **nyc-dob-violations** — DOB and ECB violations
-- **nyc-acris** — Deeds, mortgages, liens, and sales (ACRIS)
-- **nyc-hpd** — HPD violations, complaints, and registration
-- **nyc-bsa** — BSA variances and special permits
-- **nyc-property-report** — All of the above in one report
+- **nyc-landmarks**: Landmark and historic-district check (LPC)
+- **nyc-dob-permits**: DOB permits and job filings
+- **nyc-dob-violations**: DOB and ECB violations
+- **nyc-acris**: Deeds, mortgages, liens, and sales (ACRIS)
+- **nyc-hpd**: HPD violations, complaints, and registration
+- **nyc-bsa**: BSA variances and special permits
+- **nyc-property-report**: All of the above in one report
 
 **Site planning**
-- **environmental-analysis** — Climate, sun, flood, seismic, soil, and topography
-- **mobility-analysis** — Transit, walking, cycling, and airport access
-- **demographics-analysis** — Population, income, age, housing, and jobs
-- **site-history** — Neighborhood context, landmarks, and planned development
+- **environmental-analysis**: Climate, sun, flood, seismic, soil, and topography
+- **mobility-analysis**: Transit, walking, cycling, and airport access
+- **demographics-analysis**: Population, income, age, housing, and jobs
+- **site-history**: Neighborhood context, landmarks, and planned development
 
 **Zoning**
-- **zoning-analysis-nyc** — NYC FAR, height, setbacks, and uses for a lot
-- **zoning-envelope** — Interactive 3D view of the buildable envelope
+- **zoning-analysis-nyc**: NYC FAR, height, setbacks, and uses for a lot
 
 **Programming**
-- **workplace-programmer** — Office programs from headcount and work style
-- **occupancy-calculator** — Building-code occupant loads, egress, and plumbing fixtures
+- **workplace-programmer**: Office programs from headcount and work style
+- **occupancy-calculator**: Building-code occupant loads, egress, and plumbing fixtures
 
 **Specifications**
-- **spec-writer** — Project Manual sections, with review markers
-- **epd-to-spec** — EPD submittal requirements and GWP limits for a specification section
+- **spec-writer**: Project Manual sections, with review markers
+- **epd-to-spec**: EPD submittal requirements and GWP limits for a specification section
 
 **Sustainability**
-- **epd-research** — Find EPDs by material or category
-- **epd-parser** — Pull GWP and other impacts from an EPD PDF
-- **epd-compare** — Compare EPDs side by side, including LEED eligibility
+- **epd-research**: Find EPDs by material or category
+- **epd-parser**: Pull GWP and other impacts from an EPD PDF
+- **epd-compare**: Compare EPDs side by side, including LEED eligibility
 
 **FF&E and materials**
 
 The optional bundled [Norma index](./docs/norma-index.md) is a public index of furniture and other FF&E products. Connect it once, with no account or password: `claude mcp login plugin:as:norma` in Claude Code, `codex mcp login norma` in Codex. Product-research and product-match use it when connected; ffe-spec-book suggests it when an item has no product. Every skill works without it; see the guide to turn it off or handle a connection you added yourself.
 
-- **product-research** — Find products from a design brief
-- **product-match** — Find similar products from an image, name, or description
-- **product-pair** — Suggest pieces that go with a product
-- **product-url-clip** — Save a product page as evidence without adopting it
-- **product-spec-bulk-fetch** — Pull specs from a list of product URLs
-- **product-spec-pdf-parser** — Pull specs from product PDFs and price books
-- **product-data-import** — Turn product information into schedule-ready rows
-- **product-data-cleanup** — Normalize casing, dimensions, units, and materials
-- **product-enrich** — Tag products by category, color, material, and style
-- **product-image-processor** — Download, resize, and remove backgrounds from product images
-- **product-library** — Your firm's reusable product library
-- **product-audit** — Check products or a schedule against their sources
-- **product-cut-sheet** — One-product cut sheet from a PDF or URL
-- **ffe-spec-book** — Assemble cut sheets into an FF&E book
-- **master-schedule** — Adopt, revise, and reconcile the project FF&E schedule
-- **drawing-quantity-extract** — Count furniture or fixtures on supplied drawings
-- **lighting-report-extract** — Read luminaire counts and results from lighting reports
-- **schedule-quantity-reconcile** — Compare counts from drawings, reports, and schedules
-- **csv-to-sif** — Export a product CSV to dealer SIF
-- **sif-to-csv** — Read dealer SIF into a product CSV
-
-**Presentation skills (now part of Firm Operations)**
-- **slide-deck-generator** — Self-contained HTML slide decks
-- **color-palette-generator** — Color palettes with contrast checks
-- **resize-images** — Resize images for web, social, slides, and print
+- **product-research**: Find products from a design brief
+- **product-match**: Find similar products from an image, name, or description
+- **product-pair**: Suggest pieces that go with a product
+- **product-url-clip**: Save a product page as evidence without adopting it
+- **product-spec-bulk-fetch**: Pull specs from a list of product URLs
+- **product-spec-pdf-parser**: Pull specs from product PDFs and price books
+- **product-data-import**: Turn product information into schedule-ready rows
+- **product-data-cleanup**: Normalize casing, dimensions, units, and materials
+- **product-enrich**: Tag products by category, color, material, and style
+- **product-image-processor**: Download, resize, and remove backgrounds from product images
+- **product-library**: Your firm's reusable product library
+- **product-audit**: Check products or a schedule against their sources
+- **product-cut-sheet**: One-product cut sheet from a PDF or URL
+- **ffe-spec-book**: Assemble cut sheets into an FF&E book
+- **master-schedule**: Adopt, revise, and reconcile the project FF&E schedule
+- **drawing-quantity-extract**: Count furniture or fixtures on supplied drawings
+- **lighting-report-extract**: Read luminaire counts and results from lighting reports
+- **schedule-quantity-reconcile**: Compare counts from drawings, reports, and schedules
+- **csv-to-sif**: Export a product CSV to dealer SIF
+- **sif-to-csv**: Read dealer SIF into a product CSV
 
 **3D modeling (Rhino)**
-- **rhino-model** — Builds and checks massing, framing, and Grasshopper models in a live Rhino 9, from its AI panel or a connected agent
-- **rhino-setup** — Checks that Rhino 9's tools are ready, in the AI panel or a connected agent
-- **rhino-batch-image-export** — Batch-export view images (options, views, layer sets) in one display mode, each file checked against the mode
-- **rhino-thinline** — Drawing conventions for black and white vector sheets from a Rhino model, with a checked PDF
-- **rhino-axon** — The view for an axonometric sheet from a Rhino model: camera, cut-away, occlusion and details
-- **rhino-bom** — Quantities from a Rhino model, reconciled to the object count
-- **rhino-agent-team** — Several agents on one Rhino model: a set-out written first, one file per owner, notes in the model and a check across the files
+- **rhino-model**: Builds and checks massing, framing, and Grasshopper models in a live Rhino 9, from its AI panel or a connected agent
+- **rhino-setup**: Checks that Rhino 9's tools are ready, in the AI panel or a connected agent
+- **rhino-batch-image-export**: Batch-export view images (options, views, layer sets) in one display mode, each file checked against the mode
+- **rhino-thinline**: Drawing conventions for black and white vector sheets from a Rhino model, with a checked PDF
+- **rhino-axon**: The view for an axonometric sheet from a Rhino model: camera, cut-away, occlusion and details
+- **rhino-bom**: Quantities from a Rhino model, reconciled to the object count
+- **rhino-agent-team**: Several agents on one Rhino model: a set-out written first, one file per owner, notes in the model and a check across the files
 
 **Which specification skill?** A Project Manual section → **spec-writer**. Its EPD and GWP requirements → **epd-to-spec**. One product from a PDF or URL → **product-cut-sheet**. A bound FF&E book → **ffe-spec-book**.
 
@@ -320,7 +319,7 @@ More detail: [architecture](docs/architecture.md), [workspace model](docs/worksp
 
 Run `/as:studio-feedback` (Codex: `$studio-feedback`). It prepares a bug report or feature request on your machine for you to read. It opens a prefilled GitHub issue only when you choose to, and never submits it for you.
 
-For setup or access questions, ask `/as:start` (Codex: `$start`) or `/as:support`. You can also [open an issue](https://github.com/AlpacaLabsLLC/skills-for-architects/issues) directly.
+For setup or access questions, ask `/as:start` (Codex: `$start`). You can also [open an issue](https://github.com/AlpacaLabsLLC/skills-for-architects/issues) directly.
 
 ## Updating and what's new
 
@@ -333,7 +332,7 @@ Update with `claude plugin marketplace update skills-for-architects`, then `clau
 - Adds discovery research, seven on-demand specialist definitions, optional bundled Norma product search, a first-task walkthrough and a read-only project check. Existing projects keep their layout; changed facts keep one current value in `PROJECT.md` and preserve the earlier value in a decision or `FACTS-HISTORY.md`.
 - Task-list upgrades are offered only when needed and only applied if you accept. **Arch Studio 1.5.4 and earlier cannot use an upgraded task list**; everyone on that project needs 1.5.5 or later.
 - New projects create time, invoice and change logs on first use. **Plugin 1.5.4 and instructions from 1.5.3 cannot log time or invoices in a new project until 1.5.5 has created those files.** Apply compatibility limits to the connected service's declared instructions, rather than assuming a hosted release.
-- All 69 commands still work. Seven are retiring in a later release; see the [CHANGELOG](./CHANGELOG.md#retiring) for replacements.
+- Seven deprecated commands are removed in 1.5.6; see the [CHANGELOG](./CHANGELOG.md#156---2026-12-21) for replacements.
 
 ## Contributing
 

@@ -6,7 +6,6 @@
   "scope": "Project identity, sourced records, plans, tasks and confirmed time.",
   "members": [
     "skill:project",
-    "skill:workplan",
     "skill:tasklist",
     "skill:timetracker",
     "skill:meeting-minutes",

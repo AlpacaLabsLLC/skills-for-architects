@@ -1,6 +1,6 @@
 ---
 name: epd-parser
-description: "Extract GWP, life-cycle stages, certifications, and impact metrics from an EPD PDF. Use when given a declaration to parse; not to find or compare EPDs."
+description: "Extract sourced environmental metrics from EPD PDFs into structured data; not EPD search, comparative ranking or specification writing."
 allowed-tools:
   - Read
   - Write

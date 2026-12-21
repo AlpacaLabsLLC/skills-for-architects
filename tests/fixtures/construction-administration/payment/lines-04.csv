@@ -1,0 +1,11 @@
+Item No,Description of Work,Scheduled Value,From Previous Application,This Period,Materials Presently Stored,Total Completed and Stored to Date,%,Balance to Finish,Change Order
+1,General conditions,"95,000.00","38,000.00","9,500.00",0.00,"47,500.00",50,"47,500.00",
+2,Sitework and foundations,"180,000.00","180,000.00",0.00,0.00,"180,000.00",100,0.00,
+3,Structure,"310,000.00","186,000.00","77,500.00",0.00,"263,500.00",85,"46,500.00",
+4,Envelope and roofing,"215,000.00","43,000.00","43,000.00","21,500.00","107,500.00",50,"107,500.00",
+5,Interior partitions and finishes,"170,000.00",0.00,"8,500.00",0.00,"8,500.00",5,"161,500.00",
+6,Mechanical and plumbing,"150,000.00","15,000.00","22,500.00","7,500.00","45,000.00",30,"105,000.00",
+7,Electrical and lighting,"105,000.00","10,500.00","10,500.00",0.00,"21,000.00",20,"84,000.00",
+8,Closeout and commissioning,"25,000.00",0.00,0.00,0.00,0.00,0,"25,000.00",
+9,Change Order 1: rooftop screen wall,"18,450.00",0.00,"9,225.00",0.00,"9,225.00",50,"9,225.00",CO-001
+10,Change Order 2: deleted canopy lighting,"(3,200.00)",0.00,"(3,200.00)",0.00,"(3,200.00)",100,0.00,CO-002

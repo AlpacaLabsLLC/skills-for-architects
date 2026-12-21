@@ -39,11 +39,18 @@ class GeographicApplicability(unittest.TestCase):
         self.assertEqual(set(self.catalog['components']), expected)
         self.assertEqual(geo.validate(self.catalog, ROOT)['components'], len(expected))
 
+    def test_only_active_profiles_are_declared_and_implemented(self):
+        schema = json.loads((ROOT / 'schema/geographic-applicability.schema.json').read_text())
+        profiles = set(schema['properties']['components']['additionalProperties']['enum'])
+        self.assertEqual(profiles, set(geo.LIMITATIONS))
+        self.assertEqual(profiles, set(self.catalog['components'].values()))
+
     def test_catalog_is_closed_and_rejects_missing_unknown_or_unsafe_declarations(self):
         for mutate in [lambda d: d.update(grants_execution=True),
                        lambda d: d['components'].pop('skill:nyc-acris'),
                        lambda d: d['components'].update({'skill:invented': 'portable'}),
                        lambda d: d['components'].update({'skill:nyc-acris': 'worldwide'}),
+                       lambda d: d['components'].update({'skill:nyc-acris': 'input-report'}),
                        lambda d: d['references'][0].update(path='../outside')]:
             document = copy.deepcopy(self.catalog)
             mutate(document)
@@ -127,23 +134,6 @@ class GeographicApplicability(unittest.TestCase):
             self.assertEqual(result.returncode, 2)
             self.assertNotIn('PRIVATE-SITE', result.stdout + result.stderr)
 
-    def test_renderer_keeps_explicit_unknown_report_date(self):
-        request = self.request('skill:zoning-envelope', locations=[location(origin='input-report')],
-                               input_report={'locator': 'supplied.md', 'as_of': None,
-                                             'limitations': ['Date and legal applicability unknown']})
-        result = self.assess(request)
-        self.assertEqual(result['status'], 'procedure-supported')
-        self.assertEqual(result['input_report'], request['input_report'])
-
-    def test_renderer_preserves_report_context_without_revalidating_law(self):
-        request = self.request('skill:zoning-envelope', locations=[location(origin='input-report')])
-        self.assertEqual(self.assess(request)['status'], 'context-required')
-        request['input_report'] = {'locator': 'supplied-envelope.md', 'as_of': '2024-01-01',
-                                   'limitations': ['Source applicability unverified', 'Existing report approximation']}
-        result = self.assess(request)
-        self.assertEqual(result['status'], 'procedure-supported')
-        self.assertEqual(result['input_report'], request['input_report'])
-
     def test_unknown_date_location_or_execution_claims_do_not_sneak_through(self):
         for patch in [{'as_of': '2023-02-29'}, {'as_of': 'now'}, {'legal_applicability': 'verified'},
                       {'locations': [{'jurisdiction': 'New York'}]}, {'component': 'skill:invented'}]:
@@ -158,7 +148,7 @@ class GeographicApplicability(unittest.TestCase):
 
     def test_selected_docs_link_shared_gate_and_keep_flat_names(self):
         for name in ['zoning-analysis-nyc', 'occupancy-calculator', 'environmental-analysis',
-                     'mobility-analysis', 'demographics-analysis', 'site-history', 'zoning-envelope']:
+                     'mobility-analysis', 'demographics-analysis', 'site-history']:
             self.assertIn('../../docs/geographic-applicability.md', (ROOT / 'skills' / name / 'SKILL.md').read_text())
         shared = (ROOT / 'skills/nyc-property-report/pluto-resolution.md').read_text()
         self.assertIn('../../docs/geographic-applicability.md', shared)

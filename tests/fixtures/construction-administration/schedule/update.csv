@@ -1,0 +1,15 @@
+Activity ID,Activity Name,Start,Finish,Original Duration,Total Float,% Complete,Actual Start,Actual Finish,Constraint Type,Constraint Date,Predecessors,Activity Type
+A1000,Notice to proceed,2026-03-02,2026-03-02,0,0,100,2026-03-02,2026-03-02,,,,Start Milestone
+A1010,Mobilization,2026-03-02,2026-03-06,5,0,100,2026-03-02,2026-03-06,,,A1000,Task Dependent
+A1020,Excavation and foundations,2026-03-09,2026-04-10,20,0,100,2026-03-09,2026-04-10,,,A1010,Task Dependent
+A1030,Structural frame,2026-04-13,2026-06-05,30,-15,80,2026-04-13,,,,A1020,Task Dependent
+A1040,Roofing,2026-05-25,2026-06-19,15,-10,20,2026-05-25,,,,A1030,Task Dependent
+A1050,Exterior envelope,2026-06-08,2026-07-17,30,-15,0,,,,,"A1030, A1095",Task Dependent
+A1060,Mechanical and electrical rough-in,2026-06-22,2026-07-31,30,-10,0,,,,,A1040,Task Dependent
+A1070,Interior partitions,2026-07-20,2026-08-14,20,-15,0,,,,,A1050,Task Dependent
+A1080,Finishes,2026-08-17,2026-09-18,25,-15,0,,,,,"A1070, A1060",Task Dependent
+A1090,Owner furniture delivery,2026-08-24,2026-08-28,5,0,0,,,Must Finish On,2026-08-28,A1070,Task Dependent
+A1095,Temporary weather protection,2026-06-06,2026-06-13,6,3,0,,,,,,Task Dependent
+A1100,Commissioning,2026-09-21,2026-10-02,10,-15,0,,,,,A1080,Task Dependent
+A1110,Punch list,2026-10-05,2026-10-16,10,-15,0,,,,,A1100,Task Dependent
+A1120,Substantial completion,2026-10-16,2026-10-16,0,-15,0,,,Finish On or Before,2026-09-25,A1110,Finish Milestone

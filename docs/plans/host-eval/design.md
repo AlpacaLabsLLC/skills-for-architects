@@ -28,7 +28,7 @@ Windows is excluded by decision. ChatGPT is excluded because it cannot install t
 
 The strongest comparison does not compare versions.
 
-On Claude Desktop running 1.4.5, the nine patched skills and the five deliberately unpatched script-driven skills — `studio`, `project`, `master-schedule`, `skill-maker`, `resize-images` — sit in the same version, on the same surface, in the same session. The only difference between them is whether the skill declares what it needs. That isolates the patch effect without a second install.
+On Claude Desktop running 1.4.5, the nine patched skills and the five deliberately unpatched script-driven skills (`studio`, `project`, `master-schedule`, `skill-maker`, the retired image-resizing skill) sit in the same version, on the same surface, in the same session. The only difference between them is whether the skill declares what it needs. That isolates the patch effect without a second install.
 
 The version contrast runs only on `csv-to-sif` and `sif-to-csv`, where before-and-after behavior differs visibly, to confirm the within-version result reflects a real change over 1.4.4.
 

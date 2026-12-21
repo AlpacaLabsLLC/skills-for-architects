@@ -1,6 +1,6 @@
 ---
 name: invoice
-description: "Maintain an append-only project INVOICES.csv ledger from explicit billing facts and recorded lifecycle evidence; never infer charges or payment from activity or time logs."
+description: "Prepare and register project invoices from confirmed commercial evidence and amounts; not inferred time, payment receipt or sending without approval."
 allowed-tools:
   - Read
   - Write

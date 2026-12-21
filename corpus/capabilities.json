@@ -11,7 +11,7 @@
         "knowledge:sources",
         "knowledge:host-contracts"
       ],
-      "description": "Maintain sourced agreement context and scope in PROJECT.md, cite registered contracts/proposals, and record amendments without imposing a commercial workflow.",
+      "description": "Maintain sourced agreement scope and amendments in PROJECT.md from registered contracts; not proposal drafting or automatic commercial approval.",
       "hostContract": "skills/agreement/host-contract.json",
       "executionOwner": "host",
       "triggers": [
@@ -50,6 +50,14 @@
         {
           "path": "skills/agreement/templates/amendment.md",
           "when": "When the requested operation uses this owning template; resolve all placeholders from confirmed inputs."
+        },
+        {
+          "path": "corpus/sources/catalog.json",
+          "when": "Only to find the AIA B101 or A201 original for orientation; the project's executed agreement governs."
+        },
+        {
+          "path": "rules/correspondence.md",
+          "when": "Only before sending a drafted amendment or notice to the owner."
         }
       ]
     },
@@ -61,7 +69,7 @@
         "knowledge:host-contracts",
         "knowledge:sources"
       ],
-      "description": "Explain US architecture professional-practice terms, phases, deliverables, roles, delivery methods, AIA contract families, CSI documentation systems, or NCS at a high level. Use for questions such as “what is a CD set?” or “what does 50% CDs mean?”; do not use for building-code/jurisdiction, outline-spec, agreement-scope, or work-plan work.",
+      "description": "Explain US practice phases, roles, AIA contracts, CSI and NCS; not building codes, zoning, specifications or agreement scope decisions.",
       "triggers": [
         "explain this architecture practice term",
         "list original professional practice sources"
@@ -101,50 +109,126 @@
         {
           "target": "skill:spec-writer",
           "when": "When actual specification writing is requested."
-        },
-        {
-          "target": "skill:workplan",
-          "when": "When a project work plan is requested."
         }
       ],
       "hostContract": "skills/architecture-knowledge/host-contract.json"
     },
     {
-      "id": "skill:color-palette-generator",
-      "path": "skills/color-palette-generator/SKILL.md",
+      "id": "skill:change-order",
+      "path": "skills/change-order/SKILL.md",
       "execution": "instructions",
       "dependencies": [
         "knowledge:host-contracts",
-        "knowledge:sources"
+        "knowledge:sources",
+        "tool:change-orders"
       ],
-      "description": "Create an HTML color palette from a mood, description, or image, with swatches, color codes, pairings, and contrast checks. Use for color schemes or brand colors. Retiring: still works, to be removed in a later release.",
-      "hostContract": "skills/color-palette-generator/host-contract.json",
-      "executionOwner": "host",
+      "description": "Review contractor change quotes and keep the change register: checked arithmetic, approval evidence, and a hard flag on unapproved billing.",
       "triggers": [
-        "Create an HTML color palette from a mood, description, or image, with swatches, color codes, pairings, and contrast checks. Use for color schemes or brand colors. Retiring: still works, to be removed in a later release."
+        "review a contractor change order quote, PCO or COR",
+        "update the change order register or log",
+        "check whether a billed change order was approved"
       ],
       "exclusions": [
-        "No executable acquisition or unrequested canonical mutation"
+        "approve a change, sign a Change Order or decide entitlement for the owner",
+        "treat a change as approved without approver, date and signed source",
+        "convert an existing change register to another layout",
+        "record the firm's own fee invoices, which invoice owns"
       ],
       "inputs": [
-        "Supplied task and selected source scope; exact destination only for requested persistence or application work. Load project context only when the task needs project records."
+        "Contractor quote with backup, the project's existing change register or none yet, contract rates and markup limits when available, and changes listed on a contractor bill"
       ],
       "outputs": [
-        "Verified requested artifact, preserved source evidence and explicit incomplete checks"
+        "Recomputed quote with each difference, a register row with approval evidence, per-currency totals, hard flags for billed changes without recorded approval, and checks not run"
       ],
       "references": [
-        "skills/color-palette-generator/SKILL.md",
-        "skills/color-palette-generator/sample.html",
-        "corpus/sources/catalog.json",
-        "docs/workspace-model.md",
-        "docs/completion-reporting.md",
-        "skills/color-palette-generator/host-contract.json",
         "docs/host-harness-contract.md",
         "docs/host-adapters.md",
-        "corpus/host-contracts.json"
+        "corpus/host-contracts.json",
+        "docs/completion-reporting.md",
+        "skills/change-order/host-contract.json",
+        "docs/workspace-model.md",
+        "docs/records/construction.md",
+        "tools/validators/change_orders.py",
+        "tools/validators/ca_common.py"
       ],
-      "conditionalReferences": [],
-      "handoffs": []
+      "conditionalReferences": [
+        {
+          "path": "skills/project/references/context-resolution.md",
+          "when": "Only for project-bound work or a requested record change; reviewing a supplied document needs no project."
+        },
+        {
+          "path": "skills/change-order/templates/CHANGES.csv",
+          "when": "Only when starting this register in a project that has none; an existing register keeps its own layout."
+        },
+        {
+          "path": "corpus/sources/catalog.json",
+          "when": "Only to find the AIA B101 or A201 original for orientation; the project's executed agreement governs."
+        }
+      ],
+      "executionOwner": "host",
+      "handoffs": [
+        {
+          "target": "skill:payment-certificate",
+          "when": "Only when the request is to verify a contractor payment application; inherit the register and existing authorization."
+        },
+        {
+          "target": "skill:rfi-submittal",
+          "when": "Only when the change must be traced to or from an RFI or submittal log entry."
+        },
+        {
+          "target": "skill:agreement",
+          "when": "Only when the question is whether the architect's own work on the change is Basic or Additional Services."
+        }
+      ],
+      "hostContract": "skills/change-order/host-contract.json"
+    },
+    {
+      "id": "skill:connect-mcp",
+      "path": "skills/connect-mcp/SKILL.md",
+      "execution": "instructions",
+      "dependencies": [
+        "knowledge:host-contracts"
+      ],
+      "description": "Connect a user-supplied MCP server in your assistant, keep credentials local and out of git, and verify live tool discovery before use.",
+      "hostContract": "skills/connect-mcp/host-contract.json",
+      "executionOwner": "host",
+      "triggers": [
+        "Connect a user-supplied MCP server",
+        "Add my own MCP"
+      ],
+      "exclusions": [
+        "No bundled third-party servers, credential collection or unverified connection claims"
+      ],
+      "inputs": [
+        "User-supplied server documentation, endpoint or launch command, host/version, platform and configuration scope; credentials entered locally only."
+      ],
+      "outputs": [
+        "Previewed connection configuration and observed host status/tool discovery, with explicit pending checks"
+      ],
+      "references": [
+        "skills/connect-mcp/SKILL.md",
+        "skills/connect-mcp/host-contract.json",
+        "docs/host-harness-contract.md",
+        "docs/host-adapters.md",
+        "corpus/host-contracts.json",
+        "docs/workspace-model.md",
+        "docs/studio-policy.md",
+        "skills/project/references/context-resolution.md",
+        "docs/norma-index.md",
+        "docs/completion-reporting.md"
+      ],
+      "conditionalReferences": [
+        {
+          "path": "skills/skill-maker/SKILL.md",
+          "when": "Only when the user requests a thin local studio skill for the connected server."
+        }
+      ],
+      "handoffs": [
+        {
+          "target": "skill:skill-maker",
+          "when": "Only when the user requests a thin local studio skill for the connected server."
+        }
+      ]
     },
     {
       "id": "skill:csv-to-sif",
@@ -153,7 +237,7 @@
       "dependencies": [
         "knowledge:host-contracts"
       ],
-      "description": "Export a project's FF&E product-library CSV as dealer-system SIF. Use to produce a .sif file; use sif-to-csv for the reverse direction.",
+      "description": "Export an FF&E product-library CSV as dealer-system SIF; use to produce a .sif file and sif-to-csv for the reverse conversion direction.",
       "triggers": [
         "export selected product rows to verified dealer SIF"
       ],
@@ -218,7 +302,7 @@
         "knowledge:host-contracts",
         "knowledge:sources"
       ],
-      "description": "Research population, income, age, housing, and employment around a site. Use for census, demographic, or local-market questions tied to a location.",
+      "description": "Research population, income, housing and employment around a site using census and public data; not property records or workplace programming.",
       "triggers": [
         "research demographic and market evidence",
         "prepare a sourced demographic and market report"
@@ -277,7 +361,7 @@
         "knowledge:host-contracts",
         "tool:discovery-sources"
       ],
-      "description": "Turn a research scope or question into a provenance-tracked discovery folder covering papers, open-source projects, apps and articles, with per-scope summaries and a sources.csv ledger. Use for landscape scans, tool or literature surveys and \"what exists for X\" questions; not for FF&E products, EPDs or site research, which have their own skills.",
+      "description": "Research papers, open-source projects, apps and landscape scans with a cited source ledger; not product sourcing, EPDs, site, zoning or environmental research.",
       "triggers": [
         "survey papers, open-source projects, apps and articles on a topic",
         "build a provenance-tracked discovery folder for a research scope"
@@ -335,7 +419,7 @@
       "dependencies": [
         "knowledge:host-contracts"
       ],
-      "description": "Extract countable FF&E or luminaire instances from supplied drawings with position-level evidence. Use for plan quantities or symbol counts; not area takeoffs, product specs or cross-source reconciliation.",
+      "description": "Count FF&E or luminaire instances in drawings with source locators and unknowns; not area takeoffs, schedule reconciliation or adopted-record updates.",
       "triggers": [
         "count furniture symbols in this drawing",
         "extract scoped drawing quantities"
@@ -393,7 +477,7 @@
         "knowledge:host-contracts",
         "knowledge:sources"
       ],
-      "description": "Research climate, sun, flood, seismic, soil, contamination, and topography for a site. Use for environmental site analysis or hazard questions tied to a location.",
+      "description": "Research site climate, sun, wind, flood and environmental conditions from public sources; not engineering certification or zoning analysis.",
       "triggers": [
         "research climate and environmental evidence",
         "prepare a sourced climate and environmental report"
@@ -452,7 +536,7 @@
         "knowledge:host-contracts",
         "knowledge:sources"
       ],
-      "description": "Compare EPD products on normalized GWP and other impacts while checking declared units, system boundaries, and LEED eligibility. Use for side-by-side EPD comparison.",
+      "description": "Compare EPDs on compatible units, scope and lifecycle modules with gaps; not finding EPDs or writing specification requirements.",
       "triggers": [
         "compare the selected EPD products"
       ],
@@ -524,7 +608,7 @@
         "knowledge:host-contracts",
         "knowledge:sources"
       ],
-      "description": "Extract GWP, life-cycle stages, certifications, and impact metrics from an EPD PDF. Use when given a declaration to parse; not to find or compare EPDs.",
+      "description": "Extract sourced environmental metrics from EPD PDFs into structured data; not EPD search, comparative ranking or specification writing.",
       "triggers": [
         "extract the supplied EPD declaration"
       ],
@@ -592,7 +676,7 @@
         "knowledge:host-contracts",
         "knowledge:sources"
       ],
-      "description": "Search for EPDs by product category, CSI division, or material type — finds EPDs from EC3, program operator registries, and manufacturer sites. Use when the user asks to \"find EPDs for...\", locate declarations for a material, or source low-carbon product documentation.",
+      "description": "Find current product Environmental Product Declarations with verified sources and validity; not parsing PDFs or comparing lifecycle metrics.",
       "triggers": [
         "find source-verified EPD declarations"
       ],
@@ -660,7 +744,7 @@
         "knowledge:host-contracts",
         "knowledge:sources"
       ],
-      "description": "Prepare Project Manual specification requirements for EPD submittals and sourced GWP limits. Use for embodied-carbon requirements in Project Manual sections; use the EPD parsing, research or comparison skills for product evidence.",
+      "description": "Draft environmental specification requirements from accepted EPD evidence; not EPD discovery, PDF extraction or general Project Manual sections.",
       "triggers": [
         "draft source-verified EPD specification language"
       ],
@@ -736,7 +820,7 @@
       "dependencies": [
         "knowledge:host-contracts"
       ],
-      "description": "Assemble an ordered FF&E specification book from selected product cut sheets, with every product accounted for and verified package receipts. Use for grouped sheets or a combined FF&E book; use spec-writer for Project Manual sections.",
+      "description": "Create a complete FF&E specification book from selected products and sourced evidence; not a single cut sheet or Project Manual requirements.",
       "triggers": [
         "prepare these FF&E product sheets",
         "make a complete FF&E specification book",
@@ -831,7 +915,7 @@
       "dependencies": [
         "knowledge:host-contracts"
       ],
-      "description": "Maintain an append-only project INVOICES.csv ledger from explicit billing facts and recorded lifecycle evidence; never infer charges or payment from activity or time logs.",
+      "description": "Prepare and register project invoices from confirmed commercial evidence and amounts; not inferred time, payment receipt or sending without approval.",
       "hostContract": "skills/invoice/host-contract.json",
       "executionOwner": "host",
       "triggers": [
@@ -875,7 +959,7 @@
       "dependencies": [
         "knowledge:host-contracts"
       ],
-      "description": "Guided, hands-on course teaching architects how to use Codex or Claude Code — six short modules, each built around an exercise on a bundled sandbox project (a fictional Brooklyn art museum expansion). Resumable across sessions via PROGRESS.md. Use when the user runs $learn or /as:learn, says they're new to AI-assisted project work, or asks how to learn it.",
+      "description": "Teach architects Codex or Claude Code through sandbox exercises. Use when new to AI-assisted project work or asking how to learn it; not live project setup.",
       "hostContract": "skills/learn/host-contract.json",
       "executionOwner": "host",
       "triggers": [
@@ -916,7 +1000,7 @@
       "dependencies": [
         "knowledge:host-contracts"
       ],
-      "description": "Check reported lighting quantities and results in supplied simulation PDFs without adding repeated calculation surfaces. Use for scoped luminaire inventories and illuminance results; not simulation or compliance.",
+      "description": "Extract sourced lighting metrics and quantities from reports with units and locations; not lighting design or schedule reconciliation.",
       "triggers": [
         "check these lighting quantities",
         "extract DIALux room results",
@@ -974,7 +1058,7 @@
         "studio:workspace-contract",
         "skill:product-library"
       ],
-      "description": "Adopt, read, reconcile or revise the project's FF&E master schedule (item and schedule records) with permanent identities and exact revision pins; preserve native workbook views and recover new artifacts.",
+      "description": "Adopt, reconcile or revise canonical FF&E schedule records with stable identities and revision pins; not reusable product-library management.",
       "hostContract": "skills/master-schedule/host-contract.json",
       "executionOwner": "host",
       "triggers": [
@@ -1033,7 +1117,7 @@
       "dependencies": [
         "knowledge:host-contracts"
       ],
-      "description": "Turn supplied meeting notes or transcripts into sourced minutes, keeping discussion, statements, confirmed/proposed decisions and proposed actions distinct.",
+      "description": "Turn meeting notes or transcripts into sourced minutes, keeping discussion, statements, confirmed/proposed decisions and proposed actions distinct.",
       "hostContract": "skills/meeting-minutes/host-contract.json",
       "executionOwner": "host",
       "triggers": [
@@ -1049,7 +1133,24 @@
       "outputs": [
         "Requested sourced output or verified bounded native record change; explicit no-op, limitation or pending recovery when applicable"
       ],
-      "handoffs": [],
+      "handoffs": [
+        {
+          "target": "skill:rfi-submittal",
+          "when": "Only in OAC mode, to read or update RFI and submittal status from the owning logs."
+        },
+        {
+          "target": "skill:change-order",
+          "when": "Only in OAC mode, to read or update pending changes from the owning register."
+        },
+        {
+          "target": "skill:payment-certificate",
+          "when": "Only in OAC mode, to read pay-application status from the owning ledger."
+        },
+        {
+          "target": "skill:schedule-audit",
+          "when": "Only in OAC mode, to read schedule slip from the owning audit."
+        }
+      ],
       "references": [
         "docs/host-harness-contract.md",
         "docs/host-adapters.md",
@@ -1076,7 +1177,7 @@
         "knowledge:host-contracts",
         "knowledge:sources"
       ],
-      "description": "Research transit, walking, cycling, pedestrian infrastructure, and airport access for a site. Use for mobility, accessibility, or walkability questions tied to a location.",
+      "description": "Research transit, walking, cycling and airport access around a site with cited sources; not demographic research or code accessibility certification.",
       "triggers": [
         "research mobility and access evidence",
         "prepare a sourced mobility and access report"
@@ -1135,7 +1236,7 @@
         "knowledge:host-contracts",
         "knowledge:sources"
       ],
-      "description": "Look up NYC ACRIS deeds, mortgages, liens, sales, and ownership history. Use for property transactions or recorded ownership; not permits or violations.",
+      "description": "Look up NYC ACRIS deeds, mortgages, liens, sales and ownership history; use for recorded transactions, not building permits or violations.",
       "triggers": [
         "research NYC recorded-property documents evidence",
         "prepare a sourced NYC recorded-property documents report"
@@ -1196,7 +1297,7 @@
         "knowledge:host-contracts",
         "knowledge:sources"
       ],
-      "description": "Look up NYC BSA variances, special permits, and appeals that modify as-of-right zoning. Use for zoning relief; use zoning-analysis-nyc for base controls.",
+      "description": "Look up NYC BSA variances, special permits and appeals for zoning relief; use zoning-analysis-nyc for base as-of-right lot controls.",
       "triggers": [
         "research NYC BSA decisions evidence",
         "prepare a sourced NYC BSA decisions report"
@@ -1257,7 +1358,7 @@
         "knowledge:host-contracts",
         "knowledge:sources"
       ],
-      "description": "Look up NYC DOB permits and new-building, alteration, or demolition job filings. Use for filed or permitted work and renovation history; use nyc-dob-violations for violations.",
+      "description": "Look up NYC DOB permits and building, alteration or demolition filings for work history; use nyc-dob-violations for violations and penalties.",
       "triggers": [
         "research NYC building permit evidence",
         "prepare a sourced NYC building permit report"
@@ -1318,7 +1419,7 @@
         "knowledge:host-contracts",
         "knowledge:sources"
       ],
-      "description": "Look up open and resolved DOB and ECB violations for any NYC building, with class, status, and penalty detail. Use when the user asks whether a building has violations, stop-work orders, or outstanding ECB penalties. NYC only; for housing-code violations use /as:nyc-hpd.",
+      "description": "Look up NYC DOB and ECB violations, stop-work orders and penalties; use nyc-hpd for residential housing violations, complaints and registration.",
       "triggers": [
         "research NYC DOB violations evidence",
         "prepare a sourced NYC DOB violations report"
@@ -1379,7 +1480,7 @@
         "knowledge:host-contracts",
         "knowledge:sources"
       ],
-      "description": "Look up HPD violations, complaints, and building registration for NYC residential buildings. Use when the user asks about housing-code violations, tenant complaints, or HPD registration at an address. NYC only; for DOB and ECB violations use /as:nyc-dob-violations.",
+      "description": "Look up NYC HPD housing violations, tenant complaints and residential registration; use nyc-dob-violations for DOB/ECB violations and penalties.",
       "triggers": [
         "research NYC HPD housing evidence",
         "prepare a sourced NYC HPD housing report"
@@ -1440,7 +1541,7 @@
         "knowledge:host-contracts",
         "knowledge:sources"
       ],
-      "description": "Check whether a NYC building is landmarked or in a historic district using LPC data. Use when the user asks \"is this building landmarked\", whether a site sits in a historic district, or whether LPC review applies. NYC only.",
+      "description": "Check NYC LPC landmark and historic-district status and review applicability from official records; not zoning controls or permit history.",
       "triggers": [
         "research NYC landmark evidence",
         "prepare a sourced NYC landmark report"
@@ -1501,7 +1602,7 @@
         "knowledge:host-contracts",
         "knowledge:sources"
       ],
-      "description": "Compile NYC landmarks, DOB, ACRIS, HPD, and BSA findings into one property due-diligence report. Use for a full report; use individual NYC skills for one dataset.",
+      "description": "Compile NYC LPC, DOB, ACRIS, HPD and BSA findings into a property due-diligence report; use individual NYC skills for a single dataset.",
       "triggers": [
         "research combined NYC property evidence",
         "prepare a sourced combined NYC property report"
@@ -1587,7 +1688,7 @@
         "knowledge:jurisdictions",
         "knowledge:host-contracts"
       ],
-      "description": "Calculate code occupant loads by area with gross/net factors and jurisdiction checks. Use for \"how many people can this space hold,\" IBC Table 1004.5, egress inputs, or occupancy-load reports; not for workplace headcount planning.",
+      "description": "Calculate code occupant loads and egress inputs from sourced jurisdiction rules and area bases; not workplace headcount, seat or room planning.",
       "hostContract": "skills/occupancy-calculator/host-contract.json",
       "executionOwner": "host",
       "triggers": [
@@ -1625,13 +1726,87 @@
       "handoffs": []
     },
     {
+      "id": "skill:payment-certificate",
+      "path": "skills/payment-certificate/SKILL.md",
+      "execution": "instructions",
+      "dependencies": [
+        "knowledge:host-contracts",
+        "knowledge:sources",
+        "tool:payment-certificate"
+      ],
+      "description": "Verify contractor payment applications against the Schedule of Values, approved changes and prior certificates; keep the contract cost ledger.",
+      "triggers": [
+        "verify a contractor payment application, pay app or progress certificate",
+        "check a G702/G703 before certifying",
+        "update the contract cost ledger or schedule of values"
+      ],
+      "exclusions": [
+        "certify, sign, issue or pay a certificate",
+        "confirm progress from the application alone without site observation",
+        "record or total the firm's own fee invoices, which invoice owns",
+        "convert an existing pay-application workbook to another layout"
+      ],
+      "inputs": [
+        "Contract Schedule of Values, change register, prior certificate and the current application, with the contract's retainage rule, tax and review period"
+      ],
+      "outputs": [
+        "Recomputed figures beside the stated ones, hard flags for unapproved changes in the claim, overbilled lines, response deadline, cost forecast, checks not run, and a ledger row once the architect decides"
+      ],
+      "references": [
+        "docs/host-harness-contract.md",
+        "docs/host-adapters.md",
+        "corpus/host-contracts.json",
+        "docs/completion-reporting.md",
+        "skills/payment-certificate/host-contract.json",
+        "docs/workspace-model.md",
+        "docs/records/construction.md",
+        "tools/validators/payment_certificate.py",
+        "tools/validators/ca_common.py",
+        "tools/validators/change_orders.py"
+      ],
+      "conditionalReferences": [
+        {
+          "path": "skills/project/references/context-resolution.md",
+          "when": "Only for project-bound work or a requested record change; reviewing a supplied document needs no project."
+        },
+        {
+          "path": "skills/payment-certificate/templates/CERTIFICATES.csv",
+          "when": "Only when starting this register in a project that has none; an existing register keeps its own layout."
+        },
+        {
+          "path": "skills/payment-certificate/templates/SOV.csv",
+          "when": "Only when starting this register in a project that has none; an existing register keeps its own layout."
+        },
+        {
+          "path": "rules/correspondence.md",
+          "when": "Only before drafting any message to the contractor or owner."
+        },
+        {
+          "path": "corpus/sources/catalog.json",
+          "when": "Only to find the AIA B101 or A201 original for orientation; the project's executed agreement governs."
+        }
+      ],
+      "executionOwner": "host",
+      "handoffs": [
+        {
+          "target": "skill:change-order",
+          "when": "Only when a claimed change has no recorded approval or the change register needs a row; inherit evidence and authorization."
+        },
+        {
+          "target": "skill:site-visit-report",
+          "when": "Only when claimed progress needs a dated site observation to compare against."
+        }
+      ],
+      "hostContract": "skills/payment-certificate/host-contract.json"
+    },
+    {
       "id": "skill:product-audit",
       "path": "skills/product-audit/SKILL.md",
       "execution": "instructions",
       "dependencies": [
         "knowledge:host-contracts"
       ],
-      "description": "Audit a product, selection or FF&E schedule against sourced evidence and flag discrepancies, unknowns and stale specifications. Use to check product data; not to repair records, certify compliance or generate cut sheets.",
+      "description": "Check FF&E product facts against sources and flag conflicts, unknowns and stale data; not record repair, compliance certification or cut sheets.",
       "triggers": [
         "audit these product specifications",
         "compare this selected schedule with source observations"
@@ -1729,7 +1904,7 @@
       "dependencies": [
         "knowledge:host-contracts"
       ],
-      "description": "Create a source-faithful single-product FF&E cut sheet or spec book entry from a supplied PDF or product URL. Preserve selected identity and source limits; use ffe-spec-book for a complete FF&E book and spec-writer for Project Manual requirements.",
+      "description": "Create one source-faithful product cut sheet from a PDF or URL; use ffe-spec-book for full books and spec-writer for design requirements.",
       "triggers": [
         "make a product cut sheet from this PDF",
         "create a source-faithful FF&E spec book entry from this product URL",
@@ -1816,7 +1991,7 @@
       "dependencies": [
         "knowledge:host-contracts"
       ],
-      "description": "Clean a local FF&E CSV schedule by normalizing casing, dimensions, units, language, materials, and formatting. Use when asked to clean, fix, or standardize product data.",
+      "description": "Normalize casing, dimensions, units, language and materials in FF&E CSV data; not new product research or adopted schedule reconciliation.",
       "triggers": [
         "clean this FF&E CSV",
         "normalize these dimensions and units"
@@ -1883,7 +2058,7 @@
       "dependencies": [
         "knowledge:host-contracts"
       ],
-      "description": "Normalize supplied FF&E information and record accepted document-job inputs with exact product tags and source hashes. Use for intake or corrections; reusable library saves and schedule adoption go to their record owners.",
+      "description": "Normalize FF&E inputs into reviewed document-job evidence with product tags and source hashes; not library saves or schedule adoption.",
       "triggers": [
         "import these product sources",
         "prepare accepted inputs for specification sheets",
@@ -1970,7 +2145,7 @@
       "dependencies": [
         "knowledge:host-contracts"
       ],
-      "description": "Enrich FF&E schedule rows with categories, colors, materials, and style tags. Use to tag, categorize, or fill those missing fields; not to research new products.",
+      "description": "Fill categories, colors, materials and style tags in FF&E rows from evidence; not sourcing new products, cleaning formats or adopting schedules.",
       "triggers": [
         "tag these product rows",
         "fill missing categories, colors and materials"
@@ -2037,7 +2212,7 @@
         "knowledge:host-contracts",
         "skill:product-library"
       ],
-      "description": "Download, resize, and remove backgrounds from product images at scale. Use when the user asks to \"process product images\", batch-download images from the schedule, strip backgrounds, or standardize product photos.",
+      "description": "Download, resize and remove backgrounds from product images in batches; use for schedule photos, not generic image editing or product research.",
       "hostContract": "skills/product-image-processor/host-contract.json",
       "executionOwner": "host",
       "triggers": [
@@ -2097,7 +2272,7 @@
         "knowledge:host-contracts",
         "studio:workspace-contract"
       ],
-      "description": "Inspect or save reusable FF&E library products through reviewed, guarded transactions. Use for explicit library imports, corrections or recovery; adopted selections and workbook reconciliation belong to master-schedule.",
+      "description": "Inspect or save reusable FF&E library products through reviewed transactions; use master-schedule for adopted selections and workbook reconciliation.",
       "triggers": [
         "save these products to the library",
         "correct the reusable product library",
@@ -2152,7 +2327,7 @@
       "dependencies": [
         "knowledge:host-contracts"
       ],
-      "description": "Find visually or functionally similar products from an image, name, or description. Use when the user asks to \"find something like this\", match a product from a photo, or source alternates to a given item.",
+      "description": "Find visually or functionally similar products from an image, name or reference item; not complementary pairings or sourcing from a new design brief.",
       "triggers": [
         "find similar alternatives to this product",
         "compare product matches"
@@ -2226,7 +2401,7 @@
       "dependencies": [
         "knowledge:host-contracts"
       ],
-      "description": "Suggest complementary products that pair well with a given item — side tables for sofas, task lights for desks, etc. Use when the user asks \"what goes with\" a product, wants coordinating pieces, or asks to complete a furniture grouping.",
+      "description": "Suggest complementary products for an item or furniture grouping; use product-match for similar alternatives and product-research for new briefs.",
       "triggers": [
         "find complementary products for this anchor",
         "pair coordinating items"
@@ -2296,7 +2471,7 @@
       "dependencies": [
         "knowledge:host-contracts"
       ],
-      "description": "Find and compare current FF&E candidates from a design brief, with sourced purchasing facts and optional CSV-library save. Use to research or source products; not to match from an image or pair coordinating items.",
+      "description": "Source FF&E candidates from a design brief with purchasing evidence; not image matching, complementary pairings or schedule adoption.",
       "triggers": [
         "find products for this brief",
         "compare sourced furniture candidates"
@@ -2366,7 +2541,7 @@
       "dependencies": [
         "knowledge:host-contracts"
       ],
-      "description": "Extract structured FF&E product data from a list of product URLs into a schedule. Use to pull or bulk-import product-page data; not for PDF catalogs.",
+      "description": "Extract structured FF&E data from a list of product URLs into a schedule; use product-url-clip for one page and product-spec-pdf-parser for PDFs.",
       "triggers": [
         "extract specs from these product URLs",
         "bulk import these product pages"
@@ -2432,7 +2607,7 @@
       "dependencies": [
         "knowledge:host-contracts"
       ],
-      "description": "Extract sourced FF&E specifications from supplied product PDFs into reviewable structured data. Use for fact sheets, spec sheets and price books; not web-page capture, EPD extraction or automatic schedule adoption.",
+      "description": "Extract sourced FF&E facts from specification PDFs or price books; not web capture, EPD extraction, library saves or schedule adoption.",
       "triggers": [
         "extract product specifications from these PDFs",
         "read this product fact sheet",
@@ -2505,7 +2680,7 @@
       "dependencies": [
         "knowledge:host-contracts"
       ],
-      "description": "Capture one supplied product URL as auditable, unadopted FF&E evidence and inspect its retained history. Use to clip a page or review prior captures; not to save a library product or adopt a schedule item.",
+      "description": "Capture one product URL as auditable, unadopted evidence and inspect capture history; not bulk extraction, library saving or schedule adoption.",
       "triggers": [
         "clip this product URL",
         "retain this product page evidence",
@@ -2561,7 +2736,7 @@
       "dependencies": [
         "knowledge:host-contracts"
       ],
-      "description": "Initialize or inspect a project, maintain sourced current facts and record durable decisions. Use for project context or remember-this requests; other record types retain their owners.",
+      "description": "Initialize or inspect projects, maintain sourced current facts and record durable decisions; other registers and studio administration keep their owners.",
       "triggers": [
         "open this project context",
         "remember this project fact",
@@ -2639,10 +2814,6 @@
         {
           "target": "skill:studio",
           "when": "When a new project must be registered within a studio"
-        },
-        {
-          "target": "skill:workplan",
-          "when": "When a requested implementation plan needs the resolved context"
         }
       ],
       "hostContract": "skills/project/host-contract.json"
@@ -2654,7 +2825,7 @@
       "dependencies": [
         "knowledge:host-contracts"
       ],
-      "description": "Prepare and register project proposals, protect issued terms, and record explicitly evidenced commercial lifecycle changes. Sending messages is separate authorization.",
+      "description": "Prepare and register proposals, protect issued terms and record evidenced commercial changes; not agreement scope maintenance or message-send approval.",
       "hostContract": "skills/proposal/host-contract.json",
       "executionOwner": "host",
       "triggers": [
@@ -2703,7 +2874,7 @@
       "dependencies": [
         "knowledge:host-contracts"
       ],
-      "description": "Register received or authored project documents by confirmed coordinates, preserve their filenames and provenance, and find or verify registered documents. Use for filing a supplied file/package or locating documents by kind, date, source or revision.",
+      "description": "File or locate project documents by confirmed coordinates, preserving names and provenance; not extracting content or silently adopting project facts.",
       "triggers": [
         "file a received document",
         "find registered documents"
@@ -2734,39 +2905,77 @@
       "handoffs": []
     },
     {
-      "id": "skill:resize-images",
-      "path": "skills/resize-images/SKILL.md",
+      "id": "skill:rfi-submittal",
+      "path": "skills/rfi-submittal/SKILL.md",
       "execution": "instructions",
       "dependencies": [
-        "knowledge:host-contracts"
+        "knowledge:host-contracts",
+        "knowledge:sources",
+        "tool:rfi-submittal-log"
       ],
-      "description": "Batch-resize or convert a folder of images for web, social media, slides, or ARCH-size print output while preserving originals. Use for image resizing, format presets, or photo batches; not for product-image background removal. Retiring: still works, to be removed in a later release.",
-      "hostContract": "skills/resize-images/host-contract.json",
-      "executionOwner": "host",
+      "description": "Track contractor RFIs and submittals: turnaround deadlines, cross-references, status drift, and scope or cost changes hidden in a question.",
       "triggers": [
-        "Resize image batches using web, social, slide or print presets"
+        "log or answer a contractor RFI",
+        "track a shop drawing or product data submittal",
+        "list overdue RFIs and submittals"
       ],
       "exclusions": [
-        "No product record adoption, background removal or Arch Studio executable acquisition"
+        "verify contractor field dimensions, quantities, means or methods",
+        "approve a substitution or deviation through a submittal review",
+        "issue a response or change a log status without the reviewer's recorded response",
+        "answer a consultant's discipline question"
       ],
       "inputs": [
-        "Authorized folder of source images and selected nonempty preset modes"
+        "The project's existing RFI and submittal logs or none yet, the received item with its drawing and specification references, and the contract review periods"
       ],
       "outputs": [
-        "Verified derivative images and truthful per-source outcomes with preserved originals"
+        "Overdue items with days and holder, missing cross-references, status drift, hard flags for possible scope, cost or time changes, design-intent drafts for the reviewer, and checks not run"
       ],
       "references": [
-        "skills/resize-images/SKILL.md",
-        "skills/resize-images/host-contract.json",
-        "tools/transformers/resize-images-contract.md",
         "docs/host-harness-contract.md",
         "docs/host-adapters.md",
-        "docs/workspace-model.md",
+        "corpus/host-contracts.json",
         "docs/completion-reporting.md",
-        "corpus/host-contracts.json"
+        "skills/rfi-submittal/host-contract.json",
+        "docs/workspace-model.md",
+        "docs/records/construction.md",
+        "tools/validators/rfi_submittal_log.py",
+        "tools/validators/ca_common.py"
       ],
-      "conditionalReferences": [],
-      "handoffs": []
+      "conditionalReferences": [
+        {
+          "path": "skills/project/references/context-resolution.md",
+          "when": "Only for project-bound work or a requested record change; reviewing a supplied document needs no project."
+        },
+        {
+          "path": "skills/rfi-submittal/templates/RFI-LOG.csv",
+          "when": "Only when starting this register in a project that has none; an existing register keeps its own layout."
+        },
+        {
+          "path": "skills/rfi-submittal/templates/SUBMITTAL-LOG.csv",
+          "when": "Only when starting this register in a project that has none; an existing register keeps its own layout."
+        },
+        {
+          "path": "rules/correspondence.md",
+          "when": "Only before drafting any message to the contractor or owner."
+        },
+        {
+          "path": "corpus/sources/catalog.json",
+          "when": "Only to find the AIA B101 or A201 original for orientation; the project's executed agreement governs."
+        }
+      ],
+      "executionOwner": "host",
+      "handoffs": [
+        {
+          "target": "skill:change-order",
+          "when": "Only when an RFI or submittal carries a cost, time, substitution or scope change; inherit its number as the source."
+        },
+        {
+          "target": "skill:spec-writer",
+          "when": "Only when the answer requires a new or revised specification section."
+        }
+      ],
+      "hostContract": "skills/rfi-submittal/host-contract.json"
     },
     {
       "id": "skill:rhino-agent-team",
@@ -2775,7 +2984,7 @@
       "dependencies": [
         "knowledge:host-contracts"
       ],
-      "description": "Run several agents on one Rhino 9 model split into one file per owner: a coordinator writes the set-out first (datum, levels, required points, minimum sizes and each owner's share of shared space), then reviews the combined model every round and sends each owner issue notes at the objects that must change, and reissues the set-out when something changes; each owner builds its part with rhino-model. Use when the user has decided to split a Rhino model across agents (separate owners, or more than one session can hold). Not for a model one agent can build alone.",
+      "description": "Coordinate explicitly requested agents on a split Rhino 9 model with shared set-out and cross-file checks; not models one agent can build alone.",
       "hostContract": "skills/rhino-agent-team/host-contract.json",
       "executionOwner": "host",
       "triggers": [
@@ -2812,7 +3021,7 @@
       "dependencies": [
         "knowledge:host-contracts"
       ],
-      "description": "The view for an axonometric sheet from a Rhino 9 model: camera and projection, exclusions and cut-away crop, hidden-line occlusion, joint and detail-cut selection, and the building lock, handing linework and cut faces to rhino-thinline. Use when the user asks for an axonometric, axon sheet or exploded axon from a Rhino model; read rhino-thinline too, for the conventions. Not for coloured images or renders, and it never edits the model to get a view.",
+      "description": "Choose camera, cut-away and detail views for Rhino 9 axonometric sheets; hand linework to rhino-thinline, without editing the model or rendering.",
       "hostContract": "skills/rhino-axon/host-contract.json",
       "executionOwner": "host",
       "triggers": [
@@ -2853,7 +3062,7 @@
       "dependencies": [
         "knowledge:host-contracts"
       ],
-      "description": "Batch-export view images of a Rhino 9 model (options, views, layer sets) in one display mode, each file checked against the mode: a blank image, or colour in a mode that must have none, fails the batch. Sets up the display modes, views and materials the export needs. Use when the user asks for a batch of captures or viewport images of options, views or layer sets, or for images in a display mode. Not for photorealistic rendering, or black and white vector sheets, which rhino-thinline makes.",
+      "description": "Batch-export checked Rhino 9 viewport images across options, views or layer sets in one mode; not photorealistic rendering or vector drawing sheets.",
       "hostContract": "skills/rhino-batch-image-export/host-contract.json",
       "executionOwner": "host",
       "triggers": [
@@ -2888,7 +3097,7 @@
       "dependencies": [
         "knowledge:host-contracts"
       ],
-      "description": "Take quantities from a Rhino model built under one parent layer with every object named by element type: a bill of quantities per layout in which every object lands in exactly one line, every line states its source, and what the model does not contain is listed with the reason. Use when the user asks for a BOM, takeoff or quantities from a Rhino model. Not for pricing, procurement or structural sizing, and a count does not validate the thing counted.",
+      "description": "Take sourced quantities from a named Rhino model parent layer with reconciled object counts; not pricing, procurement or structural validation.",
       "hostContract": "skills/rhino-bom/host-contract.json",
       "executionOwner": "host",
       "triggers": [
@@ -2924,7 +3133,7 @@
         "knowledge:host-contracts",
         "knowledge:sources"
       ],
-      "description": "Plan, build and check architectural models in a live Rhino 9 session through Rhino's tools (the AI panel or a connected agent), from a plain-language brief. Writes the model's requirements (dimensions, clearances, code values, each with its source) into the document before building, builds by script, and checks the model against them with the requirements check before replying. Use when the user asks to model, frame, mass or parametrize geometry in Rhino. Not for rendering, structural analysis, construction documents, BIM export or editing models it did not create.",
+      "description": "Build and check architectural geometry in live Rhino 9 against recorded requirements; not rendering, structural analysis or editing others' models.",
       "hostContract": "skills/rhino-model/host-contract.json",
       "executionOwner": "host",
       "triggers": [
@@ -2974,7 +3183,7 @@
       "dependencies": [
         "knowledge:host-contracts"
       ],
-      "description": "Connect and verify Rhino 9 for the rhino cluster, from its AI panel or a connected agent: detect Rhino's tools, confirm an open document and its units, and run a one-object smoke test. Use when the user asks to connect Rhino, or when another rhino skill finds the Rhino tools missing. Guides the user; never installs or registers anything.",
+      "description": "Verify Rhino 9 tools, document and units, and guide a connection smoke test; not installing software, modeling geometry or registering plugins.",
       "hostContract": "skills/rhino-setup/host-contract.json",
       "executionOwner": "host",
       "triggers": [
@@ -3007,7 +3216,7 @@
       "dependencies": [
         "knowledge:host-contracts"
       ],
-      "description": "Drawing conventions for black and white vector sheets from a Rhino 9 model: a line hierarchy, line styles, hatch by material on the cut faces of details, labels and leaders, detail tags, a title block, the sheet layout, a tamper-proof request record and a checked PDF. Use when the user asks for a line drawing, drawing sheet or black and white export from a Rhino model; for an axonometric, load rhino-axon, which chooses the view and loads this skill's library. Not for construction documents, coloured images or renders; line weights and hatch patterns are working conventions.",
+      "description": "Make checked black and white vector sheets from Rhino 9 with linework, hatches and labels; use rhino-axon for axon views, not renders or CD sets.",
       "hostContract": "skills/rhino-thinline/host-contract.json",
       "executionOwner": "host",
       "triggers": [
@@ -3044,13 +3253,78 @@
       ]
     },
     {
+      "id": "skill:schedule-audit",
+      "path": "skills/schedule-audit/SKILL.md",
+      "execution": "instructions",
+      "dependencies": [
+        "knowledge:host-contracts",
+        "knowledge:sources",
+        "tool:schedule-audit"
+      ],
+      "description": "Audit a contractor schedule update against its baseline: slip, critical path, open ends, constraints, negative float; plain questions for OAC.",
+      "triggers": [
+        "audit or review the contractor's construction schedule update",
+        "compare a schedule update with the baseline",
+        "prepare schedule questions for the OAC meeting"
+      ],
+      "exclusions": [
+        "recalculate, edit or accept the contractor's schedule",
+        "direct sequence, means or methods",
+        "assign delay responsibility or decide a time extension",
+        "read a native .mpp file or a PDF bar chart without an exported table"
+      ],
+      "inputs": [
+        "Contractor baseline and update schedules exported as CSV, XLSX, Microsoft Project XML or Primavera XER, with the data date"
+      ],
+      "outputs": [
+        "Slip per milestone, critical-path changes, open ends, pinned dates, negative float, date anomalies and out-of-sequence progress, each with a plain question, plus checks not run"
+      ],
+      "references": [
+        "docs/host-harness-contract.md",
+        "docs/host-adapters.md",
+        "corpus/host-contracts.json",
+        "docs/completion-reporting.md",
+        "skills/schedule-audit/host-contract.json",
+        "docs/workspace-model.md",
+        "docs/records/construction.md",
+        "tools/validators/schedule_audit.py",
+        "tools/validators/ca_common.py"
+      ],
+      "conditionalReferences": [
+        {
+          "path": "skills/project/references/context-resolution.md",
+          "when": "Only for project-bound work or a requested record change; reviewing a supplied document needs no project."
+        },
+        {
+          "path": "docs/records/documents.md",
+          "when": "Only when a report is saved as a registered project document."
+        },
+        {
+          "path": "corpus/sources/catalog.json",
+          "when": "Only to find the AIA B101 or A201 original for orientation; the project's executed agreement governs."
+        }
+      ],
+      "executionOwner": "host",
+      "handoffs": [
+        {
+          "target": "skill:meeting-minutes",
+          "when": "Only when the questions are to be carried into owner-architect-contractor meeting minutes."
+        },
+        {
+          "target": "skill:change-order",
+          "when": "Only when a slip leads to a time-extension request or recovery proposal to be logged."
+        }
+      ],
+      "hostContract": "skills/schedule-audit/host-contract.json"
+    },
+    {
       "id": "skill:schedule-quantity-reconcile",
       "path": "skills/schedule-quantity-reconcile/SKILL.md",
       "execution": "instructions",
       "dependencies": [
         "knowledge:host-contracts"
       ],
-      "description": "Compare scoped quantity snapshots and explain matches, missing rows and conflicts. Use to reconcile drawing, report or schedule counts; not to extract source documents or update adopted records.",
+      "description": "Compare scoped quantity snapshots and explain matches, missing rows and conflicts; not source extraction or changes to adopted schedule records.",
       "triggers": [
         "reconcile these counts",
         "compare drawing and schedule quantities",
@@ -3109,7 +3383,7 @@
       "dependencies": [
         "knowledge:host-contracts"
       ],
-      "description": "Parse a SIF (Standard Interchange Format) input into a readable preview and optionally append canonical product rows to the project's CSV library. Use when asked to convert or inspect SIF dealer data. For the reverse direction use /as:csv-to-sif.",
+      "description": "Preview dealer-system SIF data and optionally append canonical product rows to a CSV library; use csv-to-sif for the reverse export direction.",
       "triggers": [
         "inspect or convert supplied SIF dealer data"
       ],
@@ -3174,7 +3448,7 @@
         "knowledge:host-contracts",
         "knowledge:sources"
       ],
-      "description": "Neighborhood context and history — adjacent uses, architectural character, landmarks, commercial activity, and planned development from an address. Use when the user asks about a site's history or surroundings, \"what's around this site\", neighborhood character, or nearby planned development.",
+      "description": "Research site history, surrounding uses, architectural character and planned development; not property transactions, zoning controls or demographics.",
       "triggers": [
         "research neighborhood history and context evidence",
         "prepare a sourced neighborhood history and context report"
@@ -3248,7 +3522,12 @@
       "outputs": [
         "Requested sourced output or verified bounded native record change; explicit no-op, limitation or pending recovery when applicable"
       ],
-      "handoffs": [],
+      "handoffs": [
+        {
+          "target": "skill:change-order",
+          "when": "Only when an observed deviation has a cost or time consequence to log; the report itself changes no contract."
+        }
+      ],
       "references": [
         "docs/host-harness-contract.md",
         "docs/host-adapters.md",
@@ -3268,6 +3547,10 @@
         {
           "path": "rules/professional-disclaimer.md",
           "when": "For client/authority-facing or regulated-conclusion reports when the disclaimer procedure applies."
+        },
+        {
+          "path": "corpus/sources/catalog.json",
+          "when": "Only to find the AIA B101 or A201 original for orientation; the project's executed agreement governs."
         }
       ]
     },
@@ -3278,7 +3561,7 @@
       "dependencies": [
         "knowledge:host-contracts"
       ],
-      "description": "Create or update an Arch Studio skill for Codex or Claude Code using the host's native skill maker when available, with Arch Studio governance and validation. Use when asked to create, package, adapt or revise a reusable skill.",
+      "description": "Create or revise reusable Arch Studio skills with host-native authoring and governance checks; not executing the task the new skill will describe.",
       "hostContract": "skills/skill-maker/host-contract.json",
       "executionOwner": "host",
       "triggers": [
@@ -3320,47 +3603,6 @@
       "handoffs": []
     },
     {
-      "id": "skill:slide-deck-generator",
-      "path": "skills/slide-deck-generator/SKILL.md",
-      "execution": "instructions",
-      "dependencies": [
-        "knowledge:host-contracts"
-      ],
-      "description": "Generate a self-contained HTML slide deck from a topic, outline, report, or data. Use for presentations and slide decks; not for editing PowerPoint files. Retiring: still works, to be removed in a later release.",
-      "hostContract": "skills/slide-deck-generator/host-contract.json",
-      "executionOwner": "host",
-      "triggers": [
-        "Generate a self-contained HTML slide deck from a topic, outline, report, or data. Use for presentations and slide decks; not for editing PowerPoint files. Retiring: still works, to be removed in a later release."
-      ],
-      "exclusions": [
-        "No executable acquisition or unrequested canonical mutation"
-      ],
-      "inputs": [
-        "Supplied task and selected source scope; exact destination only for requested persistence or application work. Load project context only when the task needs project records."
-      ],
-      "outputs": [
-        "Verified requested artifact, preserved source evidence and explicit incomplete checks"
-      ],
-      "references": [
-        "skills/slide-deck-generator/SKILL.md",
-        "skills/slide-deck-generator/slide-types.md",
-        "skills/slide-deck-generator/html-template.md",
-        "docs/workspace-model.md",
-        "docs/completion-reporting.md",
-        "skills/slide-deck-generator/host-contract.json",
-        "docs/host-harness-contract.md",
-        "docs/host-adapters.md",
-        "corpus/host-contracts.json"
-      ],
-      "conditionalReferences": [
-        {
-          "path": "skills/slide-deck-generator/image-handling.md",
-          "when": "Selected source images require native reading/embedding."
-        }
-      ],
-      "handoffs": []
-    },
-    {
       "id": "skill:spec-writer",
       "path": "skills/spec-writer/SKILL.md",
       "execution": "instructions",
@@ -3368,7 +3610,7 @@
         "knowledge:host-contracts",
         "knowledge:sources"
       ],
-      "description": "Prepare Project Manual specification sections from accepted project requirements using CSI MasterFormat identities, three-part sections and review flags. Use for design requirements; use product-cut-sheet for source-faithful product entries and epd-to-spec for EPD requirements.",
+      "description": "Draft Project Manual sections from accepted requirements using CSI identities and review flags; not source-faithful cut sheets or EPD-only requirements.",
       "triggers": [
         "draft the requested material specifications",
         "write sourced outline specifications"
@@ -3431,7 +3673,7 @@
       "dependencies": [
         "knowledge:host-contracts"
       ],
-      "description": "Arch Studio's start page and help: what is installed and connected, what it can do, which skills there are, and how to connect or fix it. Use for start, welcome, help, what can it do, is Arch Studio installed or working, or how do I begin. Read-only: runs no task and changes nothing.",
+      "description": "Arch Studio help: what can it do, which skills there are, how do I begin, and connection troubleshooting. Read-only; no domain task execution.",
       "triggers": [
         "start Arch Studio",
         "is Arch Studio installed",
@@ -3467,19 +3709,19 @@
           "when": "When checking whether a studio is set up above the working folder."
         },
         {
-          "path": "skills/support/references/conversation-knowledge.md",
+          "path": "skills/start/references/conversation-knowledge.md",
           "when": "Help to connect or fix Arch Studio, or access and memory questions."
         },
         {
-          "path": "skills/support/references/access-and-installation.md",
+          "path": "skills/start/references/access-and-installation.md",
           "when": "Connection, installation, sign-in or memory questions."
         },
         {
-          "path": "skills/support/references/capability-observations.md",
+          "path": "skills/start/references/capability-observations.md",
           "when": "Google, Miro or Figma capability questions."
         },
         {
-          "path": "skills/support/references/case-handoff.md",
+          "path": "skills/start/references/case-handoff.md",
           "when": "Support case context or a channel handoff."
         },
         {
@@ -3511,7 +3753,7 @@
       "dependencies": [
         "knowledge:host-contracts"
       ],
-      "description": "Open, inspect or configure an Arch Studio workspace and register projects. Use for studio administration; direct domain skills and tools-only use remain available.",
+      "description": "Inspect or configure studios, register projects and manage installed update preferences; not domain tasks, project facts or project-owned registers.",
       "triggers": [
         "open my studio",
         "set up Arch Studio",
@@ -3618,7 +3860,7 @@
       "dependencies": [
         "knowledge:host-contracts"
       ],
-      "description": "Prepare a user-reviewed Arch Studio bug report or feature request for GitHub. Use when the user runs /as:studio-feedback, says \"report a bug\", \"this skill broke\", \"send feedback\", or requests a feature. Do not use for Claude Code's native /feedback command.",
+      "description": "Prepare a reviewed Arch Studio bug report or feature request for GitHub; not the host's native feedback command or automatic issue submission.",
       "triggers": [
         "prepare an Arch Studio bug report",
         "draft a feature request"
@@ -3648,68 +3890,13 @@
       "hostContract": "skills/studio-feedback/host-contract.json"
     },
     {
-      "id": "skill:support",
-      "path": "skills/support/SKILL.md",
-      "execution": "instructions",
-      "dependencies": [
-        "knowledge:host-contracts"
-      ],
-      "description": "Help users connect Arch Studio, understand its access and memory, choose a first workflow, and troubleshoot from reported evidence. General architecture and project execution stays with its owning skill. In the installed plugin this is now part of start; this command still works.",
-      "triggers": [
-        "Install or authenticate Arch Studio",
-        "Understand a reported Arch Studio or connector failure",
-        "Explain Arch Studio support access, memory or an authorized case handoff"
-      ],
-      "exclusions": [
-        "General architecture or production project execution",
-        "Automatic email or conversation synchronization",
-        "Unverified account or firm access",
-        "File processing, diagnostics and external execution through support"
-      ],
-      "inputs": [
-        "User question and confirmed context with provenance",
-        "Actual channel, capabilities, release identity and scoped evidence"
-      ],
-      "outputs": [
-        "Evidence-bound answer and one useful next action",
-        "Text-based troubleshooting guidance and explicit evidence limitations",
-        "Authorized support handoff summary; stored or sent only with a receipt"
-      ],
-      "references": [
-        "skills/support/host-contract.json",
-        "docs/host-harness-contract.md",
-        "docs/host-adapters.md",
-        "docs/completion-reporting.md",
-        "corpus/host-contracts.json",
-        "skills/support/references/conversation-knowledge.md",
-        "skills/support/SKILL.md"
-      ],
-      "conditionalReferences": [
-        {
-          "path": "skills/support/references/access-and-installation.md",
-          "when": "Connection, runner, release acquisition or memory questions."
-        },
-        {
-          "path": "skills/support/references/capability-observations.md",
-          "when": "Google, Miro or Figma capability questions."
-        },
-        {
-          "path": "skills/support/references/case-handoff.md",
-          "when": "Protected email case context or a channel handoff."
-        }
-      ],
-      "hostContract": "skills/support/host-contract.json",
-      "executionOwner": "host",
-      "handoffs": []
-    },
-    {
       "id": "skill:tasklist",
       "path": "skills/tasklist/SKILL.md",
       "execution": "instructions",
       "dependencies": [
         "knowledge:host-contracts"
       ],
-      "description": "Maintain the canonical TASKS.csv with permanent IDs, provenance and lifecycle history; list, add, update, complete, cancel or import selected actions.",
+      "description": "Maintain canonical TASKS.csv IDs, sources and lifecycle history; list, add, update or import confirmed actions without inferring decisions or time.",
       "triggers": [
         "list project tasks",
         "add or update a task",
@@ -3760,7 +3947,7 @@
       "dependencies": [
         "knowledge:host-contracts"
       ],
-      "description": "Reconstruct evidence-based work descriptions and append user-confirmed durations to TIME.csv. Use for time logging and corrections; never infer hours or billing from activity.",
+      "description": "Append confirmed durations and evidence-based work descriptions to TIME.csv; use for time logging or correction, never inferred hours or billing.",
       "hostContract": "skills/timetracker/host-contract.json",
       "executionOwner": "host",
       "triggers": [
@@ -3796,63 +3983,13 @@
       ]
     },
     {
-      "id": "skill:tool-catalog",
-      "path": "skills/tool-catalog/SKILL.md",
-      "execution": "instructions",
-      "dependencies": [
-        "knowledge:host-contracts"
-      ],
-      "description": "List the available Arch Studio skills and commands. Now part of start, which answers the same questions; this command still works.",
-      "triggers": [
-        "show Arch Studio help",
-        "what skills are available"
-      ],
-      "exclusions": [
-        "activate workflows from a directory listing",
-        "infer installed tools or file access",
-        "perform setup or record changes to answer help"
-      ],
-      "inputs": [
-        "Requested capability scope and actual host-discovered entry points"
-      ],
-      "outputs": [
-        "Focused directory and useful next actions with actual capability limits"
-      ],
-      "references": [
-        "docs/host-harness-contract.md",
-        "docs/host-adapters.md",
-        "corpus/host-contracts.json",
-        "docs/completion-reporting.md",
-        "skills/tool-catalog/host-contract.json",
-        "skills/tool-catalog/SKILL.md",
-        "corpus/components.json",
-        "docs/practice-clusters.md",
-        "rules/moments.md",
-        "docs/source-integration-contracts.md"
-      ],
-      "conditionalReferences": [
-        {
-          "path": "corpus/sources/catalog.json",
-          "when": "Only when listing external-source directories by geography/topic."
-        }
-      ],
-      "executionOwner": "host",
-      "handoffs": [
-        {
-          "target": "skill:start",
-          "when": "In the installed plugin, for help beyond a directory answer, such as connecting or fixing Arch Studio."
-        }
-      ],
-      "hostContract": "skills/tool-catalog/host-contract.json"
-    },
-    {
       "id": "skill:workplace-programmer",
       "path": "skills/workplace-programmer/SKILL.md",
       "execution": "instructions",
       "dependencies": [
         "knowledge:host-contracts"
       ],
-      "description": "Build office space programs through guided workplace strategy: area splits, room schedules, and planned seat counts. Use to program or size a workplace; not for code occupant-load calculations.",
+      "description": "Plan office area splits, room schedules and seat counts through workplace strategy; use occupancy-calculator for code occupant loads and egress.",
       "hostContract": "skills/workplace-programmer/host-contract.json",
       "executionOwner": "host",
       "triggers": [
@@ -3890,65 +4027,6 @@
       "handoffs": []
     },
     {
-      "id": "skill:workplan",
-      "path": "skills/workplan/SKILL.md",
-      "execution": "instructions",
-      "dependencies": [
-        "knowledge:sources",
-        "knowledge:host-contracts"
-      ],
-      "description": "Prepare a proportionate work plan with outcomes, steps, dependencies and acceptance evidence. Use to plan substantial work or coordinate an approved team; a request for only a work plan does not authorize implementation. Retiring: still works, to be removed in a later release.",
-      "triggers": [
-        "plan this implementation",
-        "scope and sequence this work",
-        "prepare a delivery work plan"
-      ],
-      "exclusions": [
-        "draw a floor or site plan",
-        "perform the implementation",
-        "make a zoning or code determination"
-      ],
-      "inputs": [
-        "Requested outcome, source context, constraints and known decisions"
-      ],
-      "outputs": [
-        "A reviewable work plan with dependencies, responsibilities, acceptance checks and unresolved questions"
-      ],
-      "references": [
-        "docs/host-harness-contract.md",
-        "docs/host-adapters.md",
-        "corpus/host-contracts.json",
-        "skills/workplan/host-contract.json",
-        "docs/workspace-model.md",
-        "docs/records/documents.md",
-        "skills/project/references/context-resolution.md",
-        "docs/completion-reporting.md",
-        "schema/documents.schema.json"
-      ],
-      "conditionalReferences": [
-        {
-          "path": "skills/workplan/templates/plan.md",
-          "when": "When the requested operation uses this owning template; resolve all placeholders from confirmed inputs."
-        },
-        {
-          "path": "rules/professional-disclaimer.md",
-          "when": "Prepare a plan for a client or authority, or include regulated findings."
-        }
-      ],
-      "executionOwner": "host",
-      "handoffs": [
-        {
-          "target": "skill:project",
-          "when": "When sourced project facts or decisions require their own record update"
-        },
-        {
-          "target": "skill:tasklist",
-          "when": "Only when the user requests task-register changes from the plan"
-        }
-      ],
-      "hostContract": "skills/workplan/host-contract.json"
-    },
-    {
       "id": "skill:zoning-analysis-nyc",
       "path": "skills/zoning-analysis-nyc/SKILL.md",
       "execution": "instructions",
@@ -3957,7 +4035,7 @@
         "knowledge:jurisdictions",
         "knowledge:host-contracts"
       ],
-      "description": "Analyze NYC lot zoning, FAR, height, setbacks, uses, and buildable envelope from PLUTO and the Zoning Resolution, with an optional 3D view of the envelope. Use for \"what can I build\" or to see buildable massing in 3D; use nyc-bsa for relief.",
+      "description": "Analyze NYC as-of-right lot uses, FAR, height and setbacks with an optional 3D envelope view; use nyc-bsa for variances, special permits and relief.",
       "hostContract": "skills/zoning-analysis-nyc/host-contract.json",
       "executionOwner": "host",
       "triggers": [
@@ -3996,45 +4074,6 @@
           "when": "The user accepts or requests the 3D envelope view."
         }
       ],
-      "handoffs": []
-    },
-    {
-      "id": "skill:zoning-envelope",
-      "path": "skills/zoning-envelope/SKILL.md",
-      "execution": "instructions",
-      "dependencies": [
-        "skill:zoning-analysis-nyc",
-        "knowledge:host-contracts"
-      ],
-      "description": "Draw an interactive 3D zoning envelope from an existing zoning analysis report. Now the last step of zoning-analysis-nyc; this command still works. Requires a zoning analysis report as input.",
-      "hostContract": "skills/zoning-envelope/host-contract.json",
-      "executionOwner": "host",
-      "triggers": [
-        "Draw an interactive 3D zoning envelope from an existing zoning analysis report. Now the last step of zoning-analysis-nyc; this command still works. Requires a zoning analysis report as input."
-      ],
-      "exclusions": [
-        "No executable acquisition or unrequested canonical mutation"
-      ],
-      "inputs": [
-        "Supplied task and selected source scope; exact destination only for requested persistence or application work. Load project context only when the task needs project records."
-      ],
-      "outputs": [
-        "Verified requested artifact, preserved source evidence and explicit incomplete checks"
-      ],
-      "references": [
-        "skills/zoning-envelope/SKILL.md",
-        "skills/zoning-analysis-nyc/references/envelope-view.md",
-        "docs/geographic-applicability.md",
-        "corpus/geographic-applicability.json",
-        "rules/professional-disclaimer.md",
-        "docs/workspace-model.md",
-        "docs/completion-reporting.md",
-        "skills/zoning-envelope/host-contract.json",
-        "docs/host-harness-contract.md",
-        "docs/host-adapters.md",
-        "corpus/host-contracts.json"
-      ],
-      "conditionalReferences": [],
       "handoffs": []
     }
   ]

@@ -1,6 +1,6 @@
 ---
 name: product-data-cleanup
-description: "Clean a local FF&E CSV schedule by normalizing casing, dimensions, units, language, materials, and formatting. Use when asked to clean, fix, or standardize product data."
+description: "Normalize casing, dimensions, units, language and materials in FF&E CSV data; not new product research or adopted schedule reconciliation."
 allowed-tools:
   - Read
   - Write

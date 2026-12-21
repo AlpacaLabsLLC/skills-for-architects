@@ -2624,9 +2624,7 @@
       "access": "unknown",
       "adapter": null,
       "identity": null,
-      "existing_skills": [
-        "color-palette-generator"
-      ],
+      "existing_skills": [],
       "topics": [
         "accessibility",
         "color-contrast"

@@ -1,0 +1,7 @@
+id,description,status,source,document_ids,date,notes,kind,contractor_ref,currency,amount,time_days,approved_by,approved_date,approval_source,certified_in,paid_date
+CO-001,Added rooftop screen wall,approved,Owner request at OAC meeting 6,D0041,2026-04-14,,co,COR-011,USD,18450.00,5,Owner representative,2026-05-06,D0041 signed Change Order 1,,
+CO-002,Credit for deleted canopy lighting,approved,Owner request,D0044,2026-04-21,,co,COR-012,USD,-3200.00,0,Owner representative,2026-05-06,D0044 signed Change Order 2,,
+PCO-003,Blocking and floor boxes at reception desk,proposed,RFI-007,,2026-05-20,Quote under review,pco,COR-014,USD,7584.19,,,,,,
+ASI-004,Clarify tile pattern at entry vestibule,approved,Architect,D0047,2026-05-12,No cost or time,asi,,,,0,Project architect,2026-05-12,D0047 ASI 4,,
+CCD-005,Underpin existing footing at grid C4,approved,Unforeseen condition,D0052,2026-05-26,Price to be agreed,ccd,COR-015,USD,12000.00,,Owner representative and project architect,2026-05-27,D0052 signed directive,,
+PCO-006,Upgrade lobby flooring,rejected,Contractor proposal,,2026-05-11,Owner declined,pco,COR-013,USD,4100.00,,,,,,

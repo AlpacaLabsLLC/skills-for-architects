@@ -136,7 +136,7 @@ class Contracts(unittest.TestCase):
     def test_write_modes_cannot_downgrade_effect_or_permission(self):
         cases = [('skill:master-schedule', 'workbook-edit'), ('skill:project', 'record-write'),
                  ('skill:csv-to-sif', 'file-output'), ('skill:ffe-spec-book', 'render'),
-                 ('skill:resize-images', 'image-transform'), ('skill:studio-feedback', 'external-open'),
+                 ('skill:studio-feedback', 'external-open'),
                  ('skill:rhino-model', 'model-edit')]
         for component, mode in cases:
             for patch in [{'effects': []}, {'effects': ['none']}, {'permission': 'read-within-scope'},
@@ -258,12 +258,12 @@ class Contracts(unittest.TestCase):
                     host.validate(document, ROOT)
 
     def test_native_procedure_can_omit_registered_operations_without_record_authority(self):
-        native = {'model': 'harness-native', 'contract': 'skills/tool-catalog/SKILL.md', 'operations': []}
-        self.document['components']['skill:tool-catalog']['execution'] = native
+        native = {'model': 'harness-native', 'contract': 'skills/start/SKILL.md', 'operations': []}
+        self.document['components']['skill:start']['execution'] = native
         host.validate(self.document, ROOT)
         for mode in ('record-read', 'record-write'):
             document = copy.deepcopy(self.document)
-            document['components']['skill:tool-catalog']['modes'].append({'mode': mode})
+            document['components']['skill:start']['modes'].append({'mode': mode})
             with self.subTest(mode=mode), self.assertRaisesRegex(ValueError, 'record modes require'):
                 host.validate(document, ROOT)
 

@@ -88,7 +88,7 @@ The plugin currently has a short, uncited terminology rule and isolated domain k
 - AE3. **Is 50% CD an AIA phase?** The answer identifies it as a common firm, client, or project milestone within Construction Documents rather than a universal B101 phase.
 - AE4. **Which AIA contract should I sign?** The answer may explain public family relationships and document purposes but does not select a form, interpret a clause, or give legal advice.
 - AE5. **What is MasterFormat?** The answer describes its role as a CSI classification system, cites the current public overview, states the referenced version or review date, and does not reproduce the number-and-title list.
-- AE6. **Plan a 50% CD submission.** `studio` routes the task to `workplan`; the work-plan skill may use the knowledge layer to clarify the milestone but remains the owner of the plan.
+- AE6. **Plan a 50% CD submission.** `studio` routes the task to the assistant's plan mode; the assistant may use the knowledge layer to clarify the milestone.
 
 ### Scope Boundaries
 
@@ -137,7 +137,7 @@ The plugin currently has a short, uncited terminology rule and isolated domain k
 - KTD6. **Start with a curated core.** Cover B101 and A201 as anchors, the common A/B/C/G series purposes, their principal relationship edges, and the common delivery methods. Do not enumerate the complete AIA forms library.
 - KTD7. **Use explicit authority precedence.** For a contextual task, the governing project agreement controls first, then confirmed firm standards, then the bundled national baseline, then industry shorthand. The lookup skill explains this order but never interprets the governing agreement.
 - KTD8. **Treat CSI as edition-aware licensed context.** The corpus records MasterFormat 2026 as current at the review date but contains no number/title database. For compatibility, the current spec-writer retains its limited 2020 mapping, the formatting rule names the same basis, and generated specifications disclose that basis and require verification against the project's licensed edition. SectionFormat's three-part organization remains a separate concept and is not assigned a MasterFormat edition.
-- KTD9. **Preserve one-way skill ownership.** `studio` routes general terminology to the lookup skill. `workplan`, `agreement`, and `spec-writer` may consult the corpus for foundational context. `architecture-knowledge` never invokes those skills, reads their project records, or returns workflow authority.
+- KTD9. **Preserve one-way skill ownership.** `studio` routes general terminology to the lookup skill. The assistant's plan mode, `agreement`, and `spec-writer` may consult the corpus for foundational context. `architecture-knowledge` never invokes those skills, reads their project records, or returns workflow authority.
 - KTD10. **Keep one semantic owner.** `skills/architecture-knowledge/` owns factual definitions and source records. `rules/terminology.md` remains style and first-use guidance and links to the corpus rather than duplicating phase, role, contract, or documentation definitions.
 - KTD11. **Derive release inventory at integration time.** The open Austin contribution changes the expected skill/agent totals if it lands first. Tests and audit metrics must reflect the actual final tree, not a count embedded in this plan.
 
@@ -257,7 +257,7 @@ Establish the source and entity contract first. Add the initial corpus against t
   2. Resolve terms and aliases to the smallest relevant entries instead of loading the complete corpus.
   3. Require answers to lead with meaning, distinguish adjacent concepts, state project/contract qualifications, and end with source links.
   4. Define safe handoffs for contract selection, clause interpretation, code questions, and specification generation.
-- **Patterns to follow:** Harness compatibility note in every existing `skills/*/SKILL.md`; focused read-only behavior in `skills/tool-catalog/SKILL.md`; hard boundaries in `skills/agreement/SKILL.md`.
+- **Patterns to follow:** Harness compatibility note in every existing `skills/*/SKILL.md`; focused read-only behavior in `skills/start/SKILL.md`; hard boundaries in `skills/agreement/SKILL.md`.
 - **Test scenarios:**
   - Direct invocation works under `/as:architecture-knowledge` and `$architecture-knowledge` with the same corpus.
   - Invocation outside a workspace leaves the filesystem unchanged.
@@ -274,7 +274,7 @@ Establish the source and entity contract first. Add the initial corpus against t
 - **Dependencies:** U3.
 - **Files:**
   - Modify `skills/studio/SKILL.md`.
-  - Modify `skills/workplan/SKILL.md`.
+  - Apply conditional agreement checks when the assistant plans work.
   - Modify `skills/agreement/SKILL.md`.
   - Modify `skills/spec-writer/SKILL.md`.
   - Modify `skills/spec-writer/README.md`.
@@ -284,7 +284,7 @@ Establish the source and entity contract first. Add the initial corpus against t
   - Modify `rules/README.md`.
   - Modify `README.md` where it describes the CSI rule.
   - Create `tests/test-architecture-knowledge-integration.sh`.
-  - Modify `tests/test-studio-project-boundaries.sh` and `tests/test-workplan-contract.sh` where their route contracts require it.
+  - Modify `tests/test-studio-project-boundaries.sh` where their route contracts require it.
 - **Approach:**
   1. Add a precedence matrix: signed-project scope questions route to agreement; neutral AIA family and document-purpose questions route to architecture knowledge; contract-selection or clause questions route to the knowledge boundary response.
   2. Preserve precedence for actual agreement checks, AEC work-plan creation, specification writing, and regulatory questions.
@@ -294,7 +294,7 @@ Establish the source and entity contract first. Add the initial corpus against t
 - **Patterns to follow:** Narrowest-skill routing and precedence rules in `skills/studio/SKILL.md`; explicit cross-skill contracts in `PATTERNS.md`; advisory agreement checks in `skills/agreement/SKILL.md`.
 - **Test scenarios:**
   - `/as:studio what is a CD set?` routes to architecture knowledge.
-  - Covers AE6. `/as:studio plan a 50% CD submission` routes to workplan and uses the knowledge only as context.
+  - Covers AE6. `/as:studio plan a 50% CD submission` uses the assistant's plan mode and uses the knowledge only as context.
   - `/as:studio write an outline specification` continues to route to spec-writer.
   - “Is this request in our signed scope?” continues to route to agreement rather than generic contract knowledge.
   - “What does B101 do?” routes to architecture knowledge, while “Is schematic design in our signed scope?” routes to agreement.
@@ -311,7 +311,7 @@ Establish the source and entity contract first. Add the initial corpus against t
 - **Files:**
   - Modify `README.md`.
   - Modify `skills/README.md`.
-  - Modify `skills/tool-catalog/SKILL.md`.
+  - Modify `skills/start/SKILL.md`.
   - Modify `tests/test-plugin-component-inventory.sh`.
   - Modify `docs/reports/v1-4-skill-context-optimization.md` by regenerating the audit.
   - Modify `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `.agents/plugins/marketplace.json`, `CHANGELOG.md`, `docs/firm-deployment.md`, and release-contract tests when this work is assigned to a release.

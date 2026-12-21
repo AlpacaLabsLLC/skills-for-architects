@@ -1,6 +1,6 @@
 ---
 name: nyc-acris
-description: "Look up NYC ACRIS deeds, mortgages, liens, sales, and ownership history. Use for property transactions or recorded ownership; not permits or violations."
+description: "Look up NYC ACRIS deeds, mortgages, liens, sales and ownership history; use for recorded transactions, not building permits or violations."
 allowed-tools:
   - WebFetch
   - Write

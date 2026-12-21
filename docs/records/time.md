@@ -97,7 +97,7 @@ all preserved rows/history/metadata and protected files. Report owner path, affe
 new write versus repeat, exact confirmed facts and remaining external action. Do not claim broader
 billing, completeness or payment correctness than the inspected evidence supports.
 
-CHANGES.csv is defined without an automated writer:
+CHANGES.csv in its basic layout; `change-order` owns it and its [construction layout](construction.md#changes-changescsv):
 
 ```text
 id,description,status,source,document_ids,date,notes

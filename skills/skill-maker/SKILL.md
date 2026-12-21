@@ -1,6 +1,6 @@
 ---
 name: skill-maker
-description: "Create or update an Arch Studio skill for Codex or Claude Code using the host's native skill maker when available, with Arch Studio governance and validation. Use when asked to create, package, adapt or revise a reusable skill."
+description: "Create or revise reusable Arch Studio skills with host-native authoring and governance checks; not executing the task the new skill will describe."
 allowed-tools:
   - Read
   - Write

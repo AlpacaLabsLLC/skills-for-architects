@@ -32,14 +32,6 @@ if rg -n '≤49|50-500|501-1000|1001\+|0\.2"/occupant|0\.15"/occupant' "${occupa
   exit 1
 fi
 
-resize="${repo_root}/skills/resize-images/SKILL.md"
-grep -q 'resize_images.resize' "${resize}"
-if grep -q '^```python$' "${resize}"; then
-  echo "resize-images still embeds Python" >&2
-  exit 1
-fi
-grep -q 'Do not dump the layout/background table' "${repo_root}/skills/slide-deck-generator/SKILL.md"
-
 # These assertions protect host instructions, not model routing or actual network execution.
 adapter="${repo_root}/docs/host-adapters.md"
 grep -q "try the host's page-fetch/retrieval capability first" "${adapter}"

@@ -101,6 +101,10 @@ def suite(tools, shell):
         assert '2025-05-10 Decision 5 (decisions/0005-choice.md)' in text and 'Decision 2' not in text, text
         put(root, 'DOCUMENTS.csv', 'ID,Path,Kind,Title\n1,a.pdf,drawing,A\n'); put(root, 'a.pdf'); put(root, 'b.pdf')
         assert 'Files not in DOCUMENTS.csv: 1, most in the project folder (1).' in brief(root), 'decision files are records, not unfiled documents'
+        for name in ('SOV', 'CERTIFICATES', 'RFI-LOG', 'SUBMITTAL-LOG'): put(root, 'construction/' + name + '.csv', 'id\n')
+        assert 'Files not in DOCUMENTS.csv: 1, most in the project folder (1).' in brief(root), 'construction registers are records, not unfiled documents'
+        put(root, 'construction/pay-app-4.pdf')
+        assert 'Files not in DOCUMENTS.csv: 2, most in ' in brief(root), 'other files in construction/ are still unfiled'
 
         # What cannot be read is not checked; it is never zero.
         put(root, 'DOCUMENTS.csv', 'ID,Title\n1,A\n'); assert 'Documents: not checked, DOCUMENTS.csv is not in a layout' in brief(root)

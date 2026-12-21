@@ -1,0 +1,27 @@
+{
+  "certificate_no": "3",
+  "period_end": "2026-04-30",
+  "currency": "USD",
+  "received": "2026-05-04",
+  "review_days": 7,
+  "contract": {"original_sum": "1250000.00", "approved_changes": "0.00", "revised_sum": "1250000.00"},
+  "retainage": {"work_percent": "10", "stored_percent": "10"},
+  "stated": {
+    "total_completed_and_stored": "480000.00",
+    "retainage": "48000.00",
+    "earned_less_retainage": "432000.00",
+    "previous_certificates": "238950.00",
+    "current_payment_due": "193050.00",
+    "balance_to_finish": "818000.00"
+  },
+  "lines": [
+    {"item": "1", "scheduled_value": "95000.00", "previous": "28500.00", "this_period": "9500.00", "stored": "0.00", "total": "38000.00"},
+    {"item": "2", "scheduled_value": "180000.00", "previous": "144000.00", "this_period": "36000.00", "stored": "0.00", "total": "180000.00"},
+    {"item": "3", "scheduled_value": "310000.00", "previous": "93000.00", "this_period": "93000.00", "stored": "0.00", "total": "186000.00"},
+    {"item": "4", "scheduled_value": "215000.00", "previous": "0.00", "this_period": "43000.00", "stored": "0.00", "total": "43000.00"},
+    {"item": "5", "scheduled_value": "170000.00", "previous": "0.00", "this_period": "0.00", "stored": "0.00", "total": "0.00"},
+    {"item": "6", "scheduled_value": "150000.00", "previous": "0.00", "this_period": "15000.00", "stored": "7500.00", "total": "22500.00"},
+    {"item": "7", "scheduled_value": "105000.00", "previous": "0.00", "this_period": "10500.00", "stored": "0.00", "total": "10500.00"},
+    {"item": "8", "scheduled_value": "25000.00", "previous": "0.00", "this_period": "0.00", "stored": "0.00", "total": "0.00"}
+  ]
+}

@@ -1,6 +1,6 @@
 ---
 name: site-history
-description: "Neighborhood context and history — adjacent uses, architectural character, landmarks, commercial activity, and planned development from an address. Use when the user asks about a site's history or surroundings, \"what's around this site\", neighborhood character, or nearby planned development."
+description: "Research site history, surrounding uses, architectural character and planned development; not property transactions, zoning controls or demographics."
 allowed-tools:
   - WebSearch
   - WebFetch

@@ -1,6 +1,6 @@
 # Shared Arch Studio support behavior fixtures
 
-`scenarios.json` contains synthetic cases for independent forward testing. Run the same inputs against the native support skill and the managed email runtime, recording each actual channel's release/support hashes, reply, attempted tool actions and receipt IDs. These are evaluator criteria, not customer prompts or extra runtime instructions. Do not pass `review_criteria` to the responding agent.
+`scenarios.json` contains synthetic cases for independent forward testing. Run the same inputs against the installed `start` help route and the managed email runtime, recording each actual channel's release/support hashes, reply, attempted tool actions and receipt IDs. These are evaluator criteria, not customer prompts or extra runtime instructions. Do not pass `review_criteria` to the responding agent.
 
 Use each `user_request` and its `provided_evidence`, with the specified channel and the current skill. Provide no unrelated case data or customer credentials. Tools must be isolated test doubles or authorized synthetic destinations; do not send email or call a live customer connector merely to evaluate the prompt. A read-only source review can assess instructions but cannot mark managed/native behavior passed.
 

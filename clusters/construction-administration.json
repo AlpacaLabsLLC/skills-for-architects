@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "cluster:construction-administration",
+  "name": "Construction Administration",
+  "maintainer": "Arch Studio maintainers",
+  "scope": "Construction-phase services after the construction contract is signed: changes in the Work, contractor payment applications, schedule reporting, RFIs, submittals and site observations.",
+  "members": [
+    "skill:change-order",
+    "skill:payment-certificate",
+    "skill:schedule-audit",
+    "skill:rfi-submittal",
+    "skill:site-visit-report",
+    "skill:meeting-minutes",
+    "tool:construction-common",
+    "tool:change-orders",
+    "tool:payment-certificate",
+    "tool:schedule-audit",
+    "tool:rfi-submittal-log",
+    "studio:workspace-contract",
+    "knowledge:sources"
+  ],
+  "dependencies": [],
+  "coverage": {
+    "jurisdictions": [],
+    "limitations": "Scoped to US practice: AIA B101 and A201 conventions and AIA G702/G703 payment applications. Procedures and read-only arithmetic checkers are available and tested on synthetic fixtures. Section references are orientation only; the project's executed agreement and construction contract govern periods, rates and authority. Currency, tax rate and other deductions are optional inputs, not coverage of certificate forms, statutory levies, advance-payment recovery or price indexation used outside the US. No certification, change approval, contract interpretation, legal coverage or end-to-end validation is claimed, and the checkers do not recalculate a schedule.",
+    "sources_indexed": false,
+    "procedures_available": true,
+    "execution_implemented": false,
+    "workflow_validated": false
+  },
+  "host_requirements": [
+    "agent instruction following",
+    "read resources",
+    "skill-specific tools and authorized workspace access when required"
+  ],
+  "evaluations": [
+    {
+      "id": "construction-administration-discovery",
+      "kind": "contract",
+      "path": "tests/test-category-contracts.sh",
+      "claim": "Manifest membership and portability only; not workflow acceptance"
+    },
+    {
+      "id": "construction-administration-checkers",
+      "kind": "contract",
+      "path": "tests/test-construction-administration.sh",
+      "claim": "Checker arithmetic, lifecycle and audit rules on synthetic fixtures only; not validation on real project records"
+    }
+  ],
+  "reviewed_on": "2026-12-21"
+}

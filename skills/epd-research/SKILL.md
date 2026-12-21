@@ -1,6 +1,6 @@
 ---
 name: epd-research
-description: "Search for EPDs by product category, CSI division, or material type — finds EPDs from EC3, program operator registries, and manufacturer sites. Use when the user asks to \"find EPDs for...\", locate declarations for a material, or source low-carbon product documentation."
+description: "Find current product Environmental Product Declarations with verified sources and validity; not parsing PDFs or comparing lifecycle metrics."
 allowed-tools:
   - Read
   - Write

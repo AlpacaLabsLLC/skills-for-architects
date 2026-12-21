@@ -1,6 +1,6 @@
 ---
 name: product-match
-description: "Find visually or functionally similar products from an image, name, or description. Use when the user asks to \"find something like this\", match a product from a photo, or source alternates to a given item."
+description: "Find visually or functionally similar products from an image, name or reference item; not complementary pairings or sourcing from a new design brief."
 allowed-tools:
   - Read
   - Write

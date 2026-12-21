@@ -1,6 +1,6 @@
 ---
 name: proposal
-description: "Prepare and register project proposals, protect issued terms, and record explicitly evidenced commercial lifecycle changes. Sending messages is separate authorization."
+description: "Prepare and register proposals, protect issued terms and record evidenced commercial changes; not agreement scope maintenance or message-send approval."
 allowed-tools:
   - Read
   - Write

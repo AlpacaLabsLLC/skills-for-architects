@@ -1,6 +1,6 @@
 ---
 name: architecture-knowledge
-description: "Explain US architecture professional-practice terms, phases, deliverables, roles, delivery methods, AIA contract families, CSI documentation systems, or NCS at a high level. Use for questions such as “what is a CD set?” or “what does 50% CDs mean?”; do not use for building-code/jurisdiction, outline-spec, agreement-scope, or work-plan work."
+description: "Explain US practice phases, roles, AIA contracts, CSI and NCS; not building codes, zoning, specifications or agreement scope decisions."
 allowed-tools:
   - Read
   - Grep

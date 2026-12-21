@@ -3,7 +3,6 @@
   "names": [
     "agreement",
     "architecture-knowledge",
-    "color-palette-generator",
     "csv-to-sif",
     "demographics-analysis",
     "drawing-quantity-extract",
@@ -41,23 +40,18 @@
     "product-url-clip",
     "project",
     "proposal",
-    "resize-images",
     "schedule-quantity-reconcile",
     "sif-to-csv",
     "site-history",
     "site-visit-report",
     "skill-maker",
-    "slide-deck-generator",
     "spec-book",
     "spec-writer",
     "studio",
     "studio-feedback",
     "tasklist",
     "timetracker",
-    "tool-catalog",
     "workplace-programmer",
-    "workplan",
-    "zoning-analysis-nyc",
-    "zoning-envelope"
+    "zoning-analysis-nyc"
   ]
 }

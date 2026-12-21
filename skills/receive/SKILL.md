@@ -1,6 +1,6 @@
 ---
 name: receive
-description: "Register received or authored project documents by confirmed coordinates, preserve their filenames and provenance, and find or verify registered documents. Use for filing a supplied file/package or locating documents by kind, date, source or revision."
+description: "File or locate project documents by confirmed coordinates, preserving names and provenance; not extracting content or silently adopting project facts."
 allowed-tools:
   - Read
   - Write

@@ -6,6 +6,49 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.5.6] - 2026-12-21
+
+### Breaking
+
+The seven commands marked retiring in 1.5.5 are removed, including their standalone assets and discovery entries. The updated catalog has 67 skills directly available.
+
+| Removed command | Replacement |
+|---|---|
+| `tool-catalog` | `start`: ask what Arch Studio can do |
+| `support` | `start`: ask for connection or troubleshooting help; retained help references now live there |
+| `zoning-envelope` | `zoning-analysis-nyc`, which offers the 3D envelope view |
+| `workplan` | Ask the assistant to show steps and outputs first, or use its plan mode |
+| `slide-deck-generator` | Ask the assistant for a deck in the office's preferred format |
+| `color-palette-generator` | Ask the assistant for a palette with contrast checked |
+| `resize-images` | Ask the assistant to resize images while preserving originals; use `product-image-processor` for product images |
+
+### Added
+
+- **`connect-mcp`** connects a user-supplied MCP server through the selected host, keeps credentials local and out of git, and verifies live connection and tool discovery without bundling third-party servers.
+- **[Recommended setups](docs/setups.md)** explains zero-CLI, CLI / IDE and agent orchestration tiers for macOS and Windows, including Google Workspace and Microsoft 365 studios and host-specific limits.
+
+- **Construction Administration practice area.** Four skills for construction-phase services after the construction contract is signed, following AIA B101 §3.6 as orientation. Each works in the registers, workbooks and logs a project already has; nothing is converted. Each runs a read-only checker for every figure (Python standard library only, exact decimal arithmetic), and a check that could not run is reported as not checked, never as a pass. They record the architect's decisions and never make them: no certification, approval, contract interpretation or direction to the contractor. Layouts and checks are in [`docs/records/construction.md`](./docs/records/construction.md).
+  - **`change-order`** reviews contractor change quotes (PCO, COR) and keeps the change register. It recomputes line items, markups, tax and credits, keeps ASIs, Construction Change Directives and Change Orders apart, and treats a change as approved only with the approver, the date and the signed source. A change that appears on a contractor bill without a recorded approval is a hard flag.
+  - **`payment-certificate`** verifies contractor payment applications (AIA G702/G703, US practice; retainage, currency and any tax rate are inputs from the contract) against the contract Schedule of Values, the approved changes and the prior certificate: contract sum, line arithmetic, lines above 100 percent, retainage, amount due, balance to finish, unapproved changes in the claim and a cost forecast. It keeps the contract cost ledger separate from the firm's own `invoice` ledger and states the response deadline.
+  - **`schedule-audit`** compares a contractor schedule update with its baseline from CSV, XLSX, Microsoft Project XML or Primavera XER exports: milestone slip, critical-path changes, open ends, pinned dates, negative float, calendar anomalies and out-of-sequence progress, each as a plain question for the owner-architect-contractor meeting. It does not recalculate the schedule.
+  - **`rfi-submittal`** tracks RFI and submittal logs: overdue turnarounds, missing drawing and specification references, status that disagrees with the dates, and questions that hide a scope, cost or time change, which go to `change-order`. Drafts stay within design-intent review and never take on the contractor's field dimensions, means or methods.
+- **`CHANGES.csv` has an owner.** `change-order` writes the project change register. Its construction layout adds cost, time and approval columns after the seven existing ones; an existing seven-column register keeps working and gains the columns only through a change you accept.
+
+### Changed
+
+- **Documentation:** Reconciled the [OSS, Cloud and Self-Hosted editions](docs/editions.md), [Google Cloud / Vertex AI parity](docs/firm-deployment.md#google-cloud-and-vertex-ai-parity), and the [Google Antigravity install snippet](README.md#google-antigravity), including host limits and provider privacy guidance.
+- Shortened startup skill routing descriptions by 42.4% from 16,629 to 9,580 characters across 67 skills, with a tested 12,000-character total budget and 220-character individual cap.
+- Added explicit `studio updates disable`, `enable` and `status` routes for the installed Claude Code update-check marker and environment override.
+- Norma results retain full verbatim product URLs and label manufacturer-required homepage links.
+- **`site-visit-report`** states the boundary of a construction-phase visit (AIA B101 §3.6.2): periodic observation of general conformance with the Contract Documents, never direction on the contractor's means, methods, sequences or jobsite safety. An optional running field-deviation and punch list keeps a permanent ID, location, trade, open or resolved status and photo link for each item, carried forward from the previous visit.
+- **`meeting-minutes`** has an optional OAC meeting mode that carries forward open RFIs, submittals, pending changes, pay-application status and schedule slip from the previous meeting.
+- **`agreement`** checks a request against the recorded `In scope` block before it becomes a task. Work outside it is flagged as a potential Additional Service (AIA B101 Article 4) with a one-step draft amendment.
+- **Project check** no longer counts the construction registers under `construction/` as unfiled documents.
+- **Construction Administration is scoped to US practice.** The skills, records page and cluster state AIA B101/A201 and G702/G703 as their scope. Currency, a tax rate and other deductions stay optional inputs; statutory levies, advance-payment recovery and price indexation used elsewhere are not modeled.
+- **Construction checkers refuse an uneven CSV.** A row with more or fewer fields than its header stops the check with its line number and field count, instead of being padded or cut. An unquoted `1,250.00` is no longer read as `1`.
+- **`payment-certificate` handles spreadsheet precision.** In the application's own arithmetic a difference smaller than one cent, and a percent within 0.01 of a point, is display rounding and not an error. `--tolerance` accepts a stated amount of penny drift and `--percent-tolerance` sets the percent allowance. Every accepted difference is listed as an `info` finding. Overbilling and comparisons with the contract sum, the Schedule of Values, the approved changes and the prior certificate stay strict and never use an allowance or a tolerance.
+- **Checking an existing spreadsheet.** `change-order` and `payment-certificate` describe how to check a firm's own `.xlsx` or `.csv`: map its columns into a temporary scratch file in the checker's own layout, never rewrite or convert the live file, and leave missing or unverified approval and cost fields blank instead of inventing them.
+
 ## [1.5.5] - 2026-12-15
 
 ### Added
@@ -458,7 +501,8 @@ First public release.
 - **3 hooks** — post-write disclaimer check, post-output metadata, pre-commit spec lint.
 - Marketplace install: `claude plugin marketplace add AlpacaLabsLLC/skills-for-architects`.
 
-[Unreleased]: https://github.com/AlpacaLabsLLC/skills-for-architects/compare/v1.5.5...HEAD
+[Unreleased]: https://github.com/AlpacaLabsLLC/skills-for-architects/compare/v1.5.6...HEAD
+[1.5.6]: https://github.com/AlpacaLabsLLC/skills-for-architects/compare/v1.5.5...v1.5.6
 [1.5.5]: https://github.com/AlpacaLabsLLC/skills-for-architects/compare/v1.5.4...v1.5.5
 [1.5.4]: https://github.com/AlpacaLabsLLC/skills-for-architects/compare/v1.5.3...v1.5.4
 [1.5.3]: https://github.com/AlpacaLabsLLC/skills-for-architects/compare/v1.5.2...v1.5.3

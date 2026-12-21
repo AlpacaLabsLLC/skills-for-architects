@@ -12,7 +12,7 @@ plugin = json.loads(Path('.claude-plugin/plugin.json').read_text())
 codex_plugin = json.loads(Path('.codex-plugin/plugin.json').read_text())
 gemini_extension = json.loads(Path('gemini-extension.json').read_text())
 marketplace = json.loads(Path('.claude-plugin/marketplace.json').read_text())
-assert plugin['version'] == '1.5.5'
+assert plugin['version'] == '1.5.6'
 assert codex_plugin['version'] == plugin['version']
 assert gemini_extension['version'] == plugin['version']
 assert gemini_extension['name'] == plugin['name'] == 'as'
@@ -26,18 +26,19 @@ assert plugin['description'].startswith('Arch Studio —')
 assert marketplace['plugins'][0]['description'].startswith('Arch Studio —')
 components = json.loads(Path('corpus/components.json').read_text())['components']
 skills = {item['id'] for item in components if item['category'] == 'skills'}
-assert len(skills) == 69
-assert sum(item['category'] == 'tools' for item in components) == 24
+assert len(skills) == 67
+assert sum(item['category'] == 'tools' for item in components) == 29
 assert sum(item['category'] == 'agents' for item in components) == 7
 assert any(item['id'] == 'tool:discovery-sources' for item in components)
-assert len(list(Path('clusters').glob('*.json'))) == 9
+assert len(list(Path('clusters').glob('*.json'))) == 10
 assert 'skill:discovery-research' in Path('clusters/project-management.json').read_text()
 assert 'skill:ffe-spec-book' in skills and 'skill:spec-book' not in skills
 assert not Path('skills/spec-book').exists()
-assert '69 skills' in Path('rules/terminology.md').read_text()
+assert '67 skills' in Path('rules/terminology.md').read_text()
 PY
 
 grep -q '^## \[Unreleased\]$' CHANGELOG.md
+grep -q '^## \[1\.5\.6\] - 2026-12-21$' CHANGELOG.md
 grep -q '^## \[1\.5\.5\] - 2026-12-15$' CHANGELOG.md
 grep -q '^## \[1\.5\.4\] - 2026-11-25$' CHANGELOG.md
 grep -q '^## \[1\.5\.3\] - 2026-11-11$' CHANGELOG.md
@@ -55,7 +56,7 @@ grep -q '^## \[1\.4\.2\] - 2026-08-10$' CHANGELOG.md
 grep -q '^## \[1\.4\.1\] - 2026-07-29$' CHANGELOG.md
 grep -q '^## \[1\.4\.0\] - 2026-07-26$' CHANGELOG.md
 grep -q 'sequential `major.minor.patch` release scheme' CHANGELOG.md
-grep -q '^\[Unreleased\]: .*compare/v1\.5\.5\.\.\.HEAD$' CHANGELOG.md
+grep -q '^\[Unreleased\]: .*compare/v1\.5\.6\.\.\.HEAD$' CHANGELOG.md
 grep -q '^\[1\.5\.5\]: .*compare/v1\.5\.4\.\.\.v1\.5\.5$' CHANGELOG.md
 grep -q '^\[1\.5\.4\]: .*compare/v1\.5\.3\.\.\.v1\.5\.4$' CHANGELOG.md
 grep -q '^\[1\.5\.3\]: .*compare/v1\.5\.2\.\.\.v1\.5\.3$' CHANGELOG.md
@@ -218,3 +219,29 @@ PY
 ! rg -n '2\.0\.0|2\.1\.0' .claude-plugin .codex-plugin README.md CHANGELOG.md skills hooks
 
 echo "✓ v1.5 release contract documents its current package identities, authority links and preserved release history"
+
+# Public-only documentation merged after 1.5.5 must survive the next export.
+python3 - <<'PY'
+import hashlib
+from pathlib import Path
+
+read = lambda path: Path(path).read_text(encoding='utf-8')
+for path in ('README.md', 'docs/architecture.md', 'docs/editions.md',
+             'docs/firm-deployment.md', 'docs/data-governance.md', 'docs/agents.md',
+             'docs/plans/commercial-records/design.md'):
+    assert '\u2014' not in read(path), path
+for phrase in ('**OSS**', '**Cloud**', '**Self-Hosted**'):
+    assert phrase in read('docs/editions.md'), phrase
+assert 'All 67 skills' in read('docs/editions.md')
+assert './CHANGELOG.md#156---2026-12-21' in read('README.md')
+assert '## Deployment tiers and runtime boundaries' in read('docs/architecture.md')
+assert '### Google Cloud and Vertex AI parity' in read('docs/firm-deployment.md')
+assert 'Google Cloud IAM credentials' in read('docs/firm-deployment.md')
+assert 'agy plugin install https://github.com/AlpacaLabsLLC/skills-for-architects' in read('README.md')
+rhino_bytes = len(Path('skills/rhino-model/SKILL.md').read_bytes())
+assert f'first 24,000 of {rhino_bytes:,} bytes' in read('README.md')
+assert 'https://policies.google.com/privacy' in read('README.md')
+assert '260819-CLA-SAMPLE-CIVIC-SCHOOL' in read('docs/plans/commercial-records/design.md')
+assert 'projects/internal/sample-tools' in read('docs/plans/commercial-records/design.md')
+assert hashlib.sha256(Path('assets/brand/github-social-preview.png').read_bytes()).hexdigest() == '4f73c81c68bc241a3516415b4f78c13cca155e5e5425d1b9ce64cfad4b68984b'
+PY

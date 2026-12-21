@@ -38,7 +38,7 @@ import json
 from pathlib import Path
 c={x['id']:x for x in json.loads(Path('corpus/components.json').read_text())['components']}
 assert c['skill:learn']['path']=='skills/learn/SKILL.md'
-assert 'corpus/components.json' in Path('skills/tool-catalog/SKILL.md').read_text()
+assert 'corpus/components.json' in Path('skills/start/SKILL.md').read_text()
 PY
 grep -Fq '$learn' "$LEARN_README"
 

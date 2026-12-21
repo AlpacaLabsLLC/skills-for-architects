@@ -19,7 +19,6 @@ Normalize supplied locations to explicit jurisdiction identifiers (for example `
 | `nyc-records` | Resolved NYC target before any NYC lookup. Explicit non-NYC targets are unsupported by this procedure; city/state ambiguity requires clarification. |
 | `nyc-zoning` | Resolved NYC target, analysis date, use, and work scope. |
 | `jurisdiction-calculation` | Resolved target, analysis date, use, and work scope; applicable original-source rule evidence supplied for the task in every jurisdiction; no bundled factors. |
-| `input-report` | Selected report and resolved target; preserve its analysis date (including unknown) and limitations. Rendering does not certify the report. |
 | `us-explanation` | US professional-practice orientation can be explained without a site. This does not establish local legal applicability. |
 | `source-health` | Reachability checks need no project and establish no legal applicability or substantive source coverage. |
 
@@ -44,7 +43,6 @@ Initialize the result with the selected component/profile, schema_version 1, sta
 3. For other profiles, exclude studio-default locations. If none remain, or any is ambiguous, return context-required explaining that request/project/report evidence must resolve the site. If remaining `(jurisdiction,target)` pairs differ, return context-required for conflicting site evidence. Never silently choose one. Otherwise retain the first matching location, including its evidence and origin.
 4. For nyc-records/nyc-zoning, exact jurisdiction:us-ny-nyc passes this geographic gate. jurisdiction:us or jurisdiction:us-ny remains context-required for city resolution. Any other jurisdiction is unsupported with the NYC-only limitation. Return at this point for a non-NYC value; preserve prior reasons.
 5. For jurisdiction-calculation outside jurisdiction:us or its `jurisdiction:us-` descendants, absent local_rule_reference adds context-required. This reproduces the historical routing check only: in **every jurisdiction**, the substantive calculation still needs applicable original-source rule evidence under the stronger source-verification gates above. A string reference is not proof that its contents were read or adopted.
-6. For input-report, absence of input_report adds context-required. Otherwise carry its exact locator, as_of including null, and all limitations into the result; do not certify it through rendering.
 
 Return actual routing status, reasons and evidence limitations inline unless a saved report is requested. `procedure-supported` never means execution, permission, authenticated evidence, source completeness or legal applicability. Invalid schema/catalog context is a bounded rejection; do not expose private supplied contents through parser error strings. A missing host capability or required original remains unverified. If saving a result, follow the [native mutation sequence](workspace-model.md#native-mutation-sequence) and [completion contract](completion-reporting.md).
 

@@ -1,6 +1,6 @@
 ---
 name: csv-to-sif
-description: "Export a project's FF&E product-library CSV as dealer-system SIF. Use to produce a .sif file; use sif-to-csv for the reverse direction."
+description: "Export an FF&E product-library CSV as dealer-system SIF; use to produce a .sif file and sif-to-csv for the reverse conversion direction."
 allowed-tools:
   - Read
   - Write
