@@ -1,6 +1,6 @@
 # Firm deployment guide
 
-Arch Studio v1.5.5 supports local firm rollouts through the OSS plugin and hosted MCP instruction delivery, alongside managed single-tenant team deployments (**Arch Studio Cloud**) and an enterprise bring-your-own-cloud path (**Arch Studio Self-Hosted**). See [editions](editions.md) for the three-tier ladder. Project records remain local when using the OSS plugin or hosted MCP. Assign a technology owner before firm distribution and keep local studio workspaces in firm-controlled storage. The [release guide](release-delivery.md) separates candidate, host acceptance and publication.
+The free, MIT-licensed **Arch Studio OSS** plugin supports local firm rollouts and is the only public self-serve edition today. **Arch Studio for Firms** is an invitation-only private pilot: a managed single-tenant Slack + firm MCP environment hosted by ALPA, or Self-Hosted (BYOC) in the firm's cloud under a commercial enterprise agreement. See [editions](editions.md) for availability and contact `hello@alpa.llc` for pilot planning. Project records remain local when using the OSS plugin. Assign a technology owner before firm distribution and keep local studio workspaces in firm-controlled storage. The [release guide](release-delivery.md) separates candidate, host acceptance and publication.
 
 ## Pilot ownership
 
@@ -22,11 +22,11 @@ Arch Studio v1.5.5 supports local firm rollouts through the OSS plugin and hoste
 - Keep credentials out of Markdown, CSV, skill bodies, and source control. Connector authentication is administered separately; the empty studio `.mcp.json` does not configure a provider.
 - The plugin includes the Norma index for product search. Decide whether to allow it, and [turn it off](./norma-index.md#turn-it-off) before the pilot if not.
 - Define retention and deletion rules for studio records, generated outputs, logs, and backups before the pilot.
-- For accidental disclosure, compromised credentials, or incorrect regulated output, stop the affected workflow, preserve relevant local evidence, rotate credentials where applicable, and follow the firm's incident and professional-review procedures. When using the OSS plugin or hosted MCP instruction delivery, ALPA does not receive or administer the firm's project records. For managed single-tenant storage and Anthropic document processing, see [Arch Studio Cloud](#arch-studio-cloud-managed-single-tenant) and [data governance](./data-governance.md#arch-studio-cloud-managed-single-tenant).
+- For accidental disclosure, compromised credentials, or incorrect regulated output, stop the affected workflow, preserve relevant local evidence, rotate credentials where applicable, and follow the firm's incident and professional-review procedures. The OSS plugin does not upload project records to ALPA. For firm pilot storage and planned document processing, see [Arch Studio for Firms](#arch-studio-cloud-managed-single-tenant) and [data governance](./data-governance.md#arch-studio-cloud-managed-single-tenant). Legacy Hosted MCP preview saves follow the separate [hosted data practices](./data-governance.md#hosted-arch-studio).
 
 ## Distribution, rollback, and support
 
-Firms install approved plugin releases from the documented marketplace, the same way individuals do. Skills and hosted MCP workflows are harness-native: the connected host performs them with its own tools and needs no local Arch Studio package or installer, except the plugin-only Rhino skills below. Distribute private firm skills through firm-controlled tooling into the relevant host skill root. The 1.5 series uses fresh current-format setup; there is no historical register converter. Retain user-file backups independently of plugin versions; selecting another plugin release never restores or downgrades records.
+Firms install approved plugin releases from the documented marketplace, the same way individuals do. Skills are harness-native: the connected host performs them with its own tools. Individual users of the legacy Hosted MCP preview should migrate to the free OSS plugin; the preview is not a paid team tier. Distribute private firm skills through firm-controlled tooling into the relevant host skill root. The 1.5 series uses fresh current-format setup; there is no historical register converter. Retain user-file backups independently of plugin versions; selecting another plugin release never restores or downgrades records.
 
 ### Rhino agent teams
 
@@ -38,20 +38,22 @@ Firms install approved plugin releases from the documented marketplace, the same
 
 Arch Studio issues belong in `$studio-feedback` on Codex or `/as:studio-feedback` on Claude Code after the outbound fields are reviewed. Account, billing, AI model and retention questions belong with OpenAI or Anthropic and the firm's host administrator. Storage, sync, access, and backup incidents belong with the firm's provider and internal owners.
 
-## Arch Studio Cloud (managed single-tenant)
+<a id="arch-studio-cloud-managed-single-tenant"></a>
 
-For firms that want a shared, Slack-connected studio environment without operating infrastructure, **Arch Studio Cloud** runs as a single-tenant team deployment hosted by ALPA at [architecturestudio.ai](https://architecturestudio.ai).
+## Arch Studio for Firms (Private Pilot - Hosted)
 
-- **Included studio environment:** Slack connectivity, persistent storage (database and private object storage dedicated to the firm's single-tenant environment), the Norma materials index, media tools, firm skills, and the architectural ontology. Unlike the OSS plugin and hosted MCP modes, project records and artifacts saved into the managed Cloud workspace are stored in that single-tenant environment.
-- **Inference keys and OAuth:** Teams bring their own **Anthropic API key** for inference. OAuth connects Slack and external tools, not Anthropic inference.
-- **Document toolchain boundary:** Document creation and editing use Anthropic's hosted document container (pre-built `docx`, `pdf`, `xlsx`, and `pptx` Agent Skills plus custom skills) and the Files API rather than custom document toolchains maintained inside the studio container. The hosted document container has no outbound network access, so external APIs and MCP connections remain in the studio runtime. Files in the Files API should be deleted after the studio runtime collects the outputs, and Zero Data Retention (ZDR) eligibility depends on Anthropic's current feature terms ([data governance](./data-governance.md#arch-studio-cloud-managed-single-tenant)).
-- **Autonomous runs:** Anthropic Managed Agents provides the cloud upgrade path for longer autonomous runs.
+The hosted option for **Arch Studio for Firms** is an invitation-only private pilot of a single-tenant Slack + firm MCP environment managed by ALPA. Contact `hello@alpa.llc`; there is no public self-serve Cloud signup at `architecturestudio.ai`. The following describes pilot scope and planning boundaries, not generally available features:
 
-For teams connecting individual assistants instead of a Slack-connected studio environment, the hosted MCP delivers instructions only and stores records only when a team explicitly saves to a hosted module ([data governance](./data-governance.md)).
+- **Studio environment:** Storage, Norma materials index access, media tools, firm skills, and architectural ontology are scoped with the firm during pilot planning. Project records and artifacts saved into the managed workspace reside in the firm's single-tenant environment.
+- **Inference and authentication:** Inference credentials and provider terms are agreed for the pilot. Slack and external-tool OAuth do not provide Anthropic inference access.
+- **Document toolchain roadmap:** Anthropic's hosted document container (pre-built `docx`, `pdf`, `xlsx`, and `pptx` Agent Skills plus custom skills) and the Files API are potential provider capabilities for document workflows under pilot evaluation, not generally available Arch Studio features. Provider processing, output collection, deletion, and Zero Data Retention (ZDR) eligibility must be assessed before use ([data governance](./data-governance.md#arch-studio-cloud-managed-single-tenant)).
+- **Autonomous runs roadmap:** Anthropic Managed Agents is a potential future runtime option; it is not a generally available Arch Studio capability.
+
+The legacy Hosted MCP preview delivers instructions and stores records only on an explicit hosted-module save ([data governance](./data-governance.md)). Existing preview users should migrate to OSS. Firm pilot MCP infrastructure is scoped separately.
 
 ## Self-Hosted enterprise deployment (BYOC)
 
-For enterprises that require deployment inside their own cloud account or VPC (for example, Google Cloud or AWS), **Arch Studio Self-Hosted** is the bring-your-own-cloud enterprise path. It is offered as an enterprise roadmap engagement rather than a self-serve download; contact `hello@alpa.llc` for pilots and availability.
+For enterprises that require deployment inside their own cloud account or VPC (for example, Google Cloud or AWS), **Arch Studio for Firms - Self-Hosted (BYOC)** is the private-pilot enterprise path under a commercial enterprise agreement. Deployment and delivery packaging are scoped as an enterprise roadmap engagement rather than a self-serve download; contact `hello@alpa.llc` for invitations and availability.
 
 The planned delivery package consists of a **signed container image** plus a minimal infrastructure template covering:
 
@@ -63,7 +65,7 @@ The planned delivery package consists of a **signed container image** plus a min
 
 ### Google Cloud and Vertex AI parity
 
-Verified 2026-12-19 against `platform.claude.com`. Self-Hosted deployments on Google Cloud have two distinct ways to run Claude models, with major feature differences affecting Arch Studio's document container and agent runtime:
+Verified 2026-12-19 against `platform.claude.com`. This dated provider comparison guides enterprise cloud planning; it does not establish a shipped Arch Studio adapter or document runtime. Google Cloud offers two distinct ways to run Claude models, with feature differences relevant to planned document and agent workflows:
 
 | Capability | Claude Models on Google Cloud (Google managed / classic Vertex AI `:rawPredict`) | Claude Models on Google Cloud (Anthropic managed: GCP Marketplace billing + Google Cloud IAM credentials) |
 |---|---|---|

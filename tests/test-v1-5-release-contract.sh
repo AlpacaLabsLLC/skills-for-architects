@@ -226,12 +226,30 @@ import hashlib
 from pathlib import Path
 
 read = lambda path: Path(path).read_text(encoding='utf-8')
-for path in ('README.md', 'docs/architecture.md', 'docs/editions.md',
+for path in ('README.md', 'docs/setups.md', 'docs/architecture.md', 'docs/editions.md',
              'docs/firm-deployment.md', 'docs/data-governance.md', 'docs/agents.md',
              'docs/plans/commercial-records/design.md'):
     assert '\u2014' not in read(path), path
-for phrase in ('**OSS**', '**Cloud**', '**Self-Hosted**'):
-    assert phrase in read('docs/editions.md'), phrase
+editions = read('docs/editions.md')
+for phrase in ('**Arch Studio OSS (Individual / Local)**',
+               '**Arch Studio for Firms (Private Pilot - Hosted or Self-Hosted)**',
+               'only public self-serve edition today', 'Private pilot by invitation',
+               'commercial enterprise agreement', 'hello@alpa.llc',
+               'no public self-serve Cloud signup', 'Existing legacy Hosted MCP preview users should migrate to OSS',
+               'not generally available Arch Studio features', 'verified on 2026-12-19'):
+    assert phrase in editions, phrase
+assert len([line for line in editions.splitlines() if line.startswith('| **Arch Studio')]) == 2
+for retired in ('**Cloud**', '## Arch Studio Cloud (teams)', 'Get started at **[architecturestudio.ai]'):
+    assert retired not in editions, retired
+readme = read('README.md')
+for phrase in ('**Arch Studio OSS (Individual / Local)**',
+               '**Arch Studio for Firms (Private Pilot - Hosted or Self-Hosted)**',
+               'only public self-serve edition today', 'no public self-serve Cloud signup',
+               'commercial enterprise agreement', 'not generally available Arch Studio features',
+               'Existing legacy Hosted MCP preview users should migrate to OSS'):
+    assert phrase in readme, phrase
+assert 'Arch Studio is structured across three tiers' not in readme
+assert 'Get started with Cloud at' not in readme
 assert 'All 67 skills' in read('docs/editions.md')
 assert './CHANGELOG.md#156---2026-12-21' in read('README.md')
 assert '## Deployment tiers and runtime boundaries' in read('docs/architecture.md')

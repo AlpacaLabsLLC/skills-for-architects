@@ -28,7 +28,7 @@
 Arch Studio is a framework that helps an architecture studio build its own AI practice. It helps you decide how AI is governed in your studio, which practice areas it covers, what it remembers, and which tools it uses, then carries those decisions into [Claude Code](https://code.claude.com/docs), [Codex](https://developers.openai.com/codex/), [Gemini CLI](https://geminicli.com), or [Google Antigravity](https://antigravity.google).
 
 - **Open source (individual)**: Free, MIT-licensed plugin with 67 skills and local files you own, with no Arch Studio account required. [Install Arch Studio OSS](#install) in Claude Code, Codex, Gemini CLI, or Google Antigravity.
-- **Managed Cloud (teams)**: Want a Slack-connected, single-tenant studio environment hosted by ALPA with persistent storage, the Norma materials index, media tools, and firm skills? Visit [architecturestudio.ai](https://architecturestudio.ai) or compare [OSS, Cloud, and Self-Hosted editions](#editions). On an individual assistant, use the OSS plugin or the hosted MCP, not both.
+- **Arch Studio for Firms (private pilot)**: Invitation-only Slack + firm MCP environment, hosted by ALPA as a single tenant or Self-Hosted in your firm's cloud under a commercial enterprise agreement. Contact `hello@alpa.llc` or compare [editions](#editions).
 
 ## Contents
 
@@ -59,17 +59,16 @@ Run `/as:studio` to set up the governance and memory side: your AI-use policy, n
 
 ## Editions
 
-Arch Studio is structured across three tiers: **OSS**, **Cloud**, and **Self-Hosted**.
+**Arch Studio OSS (Individual / Local)** is the only public self-serve edition today. **Arch Studio for Firms (Private Pilot - Hosted or Self-Hosted)** is available by invitation.
 
-- **Arch Studio OSS** (this repository) is the single-player setup. You install the plugin in your own AI harness (Claude Code, Codex, Gemini CLI, Antigravity, Cursor, Claude Desktop, or Rhino 9), and your studio and project records stay in local files in folders you own. It is free and MIT-licensed, with no Arch Studio account required.
-- **Arch Studio Cloud** is the managed single-tenant team deployment hosted by ALPA, at [architecturestudio.ai](https://architecturestudio.ai). It provides a Slack-connected studio environment with persistent storage, the Norma materials index, media tools, firm skills, and the architectural ontology. Teams bring their own Anthropic API key (OAuth connects Slack and external tools, not Anthropic inference) and use Anthropic's hosted document container (`docx`, `pdf`, `xlsx`, and `pptx` skills plus the Files API) without maintaining custom document toolchains; Anthropic Managed Agents provides the upgrade path for longer autonomous runs. For teams connecting local assistants instead, the hosted MCP delivers instructions only, cannot reach local files, is updated separately from the plugin, and stores only records you explicitly save to a hosted module ([data governance](docs/data-governance.md)).
-- **Arch Studio Self-Hosted** is the enterprise / BYOC roadmap edition for organizations deploying inside their own cloud or VPC (such as Google Cloud or AWS), delivered as a signed container image plus a minimal infrastructure template (compute, Postgres, private object storage, Secret Manager, and outbound-only HTTPS, with Slack Socket Mode requiring zero inbound firewall ports). See [firm deployment](docs/firm-deployment.md#self-hosted-enterprise-deployment-byoc) for infrastructure requirements and the verified Google Cloud / Vertex AI parity check.
+- **Arch Studio OSS** (this repository) is a free, MIT-licensed plugin for solo architects and technical leads. Install it in your own local AI harness (Claude Code, Codex, Gemini CLI, Antigravity, Cursor, Claude Desktop, or Rhino 9) and bring your own assistant subscription. Workspace files and records stay in folders you own; no Arch Studio account is required. Your assistant and any connectors follow their own permissions and provider terms ([data governance](docs/data-governance.md)).
+- **Arch Studio for Firms** is a shared Slack + firm MCP environment in private pilot: a managed single-tenant deployment hosted by ALPA, or Self-Hosted (BYOC) in the firm's own cloud under a commercial enterprise agreement. Contact `hello@alpa.llc` for invitations and planning. Document workflows and enterprise deployment packaging are part of pilot evaluation and the enterprise roadmap. Anthropic's hosted document container (`docx`, `pdf`, `xlsx`, `pptx` and the Files API) and Managed Agents are potential provider capabilities, not generally available Arch Studio features. The dated [Google Cloud / Vertex AI comparison](docs/firm-deployment.md#google-cloud-and-vertex-ai-parity) guides enterprise planning, not a shipped adapter.
 
-On an individual assistant, use the OSS plugin or the hosted MCP, not both. Get started with Cloud at [architecturestudio.ai](https://architecturestudio.ai); see [editions](docs/editions.md) for the full comparison.
+There is no public self-serve Cloud signup at `architecturestudio.ai`. Individual users should install the free OSS plugin; existing legacy Hosted MCP preview users should migrate to OSS. The preview is not a paid team tier. Use the OSS plugin or the legacy hosted connection on a given assistant, not both. See [editions](docs/editions.md) for deployment and data boundaries.
 
 ## Commercial services
 
-Arch Studio OSS is open source under the MIT license. If your studio wants help working through these decisions, writing its own skills, moving a team to Arch Studio MCP, training, or support, email ALPA at `hello@alpa.llc`.
+Arch Studio OSS is open source under the MIT license. If your studio wants help working through these decisions, writing its own skills, planning a firm pilot, training, or support, email ALPA at `hello@alpa.llc`.
 
 Choose a [recommended setup](docs/setups.md): zero-CLI, CLI / IDE, or CLI with agent orchestration, on macOS or Windows.
 
@@ -126,7 +125,7 @@ Type `/as:start` in Claude Code, or `$start` in Codex (use the exact name your a
 
 New to AI assistants? Start the six-module course with `/as:learn` (Codex: `$learn`).
 
-For teams, Arch Studio Cloud is a managed deployment and the hosted MCP is connected rather than installed; see [Editions](#editions). Install the plugin or connect the MCP, not both: the MCP delivers instructions only, does not run skills, and cannot reach your local files. The exception is Rhino: the Rhino skills that run helper scripts (`rhino-agent-team`, `rhino-batch-image-export`, `rhino-thinline`, `rhino-axon`, `rhino-bom`, and `rhino-model`'s requirements check) are plugin-only for now, so every teammate in a Rhino team installs the plugin, on the same release ([firm deployment](docs/firm-deployment.md#rhino-agent-teams)). See [release delivery](docs/release-delivery.md).
+For teams, the invitation-only [Arch Studio for Firms pilot](#editions) is scoped separately; local firm rollouts use the free OSS plugin. Existing legacy Hosted MCP preview users should migrate to OSS. The preview delivers instructions, cannot reach local files, and should not be connected alongside the OSS plugin in the same assistant. The Rhino skills that run helper scripts (`rhino-agent-team`, `rhino-batch-image-export`, `rhino-thinline`, `rhino-axon`, `rhino-bom`, and `rhino-model`'s requirements check) are plugin-only for now, so every teammate in a Rhino team installs the plugin on the same release ([firm deployment](docs/firm-deployment.md#rhino-agent-teams)). See [release delivery](docs/release-delivery.md).
 
 ## The basic workflow
 
