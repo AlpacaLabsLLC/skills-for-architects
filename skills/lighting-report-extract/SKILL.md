@@ -1,6 +1,6 @@
 ---
 name: lighting-report-extract
-description: "Check reported lighting quantities and results in supplied simulation PDFs without adding repeated calculation surfaces. Use for scoped luminaire inventories and illuminance results; not simulation or compliance."
+description: "Extract sourced lighting metrics and quantities from reports with units and locations; not lighting design or schedule reconciliation."
 allowed-tools:
   - Read
   - Write

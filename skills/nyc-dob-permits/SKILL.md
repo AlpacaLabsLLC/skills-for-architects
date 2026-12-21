@@ -1,6 +1,6 @@
 ---
 name: nyc-dob-permits
-description: "Look up NYC DOB permits and new-building, alteration, or demolition job filings. Use for filed or permitted work and renovation history; use nyc-dob-violations for violations."
+description: "Look up NYC DOB permits and building, alteration or demolition filings for work history; use nyc-dob-violations for violations and penalties."
 allowed-tools:
   - WebFetch
   - Write

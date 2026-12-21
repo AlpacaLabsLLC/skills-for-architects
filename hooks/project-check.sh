@@ -223,6 +223,8 @@ documents() {  # decisions, the document register and the files that are not in 
       {
         k = key($0); base = k; sub(/.*\//, "", base); folder = k == base ? "the project folder" : substr(k, 1, length(k) - length(base) - 1)
         if (k == base && k ~ /^(PROJECT|AGENTS|CLAUDE|FACTS-HISTORY|DOCUMENTS|TASKS|TIME|TIMELOG|INVOICES|CHANGES)\.(md|csv)$/) next
+        # Registers the construction administration skills start on first use (docs/records/construction.md).
+        if (k ~ /^construction\/(SOV|CERTIFICATES|RFI-LOG|SUBMITTAL-LOG)\.csv$/) next
         if (k == "product-library.csv" || k == "epd-library.csv" || base == "SCHEDULE.csv" || base == "Thumbs.db" || base == "desktop.ini" || base ~ /^~\$/ || base ~ /^Icon.?$/) next
         # Records an earlier project keeps as Markdown files in their own folders.
         if (ENVIRON["MODEL"] == "" && k ~ /^(decisions|meetings|site-reports|proposals|agreement|docs\/plans)\/.*\.md$/) next

@@ -1,6 +1,6 @@
 ---
 name: timetracker
-description: "Reconstruct evidence-based work descriptions and append user-confirmed durations to TIME.csv. Use for time logging and corrections; never infer hours or billing from activity."
+description: "Append confirmed durations and evidence-based work descriptions to TIME.csv; use for time logging or correction, never inferred hours or billing."
 allowed-tools:
   - Read
   - Write

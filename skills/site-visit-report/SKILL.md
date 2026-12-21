@@ -22,6 +22,25 @@ Own authored event documents of kind `site-visit`. Use the [site template](templ
 
 Resolve the project and authorized notes/photos. Distinguish visit, source and created dates. Inspect available photos before describing their content; a filename or caption alone is not visual evidence. Link registered attachments by ID and actual resolved path. This record does not certify code, life-safety, structural, MEP, accessibility, environmental or contractual compliance; route substantive conclusions to the relevant specialist/professional workflow.
 
+## Construction-phase visits
+
+A visit made during construction is the architect's periodic observation of the Work (AIA B101 §3.6.2; find the original through the [source catalog](../../corpus/sources/catalog.json), and read the project's executed agreement for the actual terms). Hold this boundary in every such report:
+
+- **What the visit is for.** To become generally familiar with the progress and quality of the portion of the Work completed, and to determine in general whether the Work observed is being performed in a way that indicates it will conform to the Contract Documents when fully completed. It is not an exhaustive or continuous inspection. Say what was observed, where and when; never state or imply that unobserved Work conforms.
+- **What the report records.** Progress, and observed deviations from the Contract Documents, the contractor's most recent schedule, and defects and deficiencies, each cited to the drawing, specification section or schedule activity it is measured against.
+- **What the report never does.** It never directs or advises on the contractor's construction means, methods, techniques, sequences or procedures, and never on jobsite safety precautions and programs. Those are the contractor's alone. Write the observed condition and the requirement it departs from, not how to fix it: "anchor spacing at grid C observed at about 900 mm; detail 5/A-501 shows 600 mm", not "add anchors" or "re-shore before pouring". Do not write stop-work or corrective instructions. An apparent safety hazard is reported at once to the contractor's superintendent and the owner as an observation, and recorded as reported.
+- **What the report does not decide.** Rejecting Work, requiring testing, certifying payment and changing the contract are the architect's separate decisions. The report offers them as follow-ups and hands a cost or time consequence to [change-order](../change-order/SKILL.md).
+
+## Running field-deviation and punch list (optional)
+
+Use this mode when the user asks to track deviations or punch-list items across visits. It adds the template's **Open Items** table; a visit without it is unchanged.
+
+- **Stable item ID.** Each item gets a permanent ID in the project's own style, or `FD-001` for a field deviation and `PL-001` for a punch-list item. An ID is never reused or renumbered, including after the item is resolved.
+- **Each item has** location (level, room or grid), trade, the observed condition with the Contract Document it departs from, the date first recorded, status `open` or `resolved`, and a link to its photograph by registered ID and resolved path.
+- **Carry forward.** Start from the latest registered site-visit report for the project. Copy every open item with its ID, first-recorded date and earlier photographs unchanged. Add what was observed today. An item not looked at today stays `open` and says "Not observed this visit"; it is never dropped and never resolved by silence.
+- **Resolve only on observation.** Mark an item `resolved` only when its correction was directly observed on this visit, with the date and a new photograph. A participant's statement that it was fixed is reported information: the item stays `open`.
+- The list records observed non-conformance. It is not an instruction to the contractor on how to correct the Work, and it is not a list of all defects: Work not listed is not thereby accepted.
+
 ## Before changing records
 
 Before persistent changes, follow the [native mutation sequence](../../docs/workspace-model.md#native-mutation-sequence): **Inspect → Prepare → Verify preparation → Apply → Verify result → Complete**. Inspect pending work first. Finish and verify preparation before the first canonical write: separately reread every saved original and prepared file, check its complete actual bytes, establish durable saving, and inspect actual permissions, ownership and ACLs. Merely writing recovery files does not finish verification. Apply only that verified group of files. Mark complete only after fresh readback validates the entire affected result and its relationships. Read-only requests and inline drafts need no publication sequence.

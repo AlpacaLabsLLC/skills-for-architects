@@ -1,6 +1,6 @@
 ---
 name: mobility-analysis
-description: "Research transit, walking, cycling, pedestrian infrastructure, and airport access for a site. Use for mobility, accessibility, or walkability questions tied to a location."
+description: "Research transit, walking, cycling and airport access around a site with cited sources; not demographic research or code accessibility certification."
 allowed-tools:
   - WebSearch
   - WebFetch

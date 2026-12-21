@@ -1,6 +1,6 @@
 ---
 name: rhino-axon
-description: "The view for an axonometric sheet from a Rhino 9 model: camera and projection, exclusions and cut-away crop, hidden-line occlusion, joint and detail-cut selection, and the building lock, handing linework and cut faces to rhino-thinline. Use when the user asks for an axonometric, axon sheet or exploded axon from a Rhino model; read rhino-thinline too, for the conventions. Not for coloured images or renders, and it never edits the model to get a view."
+description: "Choose camera, cut-away and detail views for Rhino 9 axonometric sheets; hand linework to rhino-thinline, without editing the model or rendering."
 ---
 
 # /as:rhino-axon

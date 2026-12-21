@@ -1,6 +1,6 @@
 ---
 name: studio-feedback
-description: "Prepare a user-reviewed Arch Studio bug report or feature request for GitHub. Use when the user runs /as:studio-feedback, says \"report a bug\", \"this skill broke\", \"send feedback\", or requests a feature. Do not use for Claude Code's native /feedback command."
+description: "Prepare a reviewed Arch Studio bug report or feature request for GitHub; not the host's native feedback command or automatic issue submission."
 allowed-tools:
   - Read
   - Bash

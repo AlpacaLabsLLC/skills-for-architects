@@ -1,0 +1,20 @@
+{
+  "ref": "PCO-003",
+  "currency": "USD",
+  "rounding": "0.01",
+  "lines": [
+    {"description": "Additional blocking at reception desk", "qty": "24", "unit": "h", "rate": "85.00", "amount": "2040.00", "rate_key": "carpenter"},
+    {"description": "Plywood backing", "qty": "36", "unit": "m2", "rate": "42.50", "amount": "1530.00"},
+    {"description": "Relocate two floor boxes", "qty": "2", "unit": "ea", "rate": "1450.00", "amount": "2900.00"},
+    {"description": "Omitted vinyl base", "type": "deduct", "qty": "60", "unit": "m", "rate": "-6.50", "amount": "-390.00"}
+  ],
+  "markups": [
+    {"label": "Overhead", "rate_percent": "10", "max_rate_percent": "10", "base": "subtotal", "amount": "608.00"},
+    {"label": "Profit", "rate_percent": "5", "max_rate_percent": "5", "base": "running", "amount": "334.40"}
+  ],
+  "tax": {"rate_percent": "8", "base": "running", "amount": "561.79"},
+  "stated": {"subtotal": "6080.00", "total": "7584.19"},
+  "contract_rates": [
+    {"key": "carpenter", "unit": "h", "rate": "85.00"}
+  ]
+}

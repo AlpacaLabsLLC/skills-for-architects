@@ -230,7 +230,7 @@ Accepting a proposal does not automatically change project status, create agreem
 
 ## Scope-guard integration
 
-- `/as:tasklist` and `/as:workplan` consult `agreement/AGREEMENT.md` when it exists and surface `needs-SOW` or `out-of-scope` findings before recording work.
+- `/as:tasklist` and the assistant's plan mode consult `agreement/AGREEMENT.md` when it exists and surface `needs-SOW` or `out-of-scope` findings before recording work.
 - Project status and scope guards are advisory. A closed or unusual status produces a clear preview warning, but never blocks the architect's confirmed decision.
 - `/as:project status` reports project type/status and, when present, the agreement term and invoice cap consumption.
 - Dispatcher routing sends proposal work to `/as:proposal`, agreement and scope questions to `/as:agreement`, and billing questions to `/as:invoice`.
@@ -271,7 +271,7 @@ There is no entity conversion migration. Internal work, opportunities, and commi
 | `/as:agreement` | Optionally promote from the same project's accepted proposal; cite its path and checksum rather than copy it; offer optional status handoff |
 | `/as:invoice` | Remains project-local; initialize only when requested; retain deterministic ledger calculations |
 | `/as:tasklist` | Accept every resolved project after confirmation; warn on unusual status; allow views filtered by type/status; retain advisory scope check |
-| `/as:workplan` | Retain conditional agreement scope check |
+| the assistant's plan mode | Retain conditional agreement scope check |
 | Tests and docs | Replace three-entity and global-proposal assumptions; add naming, lifecycle, migration, and casing contracts |
 
 The current commercial-records branch is useful source work but does not yet match this plan. In particular, its studio-wide proposal register and numbering must be removed before release.

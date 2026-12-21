@@ -1,6 +1,6 @@
 ---
 name: product-research
-description: "Find and compare current FF&E candidates from a design brief, with sourced purchasing facts and optional CSV-library save. Use to research or source products; not to match from an image or pair coordinating items."
+description: "Source FF&E candidates from a design brief with purchasing evidence; not image matching, complementary pairings or schedule adoption."
 allowed-tools:
   - Read
   - Write

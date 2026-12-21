@@ -6,7 +6,6 @@
   "scope": "Existing NYC zoning and general site investigation procedures.",
   "members": [
     "skill:zoning-analysis-nyc",
-    "skill:zoning-envelope",
     "skill:environmental-analysis",
     "skill:mobility-analysis",
     "skill:demographics-analysis",

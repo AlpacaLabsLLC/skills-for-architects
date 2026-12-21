@@ -1,6 +1,6 @@
 ---
 name: product-enrich
-description: "Enrich FF&E schedule rows with categories, colors, materials, and style tags. Use to tag, categorize, or fill those missing fields; not to research new products."
+description: "Fill categories, colors, materials and style tags in FF&E rows from evidence; not sourcing new products, cleaning formats or adopting schedules."
 allowed-tools:
   - Read
   - Write

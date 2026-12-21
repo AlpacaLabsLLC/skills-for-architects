@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "skillId": "skill:start",
+  "mode": "conversation-only",
+  "files": [
+    {
+      "path": "skills/start/references/conversation-knowledge.md",
+      "sha256": "721563b0329724297f41a8fe5fa2676a552682c403fb2c43677fa4c91f184a5b"
+    },
+    {
+      "path": "skills/start/references/access-and-installation.md",
+      "sha256": "bf5c53f1168e22949216bb4f74074129eaf4dd32623913f6b9f2a0848f864c5c"
+    },
+    {
+      "path": "skills/start/references/capability-observations.md",
+      "sha256": "af514f45858cb8fc2536de365f2a97b95d696825ea3345f79334773b536c8520"
+    },
+    {
+      "path": "skills/start/references/case-handoff.md",
+      "sha256": "6948629fb030a672f5454ac494eed12a0583e14fea62d38a1b1cee9ae8088cf4"
+    }
+  ]
+}

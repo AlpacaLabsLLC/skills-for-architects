@@ -1,6 +1,6 @@
 ---
 name: product-spec-pdf-parser
-description: "Extract sourced FF&E specifications from supplied product PDFs into reviewable structured data. Use for fact sheets, spec sheets and price books; not web-page capture, EPD extraction or automatic schedule adoption."
+description: "Extract sourced FF&E facts from specification PDFs or price books; not web capture, EPD extraction, library saves or schedule adoption."
 allowed-tools:
   - Read
   - Write

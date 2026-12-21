@@ -1,6 +1,6 @@
 ---
 name: studio
-description: "Open, inspect or configure an Arch Studio workspace and register projects. Use for studio administration; direct domain skills and tools-only use remain available."
+description: "Inspect or configure studios, register projects and manage installed update preferences; not domain tasks, project facts or project-owned registers."
 allowed-tools:
   - Read
   - Write
@@ -66,6 +66,18 @@ Only studio owns `.mcp.json`, at studio root. Setup leaves it empty; connector c
 General domain work goes to the skill that owns it, with scope, completed outputs and existing authorization; an explicit studio administration task stays here. Do not claim that instructions or a welcome executed a workflow.
 
 ## Optional preferences and connectors
+
+### Installed update checks
+
+Route `/as:studio updates disable`, `/as:studio updates enable` and `/as:studio updates status` here. These routes manage only the installed Claude Code package's update notices, as described in [data governance](../../docs/data-governance.md); they require no studio setup. Other hosts and MCP delivery have no lifecycle hook: report the feature unavailable there without creating package state.
+
+Use the same state directory as `hooks/version-check.sh`: `ARCHITECTURE_STUDIO_STATE_DIR` when set, otherwise `$HOME/.claude`. The marker is `.architecture-studio-update-check-disabled` inside that directory. Inspect the actual host and environment before acting; do not run the hook to check status because it can make a network request.
+
+- **disable:** create the empty marker with the host's native file tools and verify it exists. This is the persistent equivalent of `AS_UPDATE_CHECK_DISABLED=1`.
+- **enable:** remove only that marker and verify absence. If `AS_UPDATE_CHECK_DISABLED=1` is still set, report that update notices remain disabled and tell the user to unset it in the host's environment; do not silently edit shell or host configuration.
+- **status:** read the marker and `AS_UPDATE_CHECK_DISABLED` without writing or making network requests. Either the marker or an environment value of `1` disables update notices; otherwise they are enabled, subject to the hook's daily cache. Report both inputs and the effective result.
+
+These routes do not change anonymous usage telemetry, its separate `AS_TELEMETRY_DISABLED` setting, the install ID or the version cache. Apply existing authorization to the requested marker change, preserve unrelated files and report actual readback.
 
 Use `studio.preference` only for the optional default-assistant choice, applying the [preference protocol](references/assistant-preference.md) with the verified native instruction mechanism and concrete authorized diff. No persistence claim follows from connection or a saved file alone. MCP background lifecycle update checks remain unavailable; do not invoke installed-package update operations through this workflow.
 

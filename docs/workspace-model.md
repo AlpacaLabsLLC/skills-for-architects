@@ -12,6 +12,7 @@ This file holds the rules every record shares. Read the file for the register yo
 | Tasks | [tasks](records/tasks.md) |
 | Time | [time](records/time.md) |
 | Invoices | [invoices](records/invoices.md) |
+| Construction changes, contractor certificates, RFI and submittal logs, schedule audits | [construction](records/construction.md) |
 | Proposals and agreements | [commercial records](records/commercial.md) |
 | Upgrade a task register, or undo an upgrade | [upgrade](records/upgrade.md) |
 
@@ -133,6 +134,7 @@ TASKS.csv           # absent locally when the studio owns portfolio tasks
 TIME.csv            # on first use
 INVOICES.csv        # on first use
 CHANGES.csv         # on first use
+construction/       # on first use: SOV.csv, CERTIFICATES.csv, RFI-LOG.csv, SUBMITTAL-LOG.csv
 FACTS-HISTORY.md    # on first use
 AGENTS.md / CLAUDE.md
 .agents/skills/ / .claude/skills/
@@ -170,14 +172,17 @@ Before writing or sending any message for a project, follow the [correspondence 
 | Sent messages | receive → kind `correspondence` |
 | Meeting/event account | meeting-minutes → kind `meeting` |
 | Site observations and limitations | site-visit-report → kind `site-visit` |
-| Durable work plan | workplan → kind `plan` |
+| Durable work plan | Assistant planning, registered through receive → kind `plan` |
 | Proposal terms and lifecycle | proposal → kind `proposal` |
 | Governing agreements/SOWs/amendments | agreement → kinds `agreement`, `contract` |
 | Sourced agreement context and scope | agreement → bounded Agreement section in PROJECT.md |
 | Action lifecycle | tasklist → canonical TASKS.csv |
 | Confirmed duration | timetracker → TIME.csv |
 | Billing facts/history | invoice → INVOICES.csv; issued artifact kind `invoice` |
-| Project change register | CHANGES.csv defined; no automated writer in R4 |
+| Project change register: proposed, directed and approved construction changes | change-order → CHANGES.csv, or the register the project already keeps |
+| Contract Schedule of Values and contractor certificates | payment-certificate → construction/SOV.csv and construction/CERTIFICATES.csv, or the workbook the project already keeps. Never INVOICES.csv |
+| RFI and submittal logs | rfi-submittal → construction/RFI-LOG.csv and construction/SUBMITTAL-LOG.csv, or the logs the project already keeps |
+| Contractor schedule audit | schedule-audit → an authored report; the schedule stays the contractor's |
 | Adopted scope schedule | master-schedule → resolved SCHEDULE.csv |
 | Reusable product / optional EPD data | product-library / existing explicit-save EPD owners |
 
@@ -187,7 +192,7 @@ Receive owns the document-register procedure. Other authored-record owners follo
 
 Registers are UTF-8 with RFC-style CSV quoting and a header row. Empty cells mean unknown or not supplied, never zero or inferred permission. **Every write keeps the file's line endings, in every layout.** Before appending to, changing or rewriting TASKS.csv, TIME.csv, DOCUMENTS.csv, any other register or PROJECT.md, including an upgrade or an undo, check how its existing lines end: if they end in CRLF, every new or rewritten line and any line ending added before a new row end in CRLF too; if LF, then LF. A rewritten file ends the way the original did, with or without a final line ending. Never mix them, and read the file back to confirm. Each register file above states its current header; new document rows are also described by `schema/documents.schema.json`. A malformed file is never rewritten.
 
-CHANGES.csv is defined without an automated writer:
+CHANGES.csv has a basic layout, below, and a [construction layout](records/construction.md#changes-changescsv) that adds cost, time and approval columns. `change-order` writes it:
 
 ```text
 id,description,status,source,document_ids,date,notes
@@ -209,4 +214,4 @@ An earlier project has `Format version` 3 in PROJECT.md and no `Document model` 
 
 ### Registers that have not been started
 
-PROJECT.md links each register the project uses. A linked register that is missing is an error: report it, and do not create an empty one in its place. When PROJECT.md has no link to TIME.csv, INVOICES.csv or CHANGES.csv and the file does not exist, that register has not been started. Read-only work says so. The first authorized row creates the file with its current header and adds its link under Project records in PROJECT.md, as one recoverable set. For TIME.csv, follow [the first time entry](#the-first-time-entry) instead: the file first, then its link. If an earlier register of the same kind exists, such as TIME.md, stop and ask instead of starting a second one.
+PROJECT.md links each register the project uses. A linked register that is missing is an error: report it, and do not create an empty one in its place. When PROJECT.md has no link to TIME.csv, INVOICES.csv or CHANGES.csv and the file does not exist, that register has not been started. Read-only work says so. The first authorized row creates the file with its current header and adds its link under Project records in PROJECT.md, as one recoverable set. For TIME.csv, follow [the first time entry](#the-first-time-entry) instead: the file first, then its link. If an earlier register of the same kind exists, such as TIME.md, stop and ask instead of starting a second one. The [construction registers](records/construction.md) under `construction/` follow the same rule.

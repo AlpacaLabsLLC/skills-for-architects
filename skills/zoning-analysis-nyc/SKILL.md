@@ -1,6 +1,6 @@
 ---
 name: zoning-analysis-nyc
-description: "Analyze NYC lot zoning, FAR, height, setbacks, uses, and buildable envelope from PLUTO and the Zoning Resolution, with an optional 3D view of the envelope. Use for \"what can I build\" or to see buildable massing in 3D; use nyc-bsa for relief."
+description: "Analyze NYC as-of-right lot uses, FAR, height and setbacks with an optional 3D envelope view; use nyc-bsa for variances, special permits and relief."
 allowed-tools:
   - Read
   - Write

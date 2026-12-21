@@ -1,0 +1,17 @@
+{
+  "certificate_no": "4",
+  "period_end": "2026-05-31",
+  "currency": "USD",
+  "received": "2026-06-02",
+  "review_days": 7,
+  "contract": {"original_sum": "1250000.00", "approved_changes": "15250.00", "revised_sum": "1265250.00"},
+  "retainage": {"work_percent": "10", "stored_percent": "10"},
+  "stated": {
+    "total_completed_and_stored": "679025.00",
+    "retainage": "67902.50",
+    "earned_less_retainage": "611122.50",
+    "previous_certificates": "432000.00",
+    "current_payment_due": "179122.50",
+    "balance_to_finish": "654127.50"
+  }
+}

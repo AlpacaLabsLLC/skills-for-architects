@@ -1,6 +1,6 @@
 ---
 name: product-spec-bulk-fetch
-description: "Extract structured FF&E product data from a list of product URLs into a schedule. Use to pull or bulk-import product-page data; not for PDF catalogs."
+description: "Extract structured FF&E data from a list of product URLs into a schedule; use product-url-clip for one page and product-spec-pdf-parser for PDFs."
 allowed-tools:
   - Read
   - Write

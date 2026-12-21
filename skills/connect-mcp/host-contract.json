@@ -1,0 +1,41 @@
+{
+  "path": "skills/connect-mcp/SKILL.md",
+  "responsibility": "Connect a user-supplied MCP server in your assistant, keep credentials local and out of git, and verify live tool discovery before use.",
+  "inputs": "User-supplied server documentation, endpoint or launch command, host/version, platform and configuration scope; credentials entered locally only.",
+  "owned_records": [],
+  "non_owned_records": [
+    "PROJECT.md",
+    "STUDIO.md",
+    "TASKS.csv",
+    "TIME.csv",
+    "DOCUMENTS.csv"
+  ],
+  "delegation": "inherit-scope-target-permissions-and-evidence",
+  "modes": [
+    {
+      "mode": "answer"
+    },
+    {
+      "mode": "file-read"
+    },
+    {
+      "mode": "file-output",
+      "when": "Only for authorized host connection configuration edits, with preview, secret hygiene and fresh readback.",
+      "required": [
+        "file.read",
+        "file.write"
+      ],
+      "optional": [
+        "process.run"
+      ]
+    },
+    {
+      "mode": "delegate"
+    }
+  ],
+  "execution": {
+    "model": "harness-native",
+    "contract": "skills/connect-mcp/SKILL.md",
+    "operations": []
+  }
+}

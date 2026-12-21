@@ -1,6 +1,6 @@
 ---
 name: start
-description: "Arch Studio's start page and help: what is installed and connected, what it can do, which skills there are, and how to connect or fix it. Use for start, welcome, help, what can it do, is Arch Studio installed or working, or how do I begin. Read-only: runs no task and changes nothing."
+description: "Arch Studio help: what can it do, which skills there are, how do I begin, and connection troubleshooting. Read-only; no domain task execution."
 allowed-tools:
   - Read
   - Glob
@@ -72,7 +72,7 @@ A product link or PDF explicitly offered for a cut sheet still goes to [product-
 
 ## What it can do
 
-For specialist roles, read [on-demand agent definitions](../../docs/agents.md): distinguish packaged Markdown from actual host registration, and do not spawn anything from this read-only start page. Agent definitions are separate from the 69 skills; there is no standalone Workflows inventory.
+For specialist roles, read [on-demand agent definitions](../../docs/agents.md): distinguish packaged Markdown from actual host registration, and do not spawn anything from this read-only start page. Agent definitions are separate from the 67 skills; there is no standalone Workflows inventory.
 
 Read the [component registry](../../corpus/components.json) and the [practice areas](../../docs/practice-clusters.md), and answer from them, not from memory.
 
@@ -84,11 +84,11 @@ A description that says a skill is now part of another, or is retiring, means it
 
 ## Connect or fix
 
-Read the [support knowledge](../support/references/conversation-knowledge.md) first, then only what the question needs:
+Read the [support knowledge](references/conversation-knowledge.md) first, then only what the question needs:
 
-- Connecting, installing, signing in or memory: [access and installation](../support/references/access-and-installation.md)
-- Google, Miro or Figma: [capability observations](../support/references/capability-observations.md)
-- A support case or moving a conversation to or from email: [case handoff](../support/references/case-handoff.md)
+- Connecting, installing, signing in or memory: [access and installation](references/access-and-installation.md)
+- Google, Miro or Figma: [capability observations](references/capability-observations.md)
+- A support case or moving a conversation to or from email: [case handoff](references/case-handoff.md)
 
 Those files are also written for email support, so the parts about email cases apply only there. Answer from the error text and what you can see in this session, say what you could not check, and give one next step. Ask at most one question. Never ask for a password, key or token. This skill explains; the user makes the change, or asks for it as separate work.
 

@@ -1,6 +1,6 @@
 ---
 name: schedule-quantity-reconcile
-description: "Compare scoped quantity snapshots and explain matches, missing rows and conflicts. Use to reconcile drawing, report or schedule counts; not to extract source documents or update adopted records."
+description: "Compare scoped quantity snapshots and explain matches, missing rows and conflicts; not source extraction or changes to adopted schedule records."
 allowed-tools:
   - Read
   - Write

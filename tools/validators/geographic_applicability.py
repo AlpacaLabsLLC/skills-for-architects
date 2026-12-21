@@ -15,7 +15,6 @@ LIMITATIONS = {
     'nyc-records': 'Existing NYC procedure only. Verify exact property, issuing agency, dataset coverage and observation period; absence of records is not clearance.',
     'nyc-zoning': 'Existing NYC zoning procedure only. Every controlling provision, edition, amendment, date and site condition remains to be verified.',
     'jurisdiction-calculation': 'Jurisdiction-dependent occupant-load method. Bundled IBC factors are comparison data, never proof of adoption or a substitute for local rules.',
-    'input-report': 'Render supplied report evidence and limitations without recalculating or certifying zoning applicability.',
     'us-explanation': 'US professional-practice orientation only. No workspace is required; no local legal or worldwide practice claim is established.',
     'source-health': 'Registered source reachability and identity only. Reachable or indexed sources do not establish geographic, legal or execution applicability.',
 }
@@ -140,11 +139,6 @@ def assess(document, request, root=ROOT):
     if profile == 'jurisdiction-calculation' and jurisdiction != 'jurisdiction:us' and not jurisdiction.startswith('jurisdiction:us-'):
         if not request.get('local_rule_reference'):
             missing('Outside the US, obtain the local occupancy table/reference; do not load or use bundled IBC factors.')
-    if profile == 'input-report':
-        if 'input_report' not in request:
-            missing('Provide the selected input report, its date or explicit unknown, and its limitations; rendering does not establish applicability.')
-        else:
-            result['input_report'] = request['input_report']
     return result
 
 

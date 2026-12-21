@@ -55,7 +55,7 @@ class Capabilities(unittest.TestCase):
         required = {'skill:lighting-report-extract', 'skill:schedule-quantity-reconcile',
                     'skill:product-data-import', 'skill:product-cut-sheet', 'skill:ffe-spec-book',
                     'skill:product-library', 'skill:product-spec-pdf-parser', 'skill:product-url-clip',
-                    'skill:studio', 'skill:project', 'skill:workplan', 'skill:start'}
+                    'skill:studio', 'skill:project', 'skill:start'}
         self.assertTrue(required <= {row['id'] for row in definitions})
         bodies = {row['path']: (self.root / row['path']).read_text().split('\n---\n', 1)[1] for row in definitions}
         first = capabilities.generate(self.root, write=True)
@@ -144,7 +144,6 @@ class Capabilities(unittest.TestCase):
         self.assertIn('tools/transformers/evidence-contracts.md', rows['skill:product-data-cleanup']['references'])
         self.assertTrue({'tools/validators/ffe-audit-contract.md', 'schema/ffe-audit.schema.json'}
                         <= set(rows['skill:product-audit']['references']))
-        self.assertIn('rules/professional-disclaimer.md', conditional['skill:workplan'])
         self.assertIn('docs/workspace-model.md', rows['skill:studio']['references'])
         self.assertIn('skills/project/references/context-resolution.md', rows['skill:studio']['references'])
         self.assertFalse(any('/scripts/' in ref or ref.endswith('.py') for ref in rows['skill:studio']['references']))

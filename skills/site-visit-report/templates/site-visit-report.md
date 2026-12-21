@@ -18,6 +18,10 @@
 - **Included:** [Locations, systems, or activities intended for observation]
 - **Excluded:** [Areas or systems outside this visit]
 
+## Basis of Observation
+
+[Construction-phase visits only; delete for other visits.] This visit was a periodic observation to become generally familiar with the progress and quality of the Work completed and to determine in general whether the Work observed is being performed in accordance with the Contract Documents. It was not an exhaustive or continuous inspection. This report does not direct the contractor's construction means, methods, techniques, sequences or procedures, or jobsite safety precautions and programs, which remain the contractor's responsibility. Work not observed or not listed is neither accepted nor approved.
+
 ## Direct Observations
 
 ### O1 — [Short label]
@@ -54,6 +58,18 @@
 
 - [Area not accessed, finish concealing work, lighting, equipment, testing, or documentation limitation]
 - [State `Not observed`; never substitute “no issue observed”]
+
+## Open Items (Field Deviations and Punch List)
+
+[Optional running list; delete when not used. Carry every open item forward from the previous report with its ID unchanged.]
+
+| ID | Location | Trade | Observed condition and Contract Document reference | First recorded | Status | Photo | Resolved on / this visit |
+|---|---|---|---|---|---|---|---|
+| FD-001 | [Level, room or grid] | [Trade] | [Condition observed; drawing or specification section it departs from] | YYYY-MM-DD | open | P1 | [Observed this visit / Not observed this visit] |
+| PL-001 | [Level, room or grid] | [Trade] | [Condition observed] | YYYY-MM-DD | resolved | P2 | [YYYY-MM-DD, correction directly observed] |
+
+- **Carried forward from:** [Previous site-visit document ID, or First list]
+- **Counts:** [n] open, [n] resolved this visit, [n] new this visit
 
 ## Issues Requiring Review
 

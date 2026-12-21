@@ -1,6 +1,6 @@
 ---
 name: product-url-clip
-description: "Capture one supplied product URL as auditable, unadopted FF&E evidence and inspect its retained history. Use to clip a page or review prior captures; not to save a library product or adopt a schedule item."
+description: "Capture one product URL as auditable, unadopted evidence and inspect capture history; not bulk extraction, library saving or schedule adoption."
 allowed-tools:
   - Read
   - Write

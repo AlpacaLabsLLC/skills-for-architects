@@ -1,6 +1,6 @@
 ---
 name: spec-writer
-description: "Prepare Project Manual specification sections from accepted project requirements using CSI MasterFormat identities, three-part sections and review flags. Use for design requirements; use product-cut-sheet for source-faithful product entries and epd-to-spec for EPD requirements."
+description: "Draft Project Manual sections from accepted requirements using CSI identities and review flags; not source-faithful cut sheets or EPD-only requirements."
 allowed-tools:
   - Read
   - Write

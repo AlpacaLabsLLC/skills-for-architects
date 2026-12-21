@@ -1,6 +1,6 @@
 ---
 name: learn
-description: "Guided, hands-on course teaching architects how to use Codex or Claude Code — six short modules, each built around an exercise on a bundled sandbox project (a fictional Brooklyn art museum expansion). Resumable across sessions via PROGRESS.md. Use when the user runs $learn or /as:learn, says they're new to AI-assisted project work, or asks how to learn it."
+description: "Teach architects Codex or Claude Code through sandbox exercises. Use when new to AI-assisted project work or asking how to learn it; not live project setup."
 allowed-tools:
   - Read
   - Write

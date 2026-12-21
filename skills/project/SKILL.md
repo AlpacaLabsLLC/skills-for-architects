@@ -1,6 +1,6 @@
 ---
 name: project
-description: "Initialize or inspect a project, maintain sourced current facts and record durable decisions. Use for project context or remember-this requests; other record types retain their owners."
+description: "Initialize or inspect projects, maintain sourced current facts and record durable decisions; other registers and studio administration keep their owners."
 allowed-tools:
   - Read
   - Write

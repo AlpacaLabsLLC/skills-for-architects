@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Project xmlns="http://schemas.microsoft.com/project">
+  <Name>Sample update</Name>
+  <StatusDate>2026-06-01T17:00:00</StatusDate>
+  <MinutesPerDay>480</MinutesPerDay>
+  <Tasks>
+    <Task><UID>0</UID><ID>0</ID><Name>Sample update</Name><Summary>1</Summary><Start>2026-05-04T08:00:00</Start><Finish>2026-07-03T17:00:00</Finish></Task>
+    <Task><UID>11</UID><ID>1</ID><Name>Demolition</Name><Summary>0</Summary><Milestone>0</Milestone><Critical>1</Critical>
+      <Start>2026-05-04T08:00:00</Start><Finish>2026-05-15T17:00:00</Finish><Duration>PT80H0M0S</Duration><TotalSlack>0</TotalSlack>
+      <PercentComplete>100</PercentComplete><ActualStart>2026-05-04T08:00:00</ActualStart><ActualFinish>2026-05-15T17:00:00</ActualFinish>
+      <ConstraintType>0</ConstraintType>
+      <Baseline><Number>0</Number><Start>2026-05-04T08:00:00</Start><Finish>2026-05-15T17:00:00</Finish></Baseline></Task>
+    <Task><UID>12</UID><ID>2</ID><Name>Framing</Name><Summary>0</Summary><Milestone>0</Milestone><Critical>1</Critical>
+      <Start>2026-05-18T08:00:00</Start><Finish>2026-06-12T17:00:00</Finish><Duration>PT160H0M0S</Duration><TotalSlack>-24000</TotalSlack>
+      <PercentComplete>50</PercentComplete><ActualStart>2026-05-18T08:00:00</ActualStart>
+      <ConstraintType>0</ConstraintType>
+      <PredecessorLink><PredecessorUID>11</PredecessorUID><Type>1</Type><LinkLag>0</LinkLag></PredecessorLink>
+      <Baseline><Number>0</Number><Start>2026-05-18T08:00:00</Start><Finish>2026-06-05T17:00:00</Finish></Baseline></Task>
+    <Task><UID>13</UID><ID>3</ID><Name>Drywall</Name><Summary>0</Summary><Milestone>0</Milestone><Critical>1</Critical>
+      <Start>2026-06-15T08:00:00</Start><Finish>2026-07-03T17:00:00</Finish><Duration>PT120H0M0S</Duration><TotalSlack>-24000</TotalSlack>
+      <PercentComplete>0</PercentComplete>
+      <ConstraintType>2</ConstraintType><ConstraintDate>2026-06-15T08:00:00</ConstraintDate>
+      <PredecessorLink><PredecessorUID>12</PredecessorUID><Type>1</Type><LinkLag>0</LinkLag></PredecessorLink>
+      <Baseline><Number>0</Number><Start>2026-06-08T08:00:00</Start><Finish>2026-06-26T17:00:00</Finish></Baseline></Task>
+    <Task><UID>14</UID><ID>4</ID><Name>Ready for furniture</Name><Summary>0</Summary><Milestone>1</Milestone><Critical>1</Critical>
+      <Start>2026-07-03T17:00:00</Start><Finish>2026-07-03T17:00:00</Finish><Duration>PT0H0M0S</Duration><TotalSlack>-24000</TotalSlack>
+      <PercentComplete>0</PercentComplete><ConstraintType>0</ConstraintType>
+      <PredecessorLink><PredecessorUID>13</PredecessorUID><Type>1</Type><LinkLag>0</LinkLag></PredecessorLink>
+      <Baseline><Number>0</Number><Start>2026-06-26T17:00:00</Start><Finish>2026-06-26T17:00:00</Finish></Baseline></Task>
+  </Tasks>
+</Project>

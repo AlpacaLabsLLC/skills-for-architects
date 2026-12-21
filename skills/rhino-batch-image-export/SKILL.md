@@ -1,6 +1,6 @@
 ---
 name: rhino-batch-image-export
-description: "Batch-export view images of a Rhino 9 model (options, views, layer sets) in one display mode, each file checked against the mode: a blank image, or colour in a mode that must have none, fails the batch. Sets up the display modes, views and materials the export needs. Use when the user asks for a batch of captures or viewport images of options, views or layer sets, or for images in a display mode. Not for photorealistic rendering, or black and white vector sheets, which rhino-thinline makes."
+description: "Batch-export checked Rhino 9 viewport images across options, views or layer sets in one mode; not photorealistic rendering or vector drawing sheets."
 ---
 
 # /as:rhino-batch-image-export

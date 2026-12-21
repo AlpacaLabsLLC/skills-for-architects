@@ -1,6 +1,6 @@
 ---
 name: nyc-landmarks
-description: "Check whether a NYC building is landmarked or in a historic district using LPC data. Use when the user asks \"is this building landmarked\", whether a site sits in a historic district, or whether LPC review applies. NYC only."
+description: "Check NYC LPC landmark and historic-district status and review applicability from official records; not zoning controls or permit history."
 allowed-tools:
   - WebFetch
   - Write

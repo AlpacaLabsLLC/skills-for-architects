@@ -7,13 +7,14 @@ A listed procedure is not proof of executable tooling, legal coverage or a valid
 
 | Cluster | Public procedures | Geographic declaration |
 |---|---|---|
+| [Construction Administration](../clusters/construction-administration.json) | `change-order`, `payment-certificate`, `schedule-audit`, `rfi-submittal`, `site-visit-report`, `meeting-minutes` | No cluster-wide coverage; inspect individual skill |
 | [Due Diligence](../clusters/due-diligence.json) | `nyc-property-report`, `nyc-acris`, `nyc-bsa`, `nyc-dob-permits`, `nyc-dob-violations`, `nyc-hpd`, `nyc-landmarks`, `site-history` | jurisdiction:us-ny-nyc |
-| [Firm Operations](../clusters/firm-operations.json) | `studio`, `studio-feedback`, `proposal`, `agreement`, `invoice`, `skill-maker`, `learn`, `tool-catalog`, `start`, `support`, `slide-deck-generator`, `color-palette-generator`, `resize-images` | No cluster-wide coverage; inspect individual skill |
+| [Firm Operations](../clusters/firm-operations.json) | `studio`, `studio-feedback`, `proposal`, `agreement`, `invoice`, `skill-maker`, `learn`, `start`, `connect-mcp` | No cluster-wide coverage; inspect individual skill |
 | [Materials & FF&E](../clusters/materials-ffe.json) | `master-schedule`, `product-data-cleanup`, `product-data-import`, `product-enrich`, `product-image-processor`, `product-match`, `product-pair`, `product-research`, `product-spec-bulk-fetch`, `product-spec-pdf-parser`, `csv-to-sif`, `sif-to-csv`, `product-audit`, `product-cut-sheet`, `ffe-spec-book`, `product-library`, `product-url-clip`, `drawing-quantity-extract`, `schedule-quantity-reconcile`, `lighting-report-extract` | No cluster-wide coverage; inspect individual skill |
 | [3D / BIM modeling](../clusters/modeling.json) | `rhino-setup`, `rhino-model`, `rhino-batch-image-export`, `rhino-thinline`, `rhino-axon`, `rhino-bom`, `rhino-agent-team` | No cluster-wide coverage; inspect individual skill |
 | [Space programming](../clusters/programming.json) | `workplace-programmer`, `occupancy-calculator` | jurisdiction:us-ny-nyc |
-| [Project Management](../clusters/project-management.json) | `project`, `workplan`, `tasklist`, `timetracker`, `meeting-minutes`, `site-visit-report`, `agreement`, `architecture-knowledge`, `discovery-research`, `receive` | No cluster-wide coverage; inspect individual skill |
-| [Site & Zoning](../clusters/site-zoning.json) | `zoning-analysis-nyc`, `zoning-envelope`, `environmental-analysis`, `mobility-analysis`, `demographics-analysis`, `site-history` | jurisdiction:us-ny-nyc |
+| [Project Management](../clusters/project-management.json) | `project`, `tasklist`, `timetracker`, `meeting-minutes`, `site-visit-report`, `agreement`, `architecture-knowledge`, `discovery-research`, `receive` | No cluster-wide coverage; inspect individual skill |
+| [Site & Zoning](../clusters/site-zoning.json) | `zoning-analysis-nyc`, `environmental-analysis`, `mobility-analysis`, `demographics-analysis`, `site-history` | jurisdiction:us-ny-nyc |
 | [Specifications](../clusters/specifications.json) | `spec-writer`, `epd-to-spec`, `architecture-knowledge` | No cluster-wide coverage; inspect individual skill |
 | [Sustainability](../clusters/sustainability.json) | `epd-research`, `epd-parser`, `epd-compare`, `epd-to-spec`, `environmental-analysis` | No cluster-wide coverage; inspect individual skill |
 

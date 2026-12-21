@@ -12,7 +12,7 @@ Arch Studio is offered across three editions: **OSS** (single-player), **Cloud**
 
 This repository is the free, MIT-licensed plugin for individual architects running inside their own AI harness, including Claude Code, Codex, Gemini CLI, Antigravity, Cursor, Claude Desktop, and Rhino 9. Install it directly in the assistants you use. No Arch Studio account is required.
 
-All 69 skills, 7 on-demand agent definitions, hooks, and local project records live in folders you own. Hook, agent, and connector behavior depends on the host assistant and its permissions (for example, Gemini CLI and Google Antigravity install without bundled Arch Studio lifecycle hooks or the Norma MCP connection).
+All 67 skills, 7 on-demand agent definitions, hooks, and local project records live in folders you own. Hook, agent, and connector behavior depends on the host assistant and its permissions (for example, Gemini CLI and Google Antigravity install without bundled Arch Studio lifecycle hooks or the Norma MCP connection).
 
 ## Arch Studio Cloud (teams)
 

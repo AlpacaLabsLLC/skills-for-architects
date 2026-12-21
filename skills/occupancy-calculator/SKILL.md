@@ -1,6 +1,6 @@
 ---
 name: occupancy-calculator
-description: "Calculate code occupant loads by area with gross/net factors and jurisdiction checks. Use for \"how many people can this space hold,\" IBC Table 1004.5, egress inputs, or occupancy-load reports; not for workplace headcount planning."
+description: "Calculate code occupant loads and egress inputs from sourced jurisdiction rules and area bases; not workplace headcount, seat or room planning."
 allowed-tools:
   - Read
   - Write

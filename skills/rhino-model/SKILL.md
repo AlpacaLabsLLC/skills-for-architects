@@ -1,6 +1,6 @@
 ---
 name: rhino-model
-description: "Plan, build and check architectural models in a live Rhino 9 session through Rhino's tools (the AI panel or a connected agent), from a plain-language brief. Writes the model's requirements (dimensions, clearances, code values, each with its source) into the document before building, builds by script, and checks the model against them with the requirements check before replying. Use when the user asks to model, frame, mass or parametrize geometry in Rhino. Not for rendering, structural analysis, construction documents, BIM export or editing models it did not create."
+description: "Build and check architectural geometry in live Rhino 9 against recorded requirements; not rendering, structural analysis or editing others' models."
 allowed-tools:
   - AskUserQuestion
 ---

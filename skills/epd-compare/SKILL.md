@@ -1,6 +1,6 @@
 ---
 name: epd-compare
-description: "Compare EPD products on normalized GWP and other impacts while checking declared units, system boundaries, and LEED eligibility. Use for side-by-side EPD comparison."
+description: "Compare EPDs on compatible units, scope and lifecycle modules with gaps; not finding EPDs or writing specification requirements."
 allowed-tools:
   - Read
   - Write
