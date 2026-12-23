@@ -1,6 +1,6 @@
 {
   "path": "skills/learn/SKILL.md",
-  "responsibility": "Guided, hands-on course teaching architects how to use Codex or Claude Code \u2014 six short modules, each built around an exercise on a bundled sandbox project (a fictional Brooklyn art museum expansion). Resumable across sessions via PROGRESS.md. Use when the user runs $learn or /as:learn, says they're new to AI-assisted project work, or asks how to learn it.",
+  "responsibility": "Guided, hands-on course teaching architects how to use Codex or Claude Code - six short modules, each built around an exercise on a bundled sandbox project (a fictional commercial fit-out at Lever House, 14th Floor Commercial Fit-Out (390 Park Ave, NYC)). Resumable across sessions via PROGRESS.md. Use when the user runs $learn or /as:learn, says they're new to AI-assisted project work, or asks how to learn it.",
   "inputs": "Supplied task and selected source scope; exact destination only for requested persistence or application work. Load project context only when the task needs project records.",
   "owned_records": [
     "practice-folder/PROGRESS.md",

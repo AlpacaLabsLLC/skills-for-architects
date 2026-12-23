@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.5.7]
+
+### Changed
+
+- Updated `/as:learn` to use six synthetic Lever House commercial fit-out fixtures, preserving the six-module course and host-specific guidance.
+- Linked the standalone [Lever House practice repository](https://github.com/AlpacaLabsLLC/arch-studio-demos), including Tier 1 fundamentals and Tier 2 AEC workflows, and ALPA's [Three-Track AI Reading and Teaching Guide](https://alpa.llc/docs/ai-reading-and-teaching-guide/) from the README and guided course.
+- Aligned edition, setup, deployment, architecture and data-handling documentation with the free MIT OSS plugin and invitation-only private firm pilots, hosted by ALPA or Self-Hosted under a commercial enterprise agreement.
+
 ## [1.5.6] - 2026-12-21
 
 ### Breaking
@@ -501,7 +509,8 @@ First public release.
 - **3 hooks** — post-write disclaimer check, post-output metadata, pre-commit spec lint.
 - Marketplace install: `claude plugin marketplace add AlpacaLabsLLC/skills-for-architects`.
 
-[Unreleased]: https://github.com/AlpacaLabsLLC/skills-for-architects/compare/v1.5.6...HEAD
+[Unreleased]: https://github.com/AlpacaLabsLLC/skills-for-architects/compare/v1.5.7...HEAD
+[1.5.7]: https://github.com/AlpacaLabsLLC/skills-for-architects/compare/v1.5.6...v1.5.7
 [1.5.6]: https://github.com/AlpacaLabsLLC/skills-for-architects/compare/v1.5.5...v1.5.6
 [1.5.5]: https://github.com/AlpacaLabsLLC/skills-for-architects/compare/v1.5.4...v1.5.5
 [1.5.4]: https://github.com/AlpacaLabsLLC/skills-for-architects/compare/v1.5.3...v1.5.4

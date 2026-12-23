@@ -1,5 +1,7 @@
 # Firm deployment guide
 
+The current OSS candidate is **1.5.7**. A candidate version does not establish publication; approve and distribute the verified release through the [release guide](release-delivery.md).
+
 The free, MIT-licensed **Arch Studio OSS** plugin supports local firm rollouts and is the only public self-serve edition today. **Arch Studio for Firms** is an invitation-only private pilot: a managed single-tenant Slack + firm MCP environment hosted by ALPA, or Self-Hosted (BYOC) in the firm's cloud under a commercial enterprise agreement. See [editions](editions.md) for availability and contact `hello@alpa.llc` for pilot planning. Project records remain local when using the OSS plugin. Assign a technology owner before firm distribution and keep local studio workspaces in firm-controlled storage. The [release guide](release-delivery.md) separates candidate, host acceptance and publication.
 
 ## Pilot ownership

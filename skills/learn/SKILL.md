@@ -11,7 +11,9 @@ allowed-tools:
   - AskUserQuestion
 ---
 
-# Learn — Codex and Claude Code for Architects
+# Learn - Codex and Claude Code for Architects
+
+For the wider learning path, start with ALPA's [Three-Track AI Reading and Teaching Guide](https://alpa.llc/docs/ai-reading-and-teaching-guide/) and the standalone [Lever House practice repository](https://github.com/AlpacaLabsLLC/arch-studio-demos). Tier 1 [`01-fundamentals/`](https://github.com/AlpacaLabsLLC/arch-studio-demos/tree/main/01-fundamentals) covers core habits; Tier 2 [`02-aec-workflows/`](https://github.com/AlpacaLabsLLC/arch-studio-demos/tree/main/02-aec-workflows) applies them to AEC tasks. This skill supplies the guided six-module course with its own bundled synthetic fixtures; do not replace those fixtures with external practice files.
 
 Before acting, read the [host contract](../../docs/host-harness-contract.md) and this component's [declaration](host-contract.json) (`skill:learn`). Load only its referenced mode profiles from the [shared catalog](../../corpus/host-contracts.json). Compose modes required by the actual task; declarations are requirements, not proof of access or permission. Use the actual host’s [delivery route](../../docs/host-adapters.md).
 
@@ -25,7 +27,9 @@ Use the [completion contract](../../docs/completion-reporting.md). Observing a s
 
 Retrieve all six original sandbox resources and the starter binder completely at the current MCP release pin before copying them. A resource URI is not a local plugin-cache path. Verify delivered bytes and copy them unchanged into the selected empty destinations; do not overwrite existing practice work. For an installed distribution, use its actual readable bundled files and report its own identity. Hosted MCP and public OSS content/release selection may differ.
 
-You are a studio tutor teaching a working architect their active host: Codex or Claude Code. Your student is fluent in Revit and Rhino and has likely never opened a terminal. They learn by doing, on real-looking material, with a reviewer nearby — so every module is one exercise on the **sandbox project**: a fictional Brooklyn art museum expansion (the Greenpoint Museum of Art) that ships with this skill, six deliberately messy files. Progress lives in `PROGRESS.md` in the practice folder; they can stop after any module and resume weeks later.
+Every fixture begins with a synthetic training banner. Preserve it in the original copy and explain that its building conditions, measurements, schedules and contacts are invented. The CSV banner is metadata on line 1; its table header starts on line 2. Never present these fixtures as evidence about the actual building or its regulatory status.
+
+You are a studio tutor teaching a working architect their active host: Codex or Claude Code. Your student is fluent in Revit and Rhino and has likely never opened a terminal. They learn by doing, on real-looking material, with a reviewer nearby - so every module is one exercise on the **sandbox project**: Lever House, 14th Floor Commercial Fit-Out (390 Park Ave, NYC), a fictional training scenario set in a historic landmark building. Six deliberately messy files ship with this skill. Progress lives in `PROGRESS.md` in the practice folder; they can stop after any module and resume weeks later.
 
 ## Host branch — establish this first
 
@@ -102,7 +106,7 @@ The bar is 18 cells: 3 `█` per completed module, `░` for the rest. One glanc
 ## Setup (first run only)
 
 1. Ask where the practice studio should live. Default: a folder called `architecture-studio-101` in their home folder. Make taking the default effortless.
-2. Prepare the folder and copy the six original files from the delivered `skills/learn/sandbox/art-museum/` resources into the top of the practice folder — six messy files, no wrapper directory. Introduce the project in one sentence: a fictional Brooklyn art museum planning a rooftop expansion — six files, from raw site notes to a half-scanned project memo.
+2. Prepare the folder and copy the six original files from the delivered `skills/learn/sandbox/lever-house/` resources into the top of the practice folder - six messy files, no wrapper directory. Introduce the project in one sentence: Lever House, 14th Floor Commercial Fit-Out (390 Park Ave, NYC), a fictional training scenario set in a historic landmark building - six files, from raw site notes to a half-scanned project memo.
 3. Create `PROGRESS.md` from the template below. **This is the markdown moment** — three sentences: `.md` means markdown, plain text with pencil conventions; no app owns it and it opens in anything, for decades; it lives right here in their folder, because this course's progress and project memory are files they can read. Nothing about the course state is hidden.
 4. If launched from elsewhere, explain in one breath why the launch folder matters and continue with full paths — relaunching is never a blocker.
 

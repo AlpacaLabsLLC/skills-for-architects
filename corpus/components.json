@@ -766,7 +766,7 @@
         "hostContract": "skills/learn/host-contract.json",
         "executionOwner": "host",
         "triggers": [
-          "Guided, hands-on course teaching architects how to use Codex or Claude Code — six short modules, each built around an exercise on a bundled sandbox project (a fictional Brooklyn art museum expansion). Resumable across sessions via PROGRESS.md. Use when the user runs $learn or /as:learn, says they're new to AI-assisted project work, or asks how to learn it."
+          "Guided, hands-on course teaching architects how to use Codex or Claude Code - six short modules, each built around an exercise on a bundled sandbox project (a fictional commercial fit-out at Lever House, 14th Floor Commercial Fit-Out (390 Park Ave, NYC)). Resumable across sessions via PROGRESS.md. Use when the user runs $learn or /as:learn, says they're new to AI-assisted project work, or asks how to learn it."
         ],
         "exclusions": [
           "No Arch Studio executable acquisition or unrequested record ownership"
@@ -785,12 +785,12 @@
           "docs/completion-reporting.md",
           "corpus/host-contracts.json",
           "docs/workspace-model.md",
-          "skills/learn/sandbox/art-museum/IMG_4032.txt",
-          "skills/learn/sandbox/art-museum/RE_ RE_ RE_ quick question.txt",
-          "skills/learn/sandbox/art-museum/Scan_001.txt",
-          "skills/learn/sandbox/art-museum/notes final FINAL (2).txt",
-          "skills/learn/sandbox/art-museum/program_v2_FINAL_final.csv",
-          "skills/learn/sandbox/art-museum/site-visit-jun12.txt",
+          "skills/learn/sandbox/lever-house/IMG_4032.txt",
+          "skills/learn/sandbox/lever-house/RE_ RE_ RE_ quick question.txt",
+          "skills/learn/sandbox/lever-house/Scan_001.txt",
+          "skills/learn/sandbox/lever-house/notes final FINAL (2).txt",
+          "skills/learn/sandbox/lever-house/program_v2_FINAL_final.csv",
+          "skills/learn/sandbox/lever-house/site-visit-jun12.txt",
           "skills/learn/templates/office-CLAUDE.md"
         ],
         "conditionalReferences": [],

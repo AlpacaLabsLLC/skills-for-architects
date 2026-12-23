@@ -37,7 +37,7 @@ with tempfile.TemporaryDirectory(prefix='as-foundation-export-') as temporary:
     assert len(list(exported.rglob('SKILL.md'))) == len(skills)
     versions = [json.loads((exported / path).read_text())['version'] for path in (
         '.claude-plugin/plugin.json', '.codex-plugin/plugin.json')]
-    assert versions == ['1.5.6', '1.5.6']
+    assert versions == ['1.5.7', '1.5.7']
     subprocess.run([sys.executable, 'tools/validators/validate-categories.py',
                     '--root', '.', '--check-guide'], cwd=exported, check=True)
     subprocess.run([sys.executable, 'tools/validators/capabilities.py',
@@ -50,6 +50,7 @@ with tempfile.TemporaryDirectory(prefix='as-foundation-export-') as temporary:
     # Studio connector template remains complete in the detached package.
     assert (exported / 'studio/templates/studio/.mcp.json').is_file()
     subprocess.run([sys.executable, 'tools/validators/host_contracts.py'], cwd=exported, check=True)
+    subprocess.run(['bash', 'tests/test-learn-host-compatibility.sh'], cwd=exported, check=True)
     # Current shared operations must work from the exported package.
     subprocess.run([sys.executable, 'tests/test-product-library.py'], cwd=exported, check=True)
     subprocess.run([sys.executable, 'tests/test-product-observations.py'], cwd=exported, check=True)

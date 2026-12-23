@@ -1,0 +1,15 @@
+[SYNTHETIC TRAINING FIXTURE: Lever House, 14th Floor Commercial Fit-Out (390 Park Ave, NYC). Fictional training scenario set in a historic landmark building. Do not use on real projects.]
+Space,Floor,Area,Headcount,Notes
+Reception / waiting,14,1800 sf,4,daylight priority
+Open work area A,14,2600 sf,,
+Open work area B,14,2400 sf,,
+Meeting suite,14,3200 sf,,cooling spec??
+Training room,14,900 sf,24,"flexible layout, sink required"
+Pantry,14,600 sf,2,"an actual kitchen, not a cart"
+Meeting suite,14,3200 sf,,cooling spec??
+Town hall / events,14,2200 sf,120,board presentation venue
+Storage,14,3400 sf,,cartons double-stacked today
+Server room,14,40 sm,2,dedicated cooling if possible
+Office manager office,14,12 sm,1,
+Delivery / staging,14,800 sf,,next to service elev
+Reception lounge,14,TBD,,pending feasibility - tenant rep's priority

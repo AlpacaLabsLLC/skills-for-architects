@@ -21,7 +21,7 @@
 [![website: architecturestudio.ai](https://img.shields.io/badge/website-architecturestudio.ai-blue)](https://architecturestudio.ai)
 [![Last commit](https://img.shields.io/github/last-commit/AlpacaLabsLLC/skills-for-architects)](https://github.com/AlpacaLabsLLC/skills-for-architects/commits/main)
 
-**Current release: 1.5.6**
+**Current release: 1.5.7**
 
 </div>
 
@@ -47,6 +47,8 @@ Arch Studio is a framework that helps an architecture studio build its own AI pr
 - [License](#license)
 
 ## How it works
+
+New to AI-assisted practice? Start with ALPA's [Three-Track AI Reading and Teaching Guide](https://alpa.llc/docs/ai-reading-and-teaching-guide/), then use the standalone [Lever House practice repository](https://github.com/AlpacaLabsLLC/arch-studio-demos): Tier 1 [`01-fundamentals/`](https://github.com/AlpacaLabsLLC/arch-studio-demos/tree/main/01-fundamentals) builds core habits, and Tier 2 [`02-aec-workflows/`](https://github.com/AlpacaLabsLLC/arch-studio-demos/tree/main/02-aec-workflows) applies them to AEC tasks. Run `/as:learn` on Claude Code or `$learn` on Codex for the guided six-module sandbox course.
 
 Before a studio can trust AI with real work, it has to make a few decisions. Arch Studio gives each one a place to live and keeps the assistant inside it.
 
@@ -151,7 +153,7 @@ Not sure what is available? `/as:start` answers that too. `/as:studio` stays the
 **Getting started and studio**
 - **start**: Explains what is included, helps with setup and support, and offers a first task (plugin only; with the hosted MCP, `as_connect` is the card)
 - **studio**: Set up or open a studio and register projects
-- **learn**: Six-module, resumable course using a sample museum project
+- **learn**: Six-module, resumable course using the synthetic Lever House, 14th Floor Commercial Fit-Out (390 Park Ave, NYC) project
 - **skill-maker**: Create or update your own studio or project skills
 - **studio-feedback**: Prepare a bug report or feature request for you to review and send
 
@@ -322,7 +324,7 @@ For setup or access questions, ask `/as:start` (Codex: `$start`). You can also [
 
 ## Updating and what's new
 
-Current version: **1.5.5**. On Claude Code, a daily check tells you when a newer release is out. Release notes, including breaking changes and upgrade steps, are in the [CHANGELOG](./CHANGELOG.md).
+Current version: **1.5.7**. On Claude Code, a daily check tells you when a newer release is out. Release notes, including breaking changes and upgrade steps, are in the [CHANGELOG](./CHANGELOG.md).
 
 ### Upgrading from 1.5.4
 
