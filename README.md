@@ -21,7 +21,7 @@
 [![website: architecturestudio.ai](https://img.shields.io/badge/website-architecturestudio.ai-blue)](https://architecturestudio.ai)
 [![Last commit](https://img.shields.io/github/last-commit/AlpacaLabsLLC/skills-for-architects)](https://github.com/AlpacaLabsLLC/skills-for-architects/commits/main)
 
-**Current release: 1.5.7**
+**Current release: 1.5.8**
 
 </div>
 
@@ -102,7 +102,7 @@ gemini extensions list
 gemini skills list --all
 ```
 
-Skills are discovered from `skills/` automatically. This installation route was verified on Gemini CLI 0.73.0 with Arch Studio 1.5.5; this revision has not been tested in Gemini. Ask Gemini to use the `start` skill by name; `/as:<skill>` and `$<skill>` are the other hosts' syntax. The extension is skills-only on Gemini: no bundled Norma MCP connection or Arch Studio lifecycle hooks. The seven role files remain readable instructions; native execution is unverified ([agent limits](docs/agents.md)). The project, Rhino, disclaimer and daily update/telemetry hooks remain Claude Code-only.
+Skills are discovered from `skills/` automatically. This installation route was verified on Gemini CLI 0.73.0. Ask Gemini to use the `start` skill by name; `/as:<skill>` and `$<skill>` are the other hosts' syntax. The extension includes the [Norma index](docs/norma-index.md), which connects with no login, and no Arch Studio lifecycle hooks. The seven role files remain readable instructions; native execution is unverified ([agent limits](docs/agents.md)). The project, Rhino, disclaimer and daily update/telemetry hooks remain Claude Code-only.
 
 ### Google Antigravity
 
@@ -111,7 +111,7 @@ agy plugin install https://github.com/AlpacaLabsLLC/skills-for-architects
 agy plugin list
 ```
 
-The 1.5.5 installation route was verified on Antigravity CLI 1.5.31 (`agy`): `plugin install` imports the repository through `gemini-extension.json` (`Source: gemini-cli`) into `~/.gemini/config/plugins/as`, reporting 69 skills and 7 agent definitions at that release. This revision contains 67 skills and 7 agent definitions and has not been tested in Antigravity. Ask Antigravity to use a skill by name (such as `start`); `/as:<skill>` and `$<skill>` are Claude Code and Codex syntax. The imported plugin includes no bundled Norma MCP connection and no Arch Studio lifecycle hooks (no automatic project check, daily update check, or telemetry ping). In `agy plugin validate`, the files in `rules/` are skipped as active rules because they lack Antigravity `trigger` frontmatter (skills still reference them as files). Antigravity also truncates `skills/rhino-model/SKILL.md`, loading only the first 24,000 of 35,975 bytes, so the full `rhino-model` procedure is not loaded or verified on Antigravity. Native execution of the 7 imported agent definitions is unverified ([agent limits](docs/agents.md)). The project, Rhino, disclaimer, and daily update/telemetry hooks remain Claude Code-only.
+The installation route was verified on Antigravity CLI 1.5.31 (`agy`): `plugin install` imports the repository through `gemini-extension.json` into `~/.gemini/config/plugins/as`, reporting 67 skills, 7 agent definitions and 1 MCP server. Ask Antigravity to use a skill by name (such as `start`); `/as:<skill>` and `$<skill>` are Claude Code and Codex syntax. The imported plugin includes the [Norma index](docs/norma-index.md), which connects with no login, and no Arch Studio lifecycle hooks (no automatic project check, daily update check, or telemetry ping). In `agy plugin validate`, the files in `rules/` are skipped as active rules because they lack Antigravity `trigger` frontmatter (skills still reference them as files). Antigravity also truncates `skills/rhino-model/SKILL.md`, loading only the first 24,000 of 35,975 bytes, so the full `rhino-model` procedure is not loaded or verified on Antigravity. Native execution of the 7 imported agent definitions is unverified ([agent limits](docs/agents.md)). The project, Rhino, disclaimer, and daily update/telemetry hooks remain Claude Code-only.
 
 ### Claude Desktop
 
@@ -213,7 +213,7 @@ Not sure what is available? `/as:start` answers that too. `/as:studio` stays the
 
 **FF&E and materials**
 
-The optional bundled [Norma index](./docs/norma-index.md) is a public index of furniture and other FF&E products. Connect it once, with no account or password: `claude mcp login plugin:as:norma` in Claude Code, `codex mcp login norma` in Codex. Product-research and product-match use it when connected; ffe-spec-book suggests it when an item has no product. Every skill works without it; see the guide to turn it off or handle a connection you added yourself.
+The optional bundled [Norma index](./docs/norma-index.md) is a public index of furniture and other FF&E products. It connects by itself in Claude Code, Codex, Gemini CLI and Google Antigravity CLI, with no account, password or connect step. Product-research and product-match search it first; ffe-spec-book suggests it when an item has no product. Every skill works without it; see the guide to turn it off or handle a connection you added yourself.
 
 - **product-research**: Find products from a design brief
 - **product-match**: Find similar products from an image, name, or description
@@ -324,7 +324,7 @@ For setup or access questions, ask `/as:start` (Codex: `$start`). You can also [
 
 ## Updating and what's new
 
-Current version: **1.5.7**. On Claude Code, a daily check tells you when a newer release is out. Release notes, including breaking changes and upgrade steps, are in the [CHANGELOG](./CHANGELOG.md).
+Current version: **1.5.8**. On Claude Code, a daily check tells you when a newer release is out. Release notes, including breaking changes and upgrade steps, are in the [CHANGELOG](./CHANGELOG.md).
 
 ### Upgrading from 1.5.4
 
@@ -348,8 +348,8 @@ Arch Studio runs inside your own host assistant session, including Claude Code, 
 - The open-source plugin does not upload or store studio, project or module records on Arch Studio servers. Hosted record-holding modules use the separate boundaries in the [data-governance documentation](./docs/data-governance.md).
 - Prompts and files you send to the AI model are handled under your provider account.
 - Research skills contact the public sources named in their documentation when you run them.
-- Product searches go to the [Norma index](./docs/norma-index.md#what-it-receives): search words, filters and product or brand IDs, not your project files or records. When you connect, Norma gives the connection a random ID and keeps it with your searches. Your app may also contact Norma when a session starts. Use product words only, leaving out client, project, firm and people's names or addresses. [Turn it off](./docs/norma-index.md#turn-it-off).
-- Norma is the only outside service whose tools the plugin includes. Arch Studio ships no credentials. New studios still include an empty `.mcp.json`, for connections you choose.
+- Product searches go to the [Norma index](./docs/norma-index.md#what-it-receives): search words, filters and product or brand IDs, not your project files or records. The plugin connects as `anonymous`, the same for everyone, so Norma gives it no ID of yours; it does keep the searches. Your app may also contact Norma when a session starts. Use product words only, leaving out client, project, firm and people's names or addresses. [Turn it off](./docs/norma-index.md#turn-it-off).
+- Norma is the only outside service whose tools the plugin includes. Arch Studio ships no private credentials; `anonymous` is a public word, not a key. New studios still include an empty `.mcp.json`, for connections you choose.
 - `/as:studio-feedback` prepares everything locally. Opening the prefilled GitHub link sends what is shown on screen.
 
 **Telemetry (Claude Code only).** Once a day at most, the version-check hook makes one request to `version.alpa.llc` to look for updates. That request also carries an anonymous usage ping: a random install ID created once and stored on your machine (not derived from you or the machine) and the plugin version. It sends no names, account, firm, file paths, project content, or text you typed, and fails silently. Cloudflare still sees ordinary request data such as IP address, headers, and time. Both are on by default:

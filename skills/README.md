@@ -4,7 +4,7 @@ Arch Studio skills install together in one flat catalog. The links below use `/a
 
 The [generated capability catalog](../docs/capabilities.md) provides task-first discovery for the R2 critical paths from the shared component registry. This full catalog retains every skill.
 
-Arch Studio 1.5.5 was verified on Gemini CLI 0.73.0: all 69 skills were discovered automatically through the root `gemini-extension.json`; this revision has not been tested in Gemini. Ask to use a skill by name; the extension bundles no Norma MCP or Arch Studio lifecycle hooks. See [installation](../README.md#gemini-cli).
+On Gemini CLI 0.73.0, all 67 skills were discovered automatically through the root `gemini-extension.json`. Ask to use a skill by name; the extension includes the [Norma index](../docs/norma-index.md), which connects with no login, and no Arch Studio lifecycle hooks. See [installation](../README.md#gemini-cli).
 
 ## Firm operations
 

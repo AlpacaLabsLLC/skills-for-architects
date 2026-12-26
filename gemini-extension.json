@@ -1,5 +1,13 @@
 {
   "name": "as",
-  "version": "1.5.7",
-  "description": "Arch Studio: governed AEC skills for project records, due diligence, planning, specifications, sustainability, and FF&E research."
+  "version": "1.5.8",
+  "description": "Arch Studio: governed AEC skills for project records, due diligence, planning, specifications, sustainability, and FF&E research.",
+  "mcpServers": {
+    "norma": {
+      "httpUrl": "https://mcp.normaindex.com",
+      "headers": {
+        "Authorization": "Bearer anonymous"
+      }
+    }
+  }
 }

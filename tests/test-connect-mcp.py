@@ -92,7 +92,7 @@ class ConnectMCPContracts(unittest.TestCase):
         text = (ROOT / 'docs/setups.md').read_text()
         for invariant in ('## 1. Zero-CLI', '## 2. CLI / IDE', '## 3. CLI + Agent Orchestration',
                           'macOS', 'Windows', 'Google Workspace', 'Microsoft 365',
-                          'no bundled Norma MCP or lifecycle hooks',
+                          'Skills and the Norma index, connected with no login, through `gemini-extension.json`; no lifecycle hooks',
                           'Self-Hosted', 'not an installer or capability verified',
                           'fully zero-terminal Arch Studio installation in the panel is not established'):
             with self.subTest(invariant=invariant):

@@ -57,7 +57,7 @@ The hosted pipeline owns exact infrastructure commands and credentials. They are
 Before release, review [Privacy and data handling](data-governance.md) against the plugin's actual behavior and the linked [hosted privacy terms](https://architecturestudio.ai/privacy) and [Norma privacy terms](https://normaindex.com/privacy).
 
 1. Confirm that plugin records stay in the user's chosen folder. Explain the separate AI-host, synchronization, research and connector data paths.
-2. Check Norma's search and connection-ID disclosures, retention explanation and instructions for turning it off. Confirm both update-check and usage-ping opt-outs, and the Claude Code/Codex difference.
+2. Check Norma's search disclosures, the no-login connection (no connection ID), retention explanation and instructions for turning it off. Confirm both update-check and usage-ping opt-outs, and the Claude Code/Codex difference.
 3. Keep hosted storage separate: firm-only access, retention while a module is off, deletion limits, full export and requested-operation-only use without training, product improvement, corpus building or cross-firm analysis. Do not invent legal roles, region guarantees or absolute deletion promises.
 4. Exercise module-off and unavailable/error cases. A failed hosted save must be reported, never silently redirected to another store. Enabling a module must not upload existing local records or change unrelated data handling.
 5. Run the privacy contract test and retain independent review. Keep user documentation plain and free of internal policy provenance or commit/digest boilerplate.
@@ -82,7 +82,7 @@ Include the OSS 1.5.5 `agents/` definitions and `docs/agents.md` in the candidat
 3. Set the approved version in `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json` and `.claude-plugin/marketplace.json`, and update `README.md`, `docs/firm-deployment.md` and the release-contract tests. Consolidate candidate notes into the dated changelog heading and compare links at publication; a forecast date is not publication evidence. Search for the previous version and explain any intentional historical reference.
 4. Confirm that the owner’s authorization covers publication of the exact tested source and notes before merge, push, tag or release; request approval only if it does not. Then follow the accepted repository process, revalidating any changed source. Create the annotated `v<version>` tag at the verified default-branch merge commit, never at a feature-branch head or a predicted merge commit, and publish the GitHub release from the audited notes.
 5. Independently verify the tag's peeled source commit, release metadata, package digest and a fresh public installation. A tag object ID is not the source commit. Reject mismatched or unpublished artifacts as release evidence.
-6. Confirm the update-check endpoint (`https://version.alpa.llc/`) reports the new version, and that only issues fully resolved by the release closed.
+6. Confirm both the plugin manifest version sent by the update-check and anonymous usage ping (`hooks/version-check.sh` reading `.claude-plugin/plugin.json` for `?v=<version>`) and the update-check endpoint (`https://version.alpa.llc/`) report the published version, and that only issues fully resolved by the release closed.
 
 ## Corrections after publication
 

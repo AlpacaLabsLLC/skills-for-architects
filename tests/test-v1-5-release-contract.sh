@@ -13,26 +13,33 @@ plugin = json.loads(Path('.claude-plugin/plugin.json').read_text())
 codex_plugin = json.loads(Path('.codex-plugin/plugin.json').read_text())
 gemini_extension = json.loads(Path('gemini-extension.json').read_text())
 marketplace = json.loads(Path('.claude-plugin/marketplace.json').read_text())
-assert plugin['version'] == '1.5.7'
+assert plugin['version'] == '1.5.8'
 assert codex_plugin['version'] == plugin['version']
 assert gemini_extension['version'] == plugin['version']
 assert gemini_extension['name'] == plugin['name'] == 'as'
-assert set(gemini_extension) == {'name', 'version', 'description'}
+assert set(gemini_extension) == {'name', 'version', 'description', 'mcpServers'}
 # Gemini auto-discovers hooks/hooks.json: keep Claude hooks explicit and isolated.
 assert plugin['hooks'] == './hooks/claude-hooks.json'
 assert Path(plugin['hooks']).is_file()
 assert not Path('hooks/hooks.json').exists()
 assert marketplace['metadata']['version'] == plugin['version']
-assert '**Current release: 1.5.7**' in Path('README.md').read_text()
+assert '**Current release: 1.5.8**' in Path('README.md').read_text()
 assert re.findall(r'^Current version: \*\*([^*]+)\*\*\.',
                   Path('README.md').read_text(), re.MULTILINE) == [plugin['version']]
-assert '**1.5.7**' in Path('docs/firm-deployment.md').read_text()
+assert '**1.5.8**' in Path('docs/firm-deployment.md').read_text()
 changelog = Path('CHANGELOG.md').read_text()
-candidate = changelog.split('## [1.5.7]', 1)[1].split('## [1.5.6]', 1)[0]
-for phrase in ('Lever House', 'arch-studio-demos', 'ai-reading-and-teaching-guide',
-               'free MIT OSS', 'private firm pilots'):
+unreleased, rest = changelog.split('## [Unreleased]', 1)[1].split('## [1.5.8] - 2026-12-26', 1)
+assert not unreleased.strip(), 'Unreleased must be empty in the release candidate'
+candidate, rest = rest.split('## [1.5.7]', 1)
+for phrase in ('connects by itself', 'Authorization: Bearer anonymous', 'Norma in Gemini CLI and Google Antigravity CLI',
+               'docs/norma-index.md#turn-it-off'):
     assert phrase in candidate, phrase
 assert not any(dash in candidate for dash in ('\u2013', '\u2014'))
+previous = rest.split('## [1.5.6]', 1)[0]
+for phrase in ('Lever House', 'arch-studio-demos', 'ai-reading-and-teaching-guide',
+               'free MIT OSS', 'private firm pilots'):
+    assert phrase in previous, phrase
+assert not any(dash in previous for dash in ('\u2013', '\u2014'))
 for path in ('README.md', 'skills/learn/SKILL.md'):
     text = Path(path).read_text()
     for url in ('https://github.com/AlpacaLabsLLC/arch-studio-demos',
@@ -56,6 +63,8 @@ assert '67 skills' in Path('rules/terminology.md').read_text()
 PY
 
 grep -q '^## \[Unreleased\]$' CHANGELOG.md
+grep -q '^## \[1\.5\.8\] - 2026-12-26$' CHANGELOG.md
+grep -q '^## \[1\.5\.7\]$' CHANGELOG.md
 grep -q '^## \[1\.5\.6\] - 2026-12-21$' CHANGELOG.md
 grep -q '^## \[1\.5\.5\] - 2026-12-15$' CHANGELOG.md
 grep -q '^## \[1\.5\.4\] - 2026-11-25$' CHANGELOG.md
@@ -74,7 +83,8 @@ grep -q '^## \[1\.4\.2\] - 2026-08-10$' CHANGELOG.md
 grep -q '^## \[1\.4\.1\] - 2026-07-29$' CHANGELOG.md
 grep -q '^## \[1\.4\.0\] - 2026-07-26$' CHANGELOG.md
 grep -q 'sequential `major.minor.patch` release scheme' CHANGELOG.md
-grep -q '^\[Unreleased\]: .*compare/v1\.5\.7\.\.\.HEAD$' CHANGELOG.md
+grep -q '^\[Unreleased\]: .*compare/v1\.5\.8\.\.\.HEAD$' CHANGELOG.md
+grep -q '^\[1\.5\.8\]: .*compare/v1\.5\.7\.\.\.v1\.5\.8$' CHANGELOG.md
 grep -q '^\[1\.5\.7\]: .*compare/v1\.5\.6\.\.\.v1\.5\.7$' CHANGELOG.md
 grep -q '^\[1\.5\.5\]: .*compare/v1\.5\.4\.\.\.v1\.5\.5$' CHANGELOG.md
 grep -q '^\[1\.5\.4\]: .*compare/v1\.5\.3\.\.\.v1\.5\.4$' CHANGELOG.md

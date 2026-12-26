@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.5.8] - 2026-12-26
+
+### Changed
+
+- **Norma product search connects by itself.** The [Norma index](docs/norma-index.md) tools load in the first session in Claude Code and Codex, with no `mcp login` step. The plugin sends the fixed public header `Authorization: Bearer anonymous`, the same for everyone, so its searches no longer carry a random connection ID. A sign-in from an earlier version is ignored. If you added Norma yourself, [your connection can hide the plugin's](docs/norma-index.md#if-you-already-added-norma-yourself).
+
+### Added
+
+- **Norma in Gemini CLI and Google Antigravity CLI.** `gemini-extension.json` now includes the Norma index, also with no login. [How to turn it off](docs/norma-index.md#turn-it-off) covers all four apps.
+
 ## [1.5.7]
 
 ### Changed
@@ -509,7 +519,8 @@ First public release.
 - **3 hooks** — post-write disclaimer check, post-output metadata, pre-commit spec lint.
 - Marketplace install: `claude plugin marketplace add AlpacaLabsLLC/skills-for-architects`.
 
-[Unreleased]: https://github.com/AlpacaLabsLLC/skills-for-architects/compare/v1.5.7...HEAD
+[Unreleased]: https://github.com/AlpacaLabsLLC/skills-for-architects/compare/v1.5.8...HEAD
+[1.5.8]: https://github.com/AlpacaLabsLLC/skills-for-architects/compare/v1.5.7...v1.5.8
 [1.5.7]: https://github.com/AlpacaLabsLLC/skills-for-architects/compare/v1.5.6...v1.5.7
 [1.5.6]: https://github.com/AlpacaLabsLLC/skills-for-architects/compare/v1.5.5...v1.5.6
 [1.5.5]: https://github.com/AlpacaLabsLLC/skills-for-architects/compare/v1.5.4...v1.5.5

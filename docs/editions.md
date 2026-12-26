@@ -11,7 +11,7 @@
 
 This repository is the free, MIT-licensed plugin for solo architects and technical leads running inside their own local AI harness: Claude Code, Codex, Gemini CLI, Antigravity, Cursor, Claude Desktop, or Rhino 9. Install it directly in the assistants you use and bring your own assistant subscription. No Arch Studio account is required.
 
-All 67 skills, 7 on-demand agent definitions, hooks, and project records live in folders you own. All workspace files stay local; the plugin does not upload project records to Arch Studio. Your assistant's processing and any connectors you choose follow their providers' terms and your permissions ([data governance](data-governance.md)). Hook, agent, and connector behavior depends on the host assistant (for example, Gemini CLI and Google Antigravity install without bundled Arch Studio lifecycle hooks or the Norma MCP connection).
+All 67 skills, 7 on-demand agent definitions, hooks, and project records live in folders you own. All workspace files stay local; the plugin does not upload project records to Arch Studio. Your assistant's processing and any connectors you choose follow their providers' terms and your permissions ([data governance](data-governance.md)). Hook, agent, and connector behavior depends on the host assistant (for example, Gemini CLI and Google Antigravity install the Norma MCP connection but no Arch Studio lifecycle hooks).
 
 ## Arch Studio for Firms (Private Pilot - Hosted or Self-Hosted)
 
