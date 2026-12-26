@@ -10,15 +10,13 @@ Your AI assistant reads and writes files through its own tools and permissions. 
 
 ## Norma product index
 
-The plugin includes the [Norma index](norma-index.md) at `https://mcp.normaindex.com` in Claude Code and Codex. You [connect it once](norma-index.md#connect-it), with no account or password. Using it is optional; the skills also work with web research.
+The plugin includes the [Norma index](norma-index.md) at `https://mcp.normaindex.com` in Claude Code, Codex, Gemini CLI and Google Antigravity CLI. It [connects by itself](norma-index.md#how-it-connects), with no account or password. Using it is optional; the skills also work with web research.
 
 Product searches go to Norma. It receives search terms, filters, and product or brand IDs, plus standard request metadata such as IP address and time. Your app may also contact Norma at session startup to list its tools. The plugin sends no project files or records to Norma. Keep client names, addresses and other confidential details out of product searches.
 
-Norma assigns a random connection ID that is not linked to your name, email or assistant account. It keeps searches under that ID. The ID lasts until you disconnect or stop using it for 180 days; disconnecting does not delete past searches. Search records have no fixed retention period. See [Norma's privacy terms](https://normaindex.com/privacy) for retention and removal requests, and [how to turn Norma off](norma-index.md#turn-it-off) for the settings in each app.
+The plugin identifies itself to Norma with the fixed public word `anonymous`, the same for every user. Norma therefore assigns it no random connection ID, and the connection is not linked to your name, email or assistant account. It groups the calls of one session with a code that changes every day, and limits requests per IP address. It keeps the search text and filters, the products returned, the time, the app and its version, and the country and broad region. Search records have no fixed retention period. See [Norma's privacy terms](https://normaindex.com/privacy) for retention and removal requests, and [how to turn Norma off](norma-index.md#turn-it-off) for the settings in each app.
 
-The Gemini CLI extension is skills-only and bundles no Norma MCP server. Norma OAuth connection and disable behavior on Gemini CLI 0.73.0 are not verified.
-
-Google Antigravity CLI 1.5.31 imports the repository via `gemini-extension.json` and bundles no Norma MCP server.
+If you add your own Norma connection and sign it in, that connection does get a random ID, and Norma keeps its searches under that ID. The ID lasts until you disconnect or stop using it for 180 days; disconnecting does not delete past searches. The same applies to searches made through the plugin before it stopped using a sign-in.
 
 ## Update checks and anonymous usage ping
 

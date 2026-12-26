@@ -2,7 +2,13 @@
   "mcpServers": {
     "norma": {
       "type": "http",
-      "url": "https://mcp.normaindex.com"
+      "url": "https://mcp.normaindex.com",
+      "headers": {
+        "Authorization": "Bearer anonymous"
+      },
+      "http_headers": {
+        "Authorization": "Bearer anonymous"
+      }
     }
   }
 }

@@ -1,23 +1,25 @@
 # Norma index: included product search
 
-[Norma](https://normaindex.com) is a public index of furniture and other FF&E products. Call it the Norma index, never a catalog. The Arch Studio plugin adds it in Claude Code and Codex, from version 1.5.5, and you [connect it once](#connect-it), with no account or password. The address is `https://mcp.normaindex.com`, with nothing after it. It offers `search_products`, `get_product`, `show_products` and `get_brand`.
+[Norma](https://normaindex.com) is a public index of furniture and other FF&E products. Call it the Norma index, never a catalog. The Arch Studio plugin adds it in Claude Code, Codex, Gemini CLI and Google Antigravity CLI, and it [connects by itself](#how-it-connects): no account, no password and no connect step. The address is `https://mcp.normaindex.com`, with nothing after it. It offers `search_products`, `get_product`, `show_products` and `get_brand`.
 
 The FF&E skills work without it. It is a faster first pass for finding candidates, not a substitute for each skill's evidence rules.
 
-Arch Studio 1.5.5 on Gemini CLI is **skills-only**: `gemini-extension.json` does not bundle Norma. Gemini CLI 0.73.0 supports remote HTTP MCP configuration, but Norma OAuth connection and per-server disable behavior were not verified, so no Gemini connect command is promised. Use web research there; do not suggest another host’s login command.
+## How it connects
 
-## Connect it
+Install the plugin and start a new session. The four tools are there from the first message.
 
-The Norma tools are missing until you connect. Run the command in a terminal, then start a new session.
+The plugin sends Norma one fixed header, `Authorization: Bearer anonymous`. The word `anonymous` is public and the same for everyone. It is not a key or a password, and it does not identify you, your firm or your computer.
 
-| App | Connect | Disconnect |
+| App | Where the plugin declares it | Name the app shows |
 |---|---|---|
-| Claude Code | `claude mcp login plugin:as:norma` | `claude mcp logout plugin:as:norma` |
-| Codex | `codex mcp login norma` | `codex mcp logout norma` |
+| Claude Code | `mcp/plugin-servers.json`, `headers` | `plugin:as:norma` |
+| Codex | `mcp/plugin-servers.json`, `http_headers` | `norma` |
+| Gemini CLI | `gemini-extension.json`, `headers` | `norma (from as)` |
+| Google Antigravity CLI | `gemini-extension.json`, which `agy plugin install` copies into the plugin's own `mcp_config.json` | `as_norma` |
 
-- In Claude Code you can also open `/mcp`, choose the `norma` server from the `as` plugin, and sign in there. The app calls it signing in, but Norma has no account and no page to fill in.
-- Without a browser on that computer, add `--no-browser`, open the address it prints, and paste back the address it ends on.
-- If you added Norma yourself, use the name you gave it ([details](#if-you-already-added-norma-yourself)).
+Claude Code reads `headers` and Codex reads `http_headers`, so the shared file has both. Keep them the same.
+
+**If you connected an earlier version,** you have nothing to do. After the update the plugin no longer uses that sign-in or its random ID.
 
 ## Using it
 
@@ -36,14 +38,20 @@ When Norma returns a root or homepage URL, note "brand homepage only per manufac
 ## What it receives
 
 - **Product searches go to Norma.** It receives the search words, filters, and product or brand IDs the assistant sends, with ordinary request data such as the IP address and time.
-- **Each connection has a random ID.** When you connect, Norma gives that connection a random ID. The app sends it with each request, and Norma keeps it with the searches made through the connection. Norma says it is not linked to your name, email or assistant account, and that it stays the same until you disconnect or do not use it for 180 days ([Norma's privacy page](https://normaindex.com/privacy)). Connecting again gives a new one. Disconnecting does not delete past searches.
+- **The plugin's connection has no ID of yours.** Everyone sends the same public word, so Norma gives it no random connection ID and cannot use one to link your searches from one day to the next. Norma groups the calls of one session with a code that changes every day (UTC).
+- **Norma keeps the searches.** It records the search text and filters, the products returned, the time, the app and its version, and the country and broad region. It says it does not store IP addresses with them, and that Cloudflare, which runs the service, deletes its own request logs after at most 7 days ([Norma's privacy page](https://normaindex.com/privacy)). There is no fixed period for keeping searches.
+- **Requests are limited per IP address:** 30 tool calls a minute and 300 a day (UTC), as of 2026-12-26. Everyone on one office network can share an address, and so share these limits, together with any anonymous use of Norma's Search API from it. All anonymous users together also share 300 calls a minute and 5,000 searches a day.
+- **If a call is refused for a limit,** the reply says which one. For a minute limit, wait the time it gives, then retry. For a daily limit, Norma works again after midnight UTC; use web research until then.
+- **A connection you add yourself is different.** If you sign it in, Norma gives it a random ID and keeps that with its searches, until you disconnect or do not use it for 180 days. Disconnecting does not delete past searches.
 - **The app may contact Norma when a session starts**, to list its tools, even if you do not search for a product.
 - **Search with product words only.** Leave out client, project, firm and people's names, addresses, and text copied from project files.
-- **The plugin sends no project files or records to Norma** and includes no key for it. The app keeps the connection's own token after you connect.
+- **The plugin sends no project files or records to Norma** and includes no private key for it.
 
 ## When the tools are missing or fail
 
-Norma may not be [connected](#connect-it) yet. It may also be turned off, still starting, blocked by the firm, or not supported by the app. Say once that the Norma index is not available, name the connect step for this app, and continue with web research in the same turn. Never wait for it, connect it, turn it on, add a second connection, or raise it again in the same conversation.
+Norma may be [turned off](#turn-it-off), still starting, blocked by the firm, hidden by [a connection you added yourself](#if-you-already-added-norma-yourself), or not supported by the app. Say once that the Norma index is not available and continue with web research in the same turn. There is no connect step to suggest. Never wait for it, sign it in, turn it on, add a second connection, or raise it again in the same conversation.
+
+Gemini CLI asks before it uses a tool. In a one-off `gemini -p` run it cannot ask, so it leaves the Norma tools out unless you allow them.
 
 A failed search is not an empty result. Report it as a failure, not as "no product found".
 
@@ -54,38 +62,49 @@ A failed search is not an empty result. Report it as a failure, not as "no produ
 | Claude Code | Open `/mcp`, choose the `norma` server from the `as` plugin, and choose **Disable**. This applies to the current project. |
 | Claude Code, every project | Add `"deniedMcpServers": [{ "serverUrl": "https://mcp.normaindex.com" }]` to `~/.claude/settings.json`. This also blocks a Norma connection you added yourself. |
 | Codex | Add the two lines below to `~/.codex/config.toml`. |
+| Gemini CLI | Add `"mcp": { "excluded": ["norma"] }` to `~/.gemini/settings.json`. `gemini mcp disable norma` does not find a server that comes from an extension. |
+| Google Antigravity CLI | Run `agy mcp disable as_norma`. Use that exact name: `norma` is accepted but changes nothing. |
 
 ```toml
 [plugins."as@skills-for-architects".mcp_servers.norma]
 enabled = false
 ```
 
-Start a new session afterwards. To turn it on again, choose **Enable** in `/mcp`, or remove the lines you added. The rest of the plugin keeps working either way.
+Start a new session afterwards. To turn it on again, choose **Enable** in `/mcp`, remove the lines you added, or run `agy mcp enable as_norma`. The rest of the plugin keeps working either way.
 
 ## If you already added Norma yourself
 
-What happens depends on the app, and on the name and address you used.
+You no longer need your own connection. If you keep one, it can hide the plugin's, and yours still needs its own sign-in.
 
-| You added | Claude Code | Codex |
-|---|---|---|
-| The same address, named `norma` | Yours is used and the plugin's is skipped. Yours needs its own connect step: `claude mcp login norma` | One connection, which uses the connect step already done |
-| The same address, another name | Yours is used and the plugin's is skipped. Connect it under that name | Two connections with the same tools, each with its own connect step |
-| An old address ending in `/mcp`, named `norma` | Two: yours fails and the plugin's works | **Yours hides the plugin's and has no tools** |
+| You added, without signing in | Claude Code | Codex | Gemini CLI | Google Antigravity CLI |
+|---|---|---|---|---|
+| The same address, named `norma` | **Yours hides the plugin's and has no tools** | **Yours hides the plugin's and has no tools** | **Yours hides the plugin's and has no tools** | The plugin's works |
+| The same address, another name | **Yours hides the plugin's and has no tools** | Two: yours has no tools and the plugin's works | Two: yours has no tools and the plugin's works | The plugin's works |
+| An old address ending in `/mcp`, named `norma` | Two: yours fails and the plugin's works | **Yours hides the plugin's and has no tools** | **Yours hides the plugin's and has no tools** | Not tested |
 
-- **To use only the plugin's connection,** remove yours: `claude mcp remove <name>` or `codex mcp remove <name>`. Arch Studio never removes it for you.
-- **If you only turn yours off,** Claude Code uses the plugin's connection instead. In Codex, turning off one named `norma` also hides the plugin's.
+- **Best fix: remove yours** and start a new session: `claude mcp remove <name>`, `codex mcp remove <name>` or `gemini mcp remove <name>`. Arch Studio never removes it for you.
+- **To keep yours,** sign it in under the name you gave it: `claude mcp login <name>` or `codex mcp login <name>`. It then has its own [random ID](#what-it-receives).
 - **Two connections find the same products.** Use one of them for a task, not both.
 
 ## What was tested
 
-The connect commands, the table above and the steps to turn Norma off were tested on 2026-12-04 on one Mac, with Claude Code 2.1.336 and Codex 0.163.0, each with empty settings and no account signed in. The results came from each app's own list of servers and tools. For the table, the plugin was connected first and the other connection was added after it, not the other way round. Not tested: the app's own menus, the normal browser step (`--no-browser` was used), the desktop apps and Windows.
+On 2026-12-26, on one Mac, against `https://mcp.normaindex.com`, with empty settings and no sign-in to Norma. No product search was run.
+
+| App | Version | Result |
+|---|---|---|
+| Claude Code | 2.1.354 | Connected. All four tools were in the first model request |
+| Codex | 0.177.4 | Connected, shown as `Bearer token`. All four tools listed |
+| Gemini CLI | 0.73.0 | Connected. All four tools were in the first model request, with tool use allowed. Without the header it did not connect |
+| Google Antigravity CLI | 1.5.31 | `agy plugin install` kept the address and header. Its own client sent the header and saved all four tools when a session started |
+
+The steps to turn Norma off and the table above were tested the same day, except **Disable** in Claude Code's `/mcp` menu. Updating the plugin was tested in Claude Code and Codex from a local copy, in a profile with a made-up stored sign-in for Norma: after the update both connected with the fixed header instead. No real model answered in these tests; a local stand-in recorded what Claude Code and Gemini CLI sent. Not tested: the desktop apps, the Antigravity app and Windows.
 
 ## Other apps
 
 The plugin adds Norma only where the app loads a plugin's servers. Rhino 9's AI panel did not in an earlier test, so the skills use web research there.
 
-- **Claude or ChatGPT, without the plugin:** add a custom connector with the address `https://mcp.normaindex.com`.
-- **Others:** add `https://mcp.normaindex.com` as a remote (streamable HTTP) MCP server in the app's settings.
+- **Claude or ChatGPT, without the plugin:** add a custom connector with the address `https://mcp.normaindex.com`. The app runs a short connect step, and the connection gets a [random ID](#what-it-receives).
+- **Others:** add `https://mcp.normaindex.com` as a remote (streamable HTTP) MCP server in the app's settings. If the app cannot sign in, set the header `Authorization: Bearer anonymous`.
 
 A studio's own `.mcp.json` is separate. Arch Studio leaves it empty and does not add Norma to it.
 

@@ -84,7 +84,7 @@ Extract as many of these as the designer provides. **Don't ask for fields they d
 
 ## Step 2: Research
 
-**Norma index first.** The plugin includes the [Norma index](../../docs/norma-index.md). Search it first with its tools (`search_products`, `get_product`), using product words only, and keep its results as sourced candidates. If the tools are missing or a search fails, say so once in the reply, also when another skill handed you the work, name the [connect step](../../docs/norma-index.md#connect-it) if they are missing, and go on with web research; a failed search is not an empty result. Follow [how to report what it returns](../../docs/norma-index.md#reporting-what-it-returns): copy codes and prices exactly, label estimates, say which choices you made, and list the options as text.
+**Norma index first.** The plugin includes the [Norma index](../../docs/norma-index.md). Search it first with its tools (`search_products`, `get_product`), using product words only, and keep its results as sourced candidates. If the tools are missing or a search fails, say so once in the reply, also when another skill handed you the work, and go on with web research; a failed search is not an empty result. Follow [how to report what it returns](../../docs/norma-index.md#reporting-what-it-returns): copy codes and prices exactly, label estimates, say which choices you made, and list the options as text.
 
 Search the web for products matching the brief. Use multiple targeted queries to cover different angles:
 

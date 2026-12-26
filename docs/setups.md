@@ -6,7 +6,7 @@ Choose the setup that fits your work, then check the host and file access you ac
 
 For individual use, install the free MIT Arch Studio OSS plugin in a supported local assistant, including Claude Desktop, using the [documented installation](../README.md#install). OSS is the only public self-serve edition today; bring your own assistant subscription. Use the app's supported plugin interface and verify file access and permissions before asking it to change project records. This repository does not establish a self-serve Hosted Arch Studio route for ChatGPT.
 
-Existing legacy Hosted MCP preview users should migrate to OSS. The preview delivers instructions through your assistant's tools and cannot reach local project folders; it is not a paid team tier. Use supported uploads or an explicitly authorized document connector where needed, and do not connect duplicate OSS and legacy hosted catalogs in the same assistant. The optional [Norma MCP](norma-index.md) follows its own connection and data practices.
+Existing legacy Hosted MCP preview users should migrate to OSS. The preview delivers instructions through your assistant's tools and cannot reach local project folders; it is not a paid team tier. Use supported uploads or an explicitly authorized document connector where needed, and do not connect duplicate OSS and legacy hosted catalogs in the same assistant. The optional [Norma MCP](norma-index.md) connects by itself in the plugin and follows its own data practices.
 
 Rhino 9's AI panel is the in-model option on both systems. Ask it to check the connection before modeling. The [tested Rhino routes](rhino.md) use Claude Code and the installed OSS plugin; the script-backed Rhino skills require that plugin. A fully zero-terminal Arch Studio installation in the panel is not established by those tests. If you need those skills, have your technology owner perform the documented installation first; hosted MCP alone does not supply their helpers. Rhino is optional for all other work.
 
@@ -16,10 +16,10 @@ Use Cursor or VS Code as your editor, alongside Claude Code, Codex or Gemini CLI
 
 | Host | What this repository establishes | What to verify locally |
 |---|---|---|
-| Claude Code | Plugin skills, bundled Norma configuration and Claude Code lifecycle hooks | Permissions, Norma authentication, available file tools and any helper dependencies |
-| Codex | Plugin skills and bundled Norma configuration; one trust-gated `session-start-ambient` hook; none of the Claude Code `project-check`, Rhino, disclaimer or update hooks | Actual skill discovery, Norma authentication and task-specific file access |
-| Gemini CLI | Skills discovered through `gemini-extension.json`; skills-only, no bundled Norma MCP or lifecycle hooks | Discovery on your installed version; use web research where Norma connection is unverified |
-| Google Antigravity | Portable skill instructions can be evaluated with the host's own supported interfaces; this repo does not establish native Arch Studio plugin installation or execution parity | Current skill loading, MCP setup, permissions and a representative task before adoption |
+| Claude Code | Plugin skills, the Norma index, connected with no login, and Claude Code lifecycle hooks | Permissions, available file tools and any helper dependencies |
+| Codex | Plugin skills and the Norma index, connected with no login; one trust-gated `session-start-ambient` hook; none of the Claude Code `project-check`, Rhino, disclaimer or update hooks | Actual skill discovery and task-specific file access |
+| Gemini CLI | Skills and the Norma index, connected with no login, through `gemini-extension.json`; no lifecycle hooks | Discovery on your installed version, and your approval settings for Norma tools |
+| Google Antigravity | `agy plugin install` imports the skills, the agent definitions and the Norma index, connected with no login; no lifecycle hooks, and execution parity is not established | Current skill loading, permissions and a representative task before adoption |
 
 Cursor and VS Code are editor choices, not evidence that an assistant plugin has loaded. Verify the assistant itself. For a user-supplied third-party server, use [connect-mcp](../skills/connect-mcp/) to preview configuration, keep credentials local and check live tool discovery. No third-party server is bundled or endorsed by that procedure.
 
